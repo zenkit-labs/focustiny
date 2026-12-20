@@ -1,0 +1,2140 @@
+{
+  "focusface_l_3seed": {
+    "fp32": {
+      "clean_ap50": {
+        "mean": 71.83,
+        "std": 0.29,
+        "vals": [
+          71.61,
+          72.15,
+          71.72
+        ]
+      },
+      "clean_ap50_95": {
+        "mean": 32.17,
+        "std": 0.17,
+        "vals": [
+          32.15,
+          32.34,
+          32.01
+        ]
+      },
+      "bokeh_r3": {
+        "mean": 61.55,
+        "std": 0.35,
+        "vals": [
+          61.34,
+          61.36,
+          61.95
+        ]
+      },
+      "log_gamma": {
+        "mean": 65.94,
+        "std": 1.01,
+        "vals": [
+          64.93,
+          66.95,
+          65.93
+        ]
+      },
+      "motion_k7": {
+        "mean": 63.25,
+        "std": 1.01,
+        "vals": [
+          64.13,
+          63.48,
+          62.14
+        ]
+      },
+      "lowlight_pg": {
+        "mean": 50.55,
+        "std": 0.08,
+        "vals": [
+          50.59,
+          50.46,
+          50.61
+        ]
+      },
+      "real_blur2_hits": {
+        "mean": 5.33,
+        "std": 1.53,
+        "vals": [
+          7.0,
+          5.0,
+          4.0
+        ]
+      },
+      "real_blur2_pct": {
+        "mean": 24.24,
+        "std": 6.94,
+        "vals": [
+          31.82,
+          22.73,
+          18.18
+        ]
+      },
+      "300w_nme_diag": {
+        "mean": 7.08,
+        "std": 0.12,
+        "vals": [
+          7.2,
+          6.97,
+          7.06
+        ]
+      },
+      "300w_nme_iod": {
+        "mean": 30.84,
+        "std": 0.41,
+        "vals": [
+          31.24,
+          30.43,
+          30.84
+        ]
+      },
+      "fppi_clean": {
+        "mean": 0.057,
+        "std": 0.007,
+        "vals": [
+          0.05,
+          0.064,
+          0.056
+        ]
+      },
+      "roi_nom_clean_rec": {
+        "mean": 98.55,
+        "std": 0.69,
+        "vals": [
+          99.33,
+          98.0,
+          98.33
+        ]
+      },
+      "roi_nom_bokeh_rec": {
+        "mean": 98.45,
+        "std": 0.69,
+        "vals": [
+          99.0,
+          97.67,
+          98.67
+        ]
+      },
+      "roi_nom_bokeh_nme": {
+        "mean": 6.76,
+        "std": 0.06,
+        "vals": [
+          6.82,
+          6.76,
+          6.7
+        ]
+      },
+      "roi_drift_clean_rec": {
+        "mean": 96.45,
+        "std": 1.68,
+        "vals": [
+          98.0,
+          94.67,
+          96.67
+        ]
+      },
+      "roi_drift_bokeh_rec": {
+        "mean": 94.89,
+        "std": 1.84,
+        "vals": [
+          96.67,
+          93.0,
+          95.0
+        ]
+      },
+      "roi_empty_fppi": {
+        "mean": 0.07,
+        "std": 0.02,
+        "vals": [
+          0.09,
+          0.05,
+          0.07
+        ]
+      }
+    },
+    "int8_ptq": {
+      "clean_ap50": {
+        "mean": 70.8,
+        "std": 0.33,
+        "vals": [
+          70.89,
+          71.08,
+          70.43
+        ]
+      },
+      "clean_ap50_95": {
+        "mean": 30.56,
+        "std": 0.69,
+        "vals": [
+          31.32,
+          30.38,
+          29.98
+        ]
+      },
+      "bokeh_r3": {
+        "mean": 60.94,
+        "std": 0.32,
+        "vals": [
+          61.31,
+          60.77,
+          60.73
+        ]
+      },
+      "log_gamma": {
+        "mean": 65.72,
+        "std": 0.69,
+        "vals": [
+          65.09,
+          66.46,
+          65.61
+        ]
+      },
+      "motion_k7": {
+        "mean": 62.61,
+        "std": 1.65,
+        "vals": [
+          64.1,
+          62.89,
+          60.84
+        ]
+      },
+      "lowlight_pg": {
+        "mean": 49.75,
+        "std": 0.18,
+        "vals": [
+          49.95,
+          49.7,
+          49.61
+        ]
+      },
+      "real_blur2_hits": {
+        "mean": 5.0,
+        "std": 1.0,
+        "vals": [
+          6.0,
+          5.0,
+          4.0
+        ]
+      },
+      "real_blur2_pct": {
+        "mean": 22.73,
+        "std": 4.55,
+        "vals": [
+          27.27,
+          22.73,
+          18.18
+        ]
+      },
+      "300w_nme_diag": {
+        "mean": 7.02,
+        "std": 0.22,
+        "vals": [
+          7.26,
+          6.84,
+          6.97
+        ]
+      },
+      "300w_nme_iod": {
+        "mean": 30.51,
+        "std": 0.92,
+        "vals": [
+          31.42,
+          29.58,
+          30.53
+        ]
+      },
+      "fppi_clean": {
+        "mean": 0.023,
+        "std": 0.005,
+        "vals": [
+          0.026,
+          0.026,
+          0.018
+        ]
+      },
+      "roi_nom_clean_rec": {
+        "mean": 98.55,
+        "std": 0.69,
+        "vals": [
+          99.33,
+          98.33,
+          98.0
+        ]
+      },
+      "roi_nom_bokeh_rec": {
+        "mean": 98.45,
+        "std": 0.69,
+        "vals": [
+          99.0,
+          97.67,
+          98.67
+        ]
+      },
+      "roi_nom_bokeh_nme": {
+        "mean": 6.79,
+        "std": 0.05,
+        "vals": [
+          6.73,
+          6.81,
+          6.83
+        ]
+      },
+      "roi_drift_clean_rec": {
+        "mean": 96.22,
+        "std": 1.84,
+        "vals": [
+          98.0,
+          94.33,
+          96.33
+        ]
+      },
+      "roi_drift_bokeh_rec": {
+        "mean": 94.45,
+        "std": 1.68,
+        "vals": [
+          96.0,
+          92.67,
+          94.67
+        ]
+      },
+      "roi_empty_fppi": {
+        "mean": 0.037,
+        "std": 0.013,
+        "vals": [
+          0.05,
+          0.025,
+          0.035
+        ]
+      },
+      "defocus_sweep": {
+        "r0": {
+          "mean": 70.8,
+          "std": 0.33,
+          "vals": [
+            70.89,
+            71.08,
+            70.43
+          ]
+        },
+        "r2": {
+          "mean": 66.95,
+          "std": 0.17,
+          "vals": [
+            67.01,
+            67.09,
+            66.76
+          ]
+        },
+        "r3": {
+          "mean": 60.94,
+          "std": 0.32,
+          "vals": [
+            61.31,
+            60.77,
+            60.73
+          ]
+        },
+        "r5": {
+          "mean": 47.53,
+          "std": 1.42,
+          "vals": [
+            49.17,
+            46.73,
+            46.69
+          ]
+        },
+        "r7": {
+          "mean": 32.63,
+          "std": 1.39,
+          "vals": [
+            34.23,
+            31.85,
+            31.81
+          ]
+        }
+      },
+      "pure_int_delta_ap50": {
+        "mean": -0.02,
+        "std": 0.087,
+        "vals": [
+          -0.12,
+          0.04,
+          0.02
+        ]
+      },
+      "pure_int_delta_iod": {
+        "mean": 0.057,
+        "std": 0.124,
+        "vals": [
+          -0.01,
+          -0.02,
+          0.2
+        ]
+      }
+    },
+    "lsq_int16head_qat": {
+      "clean_ap50": {
+        "mean": 71.65,
+        "std": 0.28,
+        "vals": [
+          71.55,
+          71.97,
+          71.43
+        ]
+      },
+      "clean_ap50_95": {
+        "mean": 32.08,
+        "std": 0.08,
+        "vals": [
+          32.05,
+          32.17,
+          32.01
+        ]
+      },
+      "bokeh_r3": {
+        "mean": 61.51,
+        "std": 0.73,
+        "vals": [
+          61.02,
+          61.17,
+          62.35
+        ]
+      },
+      "log_gamma": {
+        "mean": 66.49,
+        "std": 0.74,
+        "vals": [
+          65.77,
+          66.47,
+          67.24
+        ]
+      },
+      "motion_k7": {
+        "mean": 62.94,
+        "std": 0.64,
+        "vals": [
+          63.48,
+          63.11,
+          62.23
+        ]
+      },
+      "lowlight_pg": {
+        "mean": 50.65,
+        "std": 0.24,
+        "vals": [
+          50.45,
+          50.92,
+          50.59
+        ]
+      },
+      "real_blur2_hits": {
+        "mean": 6.0,
+        "std": 1.0,
+        "vals": [
+          6.0,
+          5.0,
+          7.0
+        ]
+      },
+      "real_blur2_pct": {
+        "mean": 27.27,
+        "std": 4.55,
+        "vals": [
+          27.27,
+          22.73,
+          31.82
+        ]
+      },
+      "300w_nme_diag": {
+        "mean": 7.15,
+        "std": 0.2,
+        "vals": [
+          7.29,
+          6.92,
+          7.24
+        ]
+      },
+      "300w_nme_iod": {
+        "mean": 31.23,
+        "std": 0.89,
+        "vals": [
+          31.79,
+          30.21,
+          31.7
+        ]
+      },
+      "fppi_clean": {
+        "mean": 0.062,
+        "std": 0.007,
+        "vals": [
+          0.07,
+          0.058,
+          0.058
+        ]
+      },
+      "roi_nom_clean_rec": {
+        "mean": 98.22,
+        "std": 1.02,
+        "vals": [
+          99.33,
+          97.33,
+          98.0
+        ]
+      },
+      "roi_nom_bokeh_rec": {
+        "mean": 98.0,
+        "std": 1.0,
+        "vals": [
+          99.0,
+          97.0,
+          98.0
+        ]
+      },
+      "roi_nom_bokeh_nme": {
+        "mean": 6.96,
+        "std": 0.1,
+        "vals": [
+          6.89,
+          7.07,
+          6.91
+        ]
+      },
+      "roi_drift_clean_rec": {
+        "mean": 95.67,
+        "std": 2.19,
+        "vals": [
+          97.67,
+          93.33,
+          96.0
+        ]
+      },
+      "roi_drift_bokeh_rec": {
+        "mean": 93.78,
+        "std": 2.87,
+        "vals": [
+          96.33,
+          90.67,
+          94.33
+        ]
+      },
+      "roi_empty_fppi": {
+        "mean": 0.075,
+        "std": 0.033,
+        "vals": [
+          0.11,
+          0.045,
+          0.07
+        ]
+      },
+      "defocus_sweep": {
+        "r0": {
+          "mean": 71.65,
+          "std": 0.28,
+          "vals": [
+            71.55,
+            71.97,
+            71.43
+          ]
+        },
+        "r2": {
+          "mean": 67.58,
+          "std": 0.71,
+          "vals": [
+            66.76,
+            67.97,
+            68.01
+          ]
+        },
+        "r3": {
+          "mean": 61.51,
+          "std": 0.73,
+          "vals": [
+            61.02,
+            61.17,
+            62.35
+          ]
+        },
+        "r5": {
+          "mean": 47.88,
+          "std": 0.92,
+          "vals": [
+            48.31,
+            46.82,
+            48.51
+          ]
+        },
+        "r7": {
+          "mean": 33.29,
+          "std": 0.83,
+          "vals": [
+            33.06,
+            32.59,
+            34.21
+          ]
+        }
+      },
+      "pure_int_delta_ap50": {
+        "mean": -0.017,
+        "std": 0.045,
+        "vals": [
+          0.03,
+          -0.02,
+          -0.06
+        ]
+      },
+      "pure_int_delta_iod": {
+        "mean": -0.007,
+        "std": 0.012,
+        "vals": [
+          0.0,
+          0.0,
+          -0.02
+        ]
+      }
+    }
+  },
+  "focusface_l_cwd_toggle_s42": {
+    "off_fp32": {
+      "wider_clean": {
+        "ap50": 71.61,
+        "best_f1": 71.91,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 23.02,
+        "ap50_95": 32.15
+      },
+      "wider_clean_easy": 82.98,
+      "wider_clean_med": 75.18,
+      "wider_real_blur0_recall": {
+        "n_faces": 1885,
+        "hits": 1467,
+        "recall_pct": 77.82
+      },
+      "wider_real_blur2_recall": {
+        "n_faces": 22,
+        "hits": 7,
+        "recall_pct": 31.82
+      },
+      "wider_bokeh": {
+        "ap50": 61.34,
+        "best_f1": 62.84,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 17.82,
+        "ap50_95": 25.96
+      },
+      "wider_log_gamma": {
+        "ap50": 64.93,
+        "best_f1": 66.27,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 20.76,
+        "ap50_95": 29.09
+      },
+      "wider_motion": {
+        "ap50": 64.13,
+        "best_f1": 65.97,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 17.04,
+        "ap50_95": 26.84
+      },
+      "wider_lowlight_pg": {
+        "ap50": 50.59,
+        "best_f1": 55.0,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 11.04,
+        "ap50_95": 20.16
+      },
+      "300w_human_clean": {
+        "n_samples": 600,
+        "det_recall_pct": 82.17,
+        "nme_diag_pct": 7.2,
+        "nme_iod_pct": 31.24,
+        "eye_recall_10_pct": 65.67,
+        "eye_recall_05_pct": 40.0,
+        "n_evaluated": 493
+      },
+      "300w_human_bokeh": {
+        "n_samples": 600,
+        "det_recall_pct": 79.33,
+        "nme_diag_pct": 8.13,
+        "nme_iod_pct": 35.56,
+        "eye_recall_10_pct": 59.17,
+        "eye_recall_05_pct": 35.17,
+        "n_evaluated": 476
+      },
+      "fppi_clean": {
+        "n_neg_images": 500,
+        "score_thr": 0.45,
+        "total_fps": 25,
+        "fppi": 0.05,
+        "false_alarm_rate_pct": 4.8
+      },
+      "fppi_bokeh": {
+        "n_neg_images": 500,
+        "score_thr": 0.45,
+        "total_fps": 34,
+        "fppi": 0.068,
+        "false_alarm_rate_pct": 6.6
+      },
+      "roi_nom_clean": {
+        "n_samples": 300,
+        "det_recall_pct": 99.33,
+        "nme_diag_pct": 6.05,
+        "nme_iod_pct": 25.95,
+        "eye_recall_10_pct": 89.0,
+        "eye_recall_05_pct": 53.0,
+        "n_evaluated": 298
+      },
+      "roi_nom_bokeh": {
+        "n_samples": 300,
+        "det_recall_pct": 99.0,
+        "nme_diag_pct": 6.82,
+        "nme_iod_pct": 29.33,
+        "eye_recall_10_pct": 82.67,
+        "eye_recall_05_pct": 43.67,
+        "n_evaluated": 297
+      },
+      "roi_drift_clean": {
+        "n_samples": 300,
+        "det_recall_pct": 98.0,
+        "nme_diag_pct": 5.98,
+        "nme_iod_pct": 25.39,
+        "eye_recall_10_pct": 87.0,
+        "eye_recall_05_pct": 49.0,
+        "n_evaluated": 294
+      },
+      "roi_drift_bokeh": {
+        "n_samples": 300,
+        "det_recall_pct": 96.67,
+        "nme_diag_pct": 7.36,
+        "nme_iod_pct": 31.44,
+        "eye_recall_10_pct": 77.67,
+        "eye_recall_05_pct": 38.67,
+        "n_evaluated": 290
+      },
+      "roi_empty_neg": {
+        "n_neg_images": 200,
+        "score_thr": 0.45,
+        "total_fps": 18,
+        "fppi": 0.09,
+        "false_alarm_rate_pct": 9.0
+      }
+    },
+    "off_int8_ptq": {
+      "wider_clean": {
+        "ap50": 70.89,
+        "best_f1": 71.35,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 21.13,
+        "ap50_95": 31.32
+      },
+      "wider_clean_easy": 81.83,
+      "wider_clean_med": 74.49,
+      "wider_real_blur0_recall": {
+        "n_faces": 1885,
+        "hits": 1438,
+        "recall_pct": 76.29
+      },
+      "wider_real_blur2_recall": {
+        "n_faces": 22,
+        "hits": 6,
+        "recall_pct": 27.27
+      },
+      "pure_int_lut_wider_clean": {
+        "ap50": 70.77,
+        "best_f1": 71.32,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 21.24,
+        "ap50_95": 31.38
+      },
+      "pure_int_lut_delta_ap50": -0.12,
+      "wider_bokeh": {
+        "ap50": 61.31,
+        "best_f1": 62.81,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 15.7,
+        "ap50_95": 25.37
+      },
+      "wider_log_gamma": {
+        "ap50": 65.09,
+        "best_f1": 66.36,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 19.94,
+        "ap50_95": 28.81
+      },
+      "wider_motion": {
+        "ap50": 64.1,
+        "best_f1": 65.89,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 15.25,
+        "ap50_95": 25.67
+      },
+      "wider_lowlight_pg": {
+        "ap50": 49.95,
+        "best_f1": 54.86,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 10.12,
+        "ap50_95": 19.64
+      },
+      "defocus_sweep_ap50": {
+        "r0": 70.89,
+        "r2": 67.01,
+        "r3": 61.31,
+        "r5": 49.17,
+        "r7": 34.23
+      },
+      "300w_human_clean": {
+        "n_samples": 600,
+        "det_recall_pct": 81.0,
+        "nme_diag_pct": 7.26,
+        "nme_iod_pct": 31.42,
+        "eye_recall_10_pct": 64.5,
+        "eye_recall_05_pct": 37.5,
+        "n_evaluated": 486
+      },
+      "pure_int_lut_300w_clean": {
+        "n_samples": 600,
+        "det_recall_pct": 81.0,
+        "nme_diag_pct": 7.26,
+        "nme_iod_pct": 31.41,
+        "eye_recall_10_pct": 64.5,
+        "eye_recall_05_pct": 37.5,
+        "n_evaluated": 486
+      },
+      "pure_int_lut_delta_nme_iod": -0.01,
+      "300w_human_bokeh": {
+        "n_samples": 600,
+        "det_recall_pct": 79.5,
+        "nme_diag_pct": 8.17,
+        "nme_iod_pct": 35.64,
+        "eye_recall_10_pct": 58.67,
+        "eye_recall_05_pct": 33.17,
+        "n_evaluated": 477
+      },
+      "fppi_clean": {
+        "n_neg_images": 500,
+        "score_thr": 0.45,
+        "total_fps": 13,
+        "fppi": 0.026,
+        "false_alarm_rate_pct": 2.4
+      },
+      "fppi_bokeh": {
+        "n_neg_images": 500,
+        "score_thr": 0.45,
+        "total_fps": 18,
+        "fppi": 0.036,
+        "false_alarm_rate_pct": 3.4
+      },
+      "roi_nom_clean": {
+        "n_samples": 300,
+        "det_recall_pct": 99.33,
+        "nme_diag_pct": 6.25,
+        "nme_iod_pct": 26.78,
+        "eye_recall_10_pct": 88.0,
+        "eye_recall_05_pct": 50.33,
+        "n_evaluated": 298
+      },
+      "roi_nom_bokeh": {
+        "n_samples": 300,
+        "det_recall_pct": 99.0,
+        "nme_diag_pct": 6.73,
+        "nme_iod_pct": 28.94,
+        "eye_recall_10_pct": 83.67,
+        "eye_recall_05_pct": 43.0,
+        "n_evaluated": 297
+      },
+      "roi_drift_clean": {
+        "n_samples": 300,
+        "det_recall_pct": 98.0,
+        "nme_diag_pct": 6.2,
+        "nme_iod_pct": 26.26,
+        "eye_recall_10_pct": 88.0,
+        "eye_recall_05_pct": 45.33,
+        "n_evaluated": 294
+      },
+      "roi_drift_bokeh": {
+        "n_samples": 300,
+        "det_recall_pct": 96.0,
+        "nme_diag_pct": 7.25,
+        "nme_iod_pct": 30.89,
+        "eye_recall_10_pct": 77.33,
+        "eye_recall_05_pct": 38.33,
+        "n_evaluated": 288
+      },
+      "roi_empty_neg": {
+        "n_neg_images": 200,
+        "score_thr": 0.45,
+        "total_fps": 10,
+        "fppi": 0.05,
+        "false_alarm_rate_pct": 5.0
+      }
+    },
+    "off_lsq16": {
+      "wider_clean": {
+        "ap50": 71.55,
+        "best_f1": 72.09,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 22.91,
+        "ap50_95": 32.05
+      },
+      "wider_clean_easy": 82.78,
+      "wider_clean_med": 75.23,
+      "wider_real_blur0_recall": {
+        "n_faces": 1885,
+        "hits": 1485,
+        "recall_pct": 78.78
+      },
+      "wider_real_blur2_recall": {
+        "n_faces": 22,
+        "hits": 6,
+        "recall_pct": 27.27
+      },
+      "pure_int_lut_wider_clean": {
+        "ap50": 71.58,
+        "best_f1": 72.13,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 23.24,
+        "ap50_95": 32.15
+      },
+      "pure_int_lut_delta_ap50": 0.03,
+      "wider_bokeh": {
+        "ap50": 61.02,
+        "best_f1": 62.81,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 16.83,
+        "ap50_95": 25.72
+      },
+      "wider_log_gamma": {
+        "ap50": 65.77,
+        "best_f1": 66.94,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 21.82,
+        "ap50_95": 29.42
+      },
+      "wider_motion": {
+        "ap50": 63.48,
+        "best_f1": 65.46,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 15.47,
+        "ap50_95": 25.98
+      },
+      "wider_lowlight_pg": {
+        "ap50": 50.45,
+        "best_f1": 54.96,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 11.18,
+        "ap50_95": 20.11
+      },
+      "defocus_sweep_ap50": {
+        "r0": 71.55,
+        "r2": 66.76,
+        "r3": 61.02,
+        "r5": 48.31,
+        "r7": 33.06
+      },
+      "300w_human_clean": {
+        "n_samples": 600,
+        "det_recall_pct": 83.5,
+        "nme_diag_pct": 7.29,
+        "nme_iod_pct": 31.79,
+        "eye_recall_10_pct": 65.67,
+        "eye_recall_05_pct": 39.17,
+        "n_evaluated": 501
+      },
+      "pure_int_lut_300w_clean": {
+        "n_samples": 600,
+        "det_recall_pct": 83.5,
+        "nme_diag_pct": 7.29,
+        "nme_iod_pct": 31.79,
+        "eye_recall_10_pct": 65.83,
+        "eye_recall_05_pct": 39.33,
+        "n_evaluated": 501
+      },
+      "pure_int_lut_delta_nme_iod": 0.0,
+      "300w_human_bokeh": {
+        "n_samples": 600,
+        "det_recall_pct": 81.0,
+        "nme_diag_pct": 8.25,
+        "nme_iod_pct": 36.04,
+        "eye_recall_10_pct": 61.0,
+        "eye_recall_05_pct": 34.83,
+        "n_evaluated": 486
+      },
+      "fppi_clean": {
+        "n_neg_images": 500,
+        "score_thr": 0.45,
+        "total_fps": 35,
+        "fppi": 0.07,
+        "false_alarm_rate_pct": 6.6
+      },
+      "fppi_bokeh": {
+        "n_neg_images": 500,
+        "score_thr": 0.45,
+        "total_fps": 43,
+        "fppi": 0.086,
+        "false_alarm_rate_pct": 8.2
+      },
+      "roi_nom_clean": {
+        "n_samples": 300,
+        "det_recall_pct": 99.33,
+        "nme_diag_pct": 6.19,
+        "nme_iod_pct": 26.47,
+        "eye_recall_10_pct": 88.0,
+        "eye_recall_05_pct": 51.0,
+        "n_evaluated": 298
+      },
+      "roi_nom_bokeh": {
+        "n_samples": 300,
+        "det_recall_pct": 99.0,
+        "nme_diag_pct": 6.89,
+        "nme_iod_pct": 29.59,
+        "eye_recall_10_pct": 81.67,
+        "eye_recall_05_pct": 42.67,
+        "n_evaluated": 297
+      },
+      "roi_drift_clean": {
+        "n_samples": 300,
+        "det_recall_pct": 97.67,
+        "nme_diag_pct": 6.11,
+        "nme_iod_pct": 25.83,
+        "eye_recall_10_pct": 87.67,
+        "eye_recall_05_pct": 44.33,
+        "n_evaluated": 293
+      },
+      "roi_drift_bokeh": {
+        "n_samples": 300,
+        "det_recall_pct": 96.33,
+        "nme_diag_pct": 7.27,
+        "nme_iod_pct": 30.93,
+        "eye_recall_10_pct": 78.67,
+        "eye_recall_05_pct": 36.33,
+        "n_evaluated": 289
+      },
+      "roi_empty_neg": {
+        "n_neg_images": 200,
+        "score_thr": 0.45,
+        "total_fps": 22,
+        "fppi": 0.11,
+        "false_alarm_rate_pct": 11.0
+      }
+    },
+    "on_fp32": {
+      "wider_clean": {
+        "ap50": 73.45,
+        "best_f1": 73.33,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 27.09,
+        "ap50_95": 34.47
+      },
+      "wider_clean_easy": 84.94,
+      "wider_clean_med": 76.96,
+      "wider_real_blur0_recall": {
+        "n_faces": 1885,
+        "hits": 1508,
+        "recall_pct": 80.0
+      },
+      "wider_real_blur2_recall": {
+        "n_faces": 22,
+        "hits": 4,
+        "recall_pct": 18.18
+      },
+      "wider_bokeh": {
+        "ap50": 63.35,
+        "best_f1": 64.44,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 18.4,
+        "ap50_95": 27.37
+      },
+      "wider_log_gamma": {
+        "ap50": 68.09,
+        "best_f1": 68.88,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 23.68,
+        "ap50_95": 31.11
+      },
+      "wider_motion": {
+        "ap50": 64.23,
+        "best_f1": 65.4,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 17.23,
+        "ap50_95": 26.94
+      },
+      "wider_lowlight_pg": {
+        "ap50": 52.84,
+        "best_f1": 56.72,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 11.91,
+        "ap50_95": 20.73
+      },
+      "300w_human_clean": {
+        "n_samples": 600,
+        "det_recall_pct": 82.83,
+        "nme_diag_pct": 6.86,
+        "nme_iod_pct": 30.11,
+        "eye_recall_10_pct": 68.17,
+        "eye_recall_05_pct": 42.17,
+        "n_evaluated": 497
+      },
+      "300w_human_bokeh": {
+        "n_samples": 600,
+        "det_recall_pct": 79.67,
+        "nme_diag_pct": 8.18,
+        "nme_iod_pct": 35.58,
+        "eye_recall_10_pct": 59.0,
+        "eye_recall_05_pct": 31.0,
+        "n_evaluated": 478
+      },
+      "fppi_clean": {
+        "n_neg_images": 500,
+        "score_thr": 0.45,
+        "total_fps": 23,
+        "fppi": 0.046,
+        "false_alarm_rate_pct": 4.6
+      },
+      "fppi_bokeh": {
+        "n_neg_images": 500,
+        "score_thr": 0.45,
+        "total_fps": 37,
+        "fppi": 0.074,
+        "false_alarm_rate_pct": 7.4
+      },
+      "roi_nom_clean": {
+        "n_samples": 300,
+        "det_recall_pct": 99.33,
+        "nme_diag_pct": 5.83,
+        "nme_iod_pct": 25.08,
+        "eye_recall_10_pct": 91.0,
+        "eye_recall_05_pct": 50.0,
+        "n_evaluated": 298
+      },
+      "roi_nom_bokeh": {
+        "n_samples": 300,
+        "det_recall_pct": 98.33,
+        "nme_diag_pct": 7.05,
+        "nme_iod_pct": 30.46,
+        "eye_recall_10_pct": 79.0,
+        "eye_recall_05_pct": 40.67,
+        "n_evaluated": 295
+      },
+      "roi_drift_clean": {
+        "n_samples": 300,
+        "det_recall_pct": 98.0,
+        "nme_diag_pct": 5.67,
+        "nme_iod_pct": 23.97,
+        "eye_recall_10_pct": 88.67,
+        "eye_recall_05_pct": 53.67,
+        "n_evaluated": 294
+      },
+      "roi_drift_bokeh": {
+        "n_samples": 300,
+        "det_recall_pct": 96.0,
+        "nme_diag_pct": 7.21,
+        "nme_iod_pct": 30.54,
+        "eye_recall_10_pct": 77.0,
+        "eye_recall_05_pct": 44.0,
+        "n_evaluated": 288
+      },
+      "roi_empty_neg": {
+        "n_neg_images": 200,
+        "score_thr": 0.45,
+        "total_fps": 15,
+        "fppi": 0.075,
+        "false_alarm_rate_pct": 7.5
+      }
+    },
+    "on_int8_ptq": {
+      "wider_clean": {
+        "ap50": 72.4,
+        "best_f1": 72.87,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 22.62,
+        "ap50_95": 32.74
+      },
+      "wider_clean_easy": 83.64,
+      "wider_clean_med": 75.89,
+      "wider_real_blur0_recall": {
+        "n_faces": 1885,
+        "hits": 1476,
+        "recall_pct": 78.3
+      },
+      "wider_real_blur2_recall": {
+        "n_faces": 22,
+        "hits": 4,
+        "recall_pct": 18.18
+      },
+      "pure_int_lut_wider_clean": {
+        "ap50": 72.44,
+        "best_f1": 72.86,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 22.54,
+        "ap50_95": 32.79
+      },
+      "pure_int_lut_delta_ap50": 0.04,
+      "wider_bokeh": {
+        "ap50": 62.6,
+        "best_f1": 63.81,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 16.38,
+        "ap50_95": 26.17
+      },
+      "wider_log_gamma": {
+        "ap50": 67.72,
+        "best_f1": 68.84,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 21.24,
+        "ap50_95": 29.96
+      },
+      "wider_motion": {
+        "ap50": 63.75,
+        "best_f1": 64.84,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 14.96,
+        "ap50_95": 25.7
+      },
+      "wider_lowlight_pg": {
+        "ap50": 52.29,
+        "best_f1": 56.35,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 10.32,
+        "ap50_95": 20.2
+      },
+      "defocus_sweep_ap50": {
+        "r0": 72.4,
+        "r2": 68.89,
+        "r3": 62.6,
+        "r5": 47.95,
+        "r7": 31.87
+      },
+      "300w_human_clean": {
+        "n_samples": 600,
+        "det_recall_pct": 81.0,
+        "nme_diag_pct": 6.96,
+        "nme_iod_pct": 30.31,
+        "eye_recall_10_pct": 66.67,
+        "eye_recall_05_pct": 40.67,
+        "n_evaluated": 486
+      },
+      "pure_int_lut_300w_clean": {
+        "n_samples": 600,
+        "det_recall_pct": 81.0,
+        "nme_diag_pct": 6.96,
+        "nme_iod_pct": 30.32,
+        "eye_recall_10_pct": 66.83,
+        "eye_recall_05_pct": 40.83,
+        "n_evaluated": 486
+      },
+      "pure_int_lut_delta_nme_iod": 0.01,
+      "300w_human_bokeh": {
+        "n_samples": 600,
+        "det_recall_pct": 78.33,
+        "nme_diag_pct": 8.04,
+        "nme_iod_pct": 34.88,
+        "eye_recall_10_pct": 59.17,
+        "eye_recall_05_pct": 31.0,
+        "n_evaluated": 470
+      },
+      "fppi_clean": {
+        "n_neg_images": 500,
+        "score_thr": 0.45,
+        "total_fps": 18,
+        "fppi": 0.036,
+        "false_alarm_rate_pct": 3.6
+      },
+      "fppi_bokeh": {
+        "n_neg_images": 500,
+        "score_thr": 0.45,
+        "total_fps": 32,
+        "fppi": 0.064,
+        "false_alarm_rate_pct": 6.4
+      },
+      "roi_nom_clean": {
+        "n_samples": 300,
+        "det_recall_pct": 99.33,
+        "nme_diag_pct": 6.03,
+        "nme_iod_pct": 25.89,
+        "eye_recall_10_pct": 87.67,
+        "eye_recall_05_pct": 48.0,
+        "n_evaluated": 298
+      },
+      "roi_nom_bokeh": {
+        "n_samples": 300,
+        "det_recall_pct": 98.67,
+        "nme_diag_pct": 7.14,
+        "nme_iod_pct": 30.85,
+        "eye_recall_10_pct": 79.67,
+        "eye_recall_05_pct": 40.33,
+        "n_evaluated": 296
+      },
+      "roi_drift_clean": {
+        "n_samples": 300,
+        "det_recall_pct": 98.33,
+        "nme_diag_pct": 6.01,
+        "nme_iod_pct": 25.38,
+        "eye_recall_10_pct": 86.0,
+        "eye_recall_05_pct": 51.67,
+        "n_evaluated": 295
+      },
+      "roi_drift_bokeh": {
+        "n_samples": 300,
+        "det_recall_pct": 96.0,
+        "nme_diag_pct": 7.34,
+        "nme_iod_pct": 31.03,
+        "eye_recall_10_pct": 76.33,
+        "eye_recall_05_pct": 44.33,
+        "n_evaluated": 288
+      },
+      "roi_empty_neg": {
+        "n_neg_images": 200,
+        "score_thr": 0.45,
+        "total_fps": 11,
+        "fppi": 0.055,
+        "false_alarm_rate_pct": 5.5
+      }
+    },
+    "on_lsq16": {
+      "wider_clean": {
+        "ap50": 72.55,
+        "best_f1": 73.02,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 24.43,
+        "ap50_95": 33.41
+      },
+      "wider_clean_easy": 83.82,
+      "wider_clean_med": 76.03,
+      "wider_real_blur0_recall": {
+        "n_faces": 1885,
+        "hits": 1518,
+        "recall_pct": 80.53
+      },
+      "wider_real_blur2_recall": {
+        "n_faces": 22,
+        "hits": 4,
+        "recall_pct": 18.18
+      },
+      "pure_int_lut_wider_clean": {
+        "ap50": 72.86,
+        "best_f1": 73.1,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 24.56,
+        "ap50_95": 33.56
+      },
+      "pure_int_lut_delta_ap50": 0.31,
+      "wider_bokeh": {
+        "ap50": 62.81,
+        "best_f1": 64.18,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 17.3,
+        "ap50_95": 26.61
+      },
+      "wider_log_gamma": {
+        "ap50": 67.38,
+        "best_f1": 68.67,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 22.79,
+        "ap50_95": 30.38
+      },
+      "wider_motion": {
+        "ap50": 62.37,
+        "best_f1": 64.22,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 15.11,
+        "ap50_95": 25.18
+      },
+      "wider_lowlight_pg": {
+        "ap50": 52.2,
+        "best_f1": 56.28,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 12.14,
+        "ap50_95": 20.53
+      },
+      "defocus_sweep_ap50": {
+        "r0": 72.55,
+        "r2": 68.42,
+        "r3": 62.81,
+        "r5": 48.16,
+        "r7": 31.69
+      },
+      "300w_human_clean": {
+        "n_samples": 600,
+        "det_recall_pct": 84.0,
+        "nme_diag_pct": 7.08,
+        "nme_iod_pct": 31.18,
+        "eye_recall_10_pct": 67.33,
+        "eye_recall_05_pct": 42.83,
+        "n_evaluated": 504
+      },
+      "pure_int_lut_300w_clean": {
+        "n_samples": 600,
+        "det_recall_pct": 84.0,
+        "nme_diag_pct": 7.08,
+        "nme_iod_pct": 31.17,
+        "eye_recall_10_pct": 67.17,
+        "eye_recall_05_pct": 42.5,
+        "n_evaluated": 504
+      },
+      "pure_int_lut_delta_nme_iod": -0.01,
+      "300w_human_bokeh": {
+        "n_samples": 600,
+        "det_recall_pct": 81.17,
+        "nme_diag_pct": 8.18,
+        "nme_iod_pct": 35.71,
+        "eye_recall_10_pct": 60.0,
+        "eye_recall_05_pct": 32.83,
+        "n_evaluated": 487
+      },
+      "fppi_clean": {
+        "n_neg_images": 500,
+        "score_thr": 0.45,
+        "total_fps": 32,
+        "fppi": 0.064,
+        "false_alarm_rate_pct": 6.2
+      },
+      "fppi_bokeh": {
+        "n_neg_images": 500,
+        "score_thr": 0.45,
+        "total_fps": 45,
+        "fppi": 0.09,
+        "false_alarm_rate_pct": 8.8
+      },
+      "roi_nom_clean": {
+        "n_samples": 300,
+        "det_recall_pct": 99.33,
+        "nme_diag_pct": 5.9,
+        "nme_iod_pct": 25.38,
+        "eye_recall_10_pct": 88.67,
+        "eye_recall_05_pct": 50.67,
+        "n_evaluated": 298
+      },
+      "roi_nom_bokeh": {
+        "n_samples": 300,
+        "det_recall_pct": 98.67,
+        "nme_diag_pct": 7.2,
+        "nme_iod_pct": 31.13,
+        "eye_recall_10_pct": 77.67,
+        "eye_recall_05_pct": 40.33,
+        "n_evaluated": 296
+      },
+      "roi_drift_clean": {
+        "n_samples": 300,
+        "det_recall_pct": 98.33,
+        "nme_diag_pct": 5.99,
+        "nme_iod_pct": 25.36,
+        "eye_recall_10_pct": 86.0,
+        "eye_recall_05_pct": 51.67,
+        "n_evaluated": 295
+      },
+      "roi_drift_bokeh": {
+        "n_samples": 300,
+        "det_recall_pct": 97.0,
+        "nme_diag_pct": 7.35,
+        "nme_iod_pct": 31.11,
+        "eye_recall_10_pct": 75.33,
+        "eye_recall_05_pct": 44.33,
+        "n_evaluated": 291
+      },
+      "roi_empty_neg": {
+        "n_neg_images": 200,
+        "score_thr": 0.45,
+        "total_fps": 16,
+        "fppi": 0.08,
+        "false_alarm_rate_pct": 8.0
+      }
+    }
+  },
+  "focusanimal_l_3seed": {
+    "fp32": {
+      "clean_map50": {
+        "mean": 28.9,
+        "std": 0.47,
+        "vals": [
+          28.86,
+          29.39,
+          28.46
+        ]
+      },
+      "clean_map50_95": {
+        "mean": 12.05,
+        "std": 0.06,
+        "vals": [
+          11.98,
+          12.08,
+          12.1
+        ]
+      },
+      "bokeh_r3": {
+        "mean": 26.81,
+        "std": 0.45,
+        "vals": [
+          26.53,
+          27.33,
+          26.57
+        ]
+      },
+      "log_gamma": {
+        "mean": 27.17,
+        "std": 0.28,
+        "vals": [
+          27.42,
+          27.22,
+          26.86
+        ]
+      },
+      "motion_k7": {
+        "mean": 26.31,
+        "std": 0.59,
+        "vals": [
+          25.66,
+          26.79,
+          26.49
+        ]
+      },
+      "lowlight_pg": {
+        "mean": 22.6,
+        "std": 0.59,
+        "vals": [
+          21.97,
+          23.13,
+          22.7
+        ]
+      },
+      "cub_nme": {
+        "mean": 7.48,
+        "std": 0.11,
+        "vals": [
+          7.4,
+          7.6,
+          7.43
+        ]
+      },
+      "cub_rec10": {
+        "mean": 73.89,
+        "std": 0.09,
+        "vals": [
+          73.98,
+          73.89,
+          73.8
+        ]
+      },
+      "cub_roi_nme": {
+        "mean": 9.96,
+        "std": 0.21,
+        "vals": [
+          10.18,
+          9.94,
+          9.76
+        ]
+      },
+      "ap10k_nme": {
+        "mean": 13.54,
+        "std": 0.2,
+        "vals": [
+          13.65,
+          13.67,
+          13.31
+        ]
+      },
+      "ap10k_roi_nme": {
+        "mean": 17.09,
+        "std": 0.17,
+        "vals": [
+          17.04,
+          16.96,
+          17.28
+        ]
+      },
+      "fppi_clean": {
+        "mean": 0.43,
+        "std": 0.037,
+        "vals": [
+          0.392,
+          0.432,
+          0.466
+        ]
+      },
+      "per_class_clean": {
+        "bird": {
+          "mean": 58.78,
+          "std": 0.97,
+          "vals": [
+            58.18,
+            59.9,
+            58.25
+          ]
+        },
+        "mammal": {
+          "mean": 37.13,
+          "std": 0.95,
+          "vals": [
+            36.3,
+            38.17,
+            36.91
+          ]
+        },
+        "vehicle": {
+          "mean": 3.82,
+          "std": 0.34,
+          "vals": [
+            3.99,
+            4.05,
+            3.43
+          ]
+        },
+        "person": {
+          "mean": 15.88,
+          "std": 0.95,
+          "vals": [
+            16.97,
+            15.45,
+            15.23
+          ]
+        }
+      },
+      "per_class_clean_95": {
+        "bird": {
+          "mean": 26.22,
+          "std": 0.71,
+          "vals": [
+            26.16,
+            25.55,
+            26.96
+          ]
+        },
+        "mammal": {
+          "mean": 16.55,
+          "std": 0.66,
+          "vals": [
+            16.02,
+            17.29,
+            16.35
+          ]
+        },
+        "vehicle": {
+          "mean": 1.03,
+          "std": 0.14,
+          "vals": [
+            1.14,
+            1.09,
+            0.87
+          ]
+        },
+        "person": {
+          "mean": 4.41,
+          "std": 0.19,
+          "vals": [
+            4.6,
+            4.39,
+            4.23
+          ]
+        }
+      }
+    },
+    "int8_ptq": {
+      "clean_map50": {
+        "mean": 28.19,
+        "std": 0.24,
+        "vals": [
+          28.21,
+          28.42,
+          27.95
+        ]
+      },
+      "clean_map50_95": {
+        "mean": 11.76,
+        "std": 0.02,
+        "vals": [
+          11.77,
+          11.74,
+          11.77
+        ]
+      },
+      "bokeh_r3": {
+        "mean": 26.33,
+        "std": 0.08,
+        "vals": [
+          26.29,
+          26.42,
+          26.27
+        ]
+      },
+      "log_gamma": {
+        "mean": 26.72,
+        "std": 0.23,
+        "vals": [
+          26.98,
+          26.55,
+          26.63
+        ]
+      },
+      "motion_k7": {
+        "mean": 25.78,
+        "std": 0.18,
+        "vals": [
+          25.58,
+          25.91,
+          25.85
+        ]
+      },
+      "lowlight_pg": {
+        "mean": 22.52,
+        "std": 0.64,
+        "vals": [
+          21.84,
+          22.6,
+          23.12
+        ]
+      },
+      "cub_nme": {
+        "mean": 7.53,
+        "std": 0.08,
+        "vals": [
+          7.5,
+          7.62,
+          7.47
+        ]
+      },
+      "cub_rec10": {
+        "mean": 73.36,
+        "std": 0.35,
+        "vals": [
+          73.75,
+          73.06,
+          73.27
+        ]
+      },
+      "cub_roi_nme": {
+        "mean": 10.07,
+        "std": 0.26,
+        "vals": [
+          10.31,
+          10.1,
+          9.8
+        ]
+      },
+      "ap10k_nme": {
+        "mean": 13.52,
+        "std": 0.13,
+        "vals": [
+          13.66,
+          13.5,
+          13.4
+        ]
+      },
+      "ap10k_roi_nme": {
+        "mean": 17.19,
+        "std": 0.25,
+        "vals": [
+          17.06,
+          17.02,
+          17.48
+        ]
+      },
+      "fppi_clean": {
+        "mean": 0.439,
+        "std": 0.027,
+        "vals": [
+          0.408,
+          0.448,
+          0.46
+        ]
+      },
+      "per_class_clean": {
+        "bird": {
+          "mean": 57.05,
+          "std": 0.98,
+          "vals": [
+            56.13,
+            58.08,
+            56.94
+          ]
+        },
+        "mammal": {
+          "mean": 36.74,
+          "std": 0.05,
+          "vals": [
+            36.79,
+            36.75,
+            36.69
+          ]
+        },
+        "vehicle": {
+          "mean": 3.94,
+          "std": 0.41,
+          "vals": [
+            4.01,
+            4.31,
+            3.5
+          ]
+        },
+        "person": {
+          "mean": 15.04,
+          "std": 0.76,
+          "vals": [
+            15.92,
+            14.54,
+            14.66
+          ]
+        }
+      },
+      "per_class_clean_95": {
+        "bird": {
+          "mean": 25.09,
+          "std": 0.7,
+          "vals": [
+            25.09,
+            24.4,
+            25.79
+          ]
+        },
+        "mammal": {
+          "mean": 16.68,
+          "std": 0.47,
+          "vals": [
+            16.49,
+            17.22,
+            16.34
+          ]
+        },
+        "vehicle": {
+          "mean": 1.03,
+          "std": 0.16,
+          "vals": [
+            1.08,
+            1.16,
+            0.86
+          ]
+        },
+        "person": {
+          "mean": 4.23,
+          "std": 0.18,
+          "vals": [
+            4.43,
+            4.17,
+            4.08
+          ]
+        }
+      }
+    },
+    "lsq_int16head_qat": {
+      "clean_map50": {
+        "mean": 30.38,
+        "std": 0.61,
+        "vals": [
+          30.73,
+          30.73,
+          29.67
+        ]
+      },
+      "clean_map50_95": {
+        "mean": 12.93,
+        "std": 0.05,
+        "vals": [
+          12.94,
+          12.87,
+          12.97
+        ]
+      },
+      "bokeh_r3": {
+        "mean": 28.56,
+        "std": 0.46,
+        "vals": [
+          28.22,
+          29.08,
+          28.39
+        ]
+      },
+      "log_gamma": {
+        "mean": 28.8,
+        "std": 0.4,
+        "vals": [
+          29.21,
+          28.79,
+          28.41
+        ]
+      },
+      "motion_k7": {
+        "mean": 28.82,
+        "std": 0.33,
+        "vals": [
+          28.92,
+          29.08,
+          28.45
+        ]
+      },
+      "lowlight_pg": {
+        "mean": 24.19,
+        "std": 0.46,
+        "vals": [
+          23.9,
+          24.72,
+          23.94
+        ]
+      },
+      "cub_nme": {
+        "mean": 7.42,
+        "std": 0.16,
+        "vals": [
+          7.39,
+          7.6,
+          7.28
+        ]
+      },
+      "cub_rec10": {
+        "mean": 75.26,
+        "std": 0.44,
+        "vals": [
+          75.07,
+          74.94,
+          75.76
+        ]
+      },
+      "cub_roi_nme": {
+        "mean": 9.94,
+        "std": 0.26,
+        "vals": [
+          10.13,
+          10.05,
+          9.65
+        ]
+      },
+      "ap10k_nme": {
+        "mean": 13.43,
+        "std": 0.33,
+        "vals": [
+          13.74,
+          13.48,
+          13.08
+        ]
+      },
+      "ap10k_roi_nme": {
+        "mean": 17.25,
+        "std": 0.08,
+        "vals": [
+          17.19,
+          17.23,
+          17.34
+        ]
+      },
+      "fppi_clean": {
+        "mean": 0.318,
+        "std": 0.018,
+        "vals": [
+          0.304,
+          0.312,
+          0.338
+        ]
+      },
+      "per_class_clean": {
+        "bird": {
+          "mean": 61.68,
+          "std": 1.65,
+          "vals": [
+            61.49,
+            63.42,
+            60.14
+          ]
+        },
+        "mammal": {
+          "mean": 39.32,
+          "std": 0.34,
+          "vals": [
+            39.64,
+            39.36,
+            38.96
+          ]
+        },
+        "vehicle": {
+          "mean": 3.55,
+          "std": 0.33,
+          "vals": [
+            3.34,
+            3.93,
+            3.38
+          ]
+        },
+        "person": {
+          "mean": 16.95,
+          "std": 1.3,
+          "vals": [
+            18.45,
+            16.22,
+            16.19
+          ]
+        }
+      },
+      "per_class_clean_95": {
+        "bird": {
+          "mean": 28.02,
+          "std": 0.68,
+          "vals": [
+            28.09,
+            27.31,
+            28.67
+          ]
+        },
+        "mammal": {
+          "mean": 17.94,
+          "std": 0.53,
+          "vals": [
+            17.55,
+            18.55,
+            17.73
+          ]
+        },
+        "vehicle": {
+          "mean": 0.91,
+          "std": 0.07,
+          "vals": [
+            0.85,
+            0.99,
+            0.9
+          ]
+        },
+        "person": {
+          "mean": 4.82,
+          "std": 0.39,
+          "vals": [
+            5.27,
+            4.61,
+            4.59
+          ]
+        }
+      }
+    }
+  },
+  "manifest_summary": {
+    "wider_val_imgs": 3226,
+    "wider_realblur2_faces": 22,
+    "300w_imgs": 600,
+    "coco_face_neg_imgs": 500,
+    "animal_4cls_eval_imgs": 2005,
+    "animal_4cls_sources": {
+      "coco": 1205,
+      "cub200": 400,
+      "ap10k": 400
+    },
+    "animal_4cls_valid_boxes": {
+      "vehicle": 667,
+      "person": 1842,
+      "mammal": 1020,
+      "bird": 459
+    },
+    "animal_4cls_ignored_boxes": {
+      "person": 823,
+      "vehicle": 338,
+      "mammal": 96,
+      "bird": 23
+    },
+    "animal_4cls_img_presence": {
+      "vehicle": 330,
+      "person": 751,
+      "mammal": 659,
+      "bird": 432
+    },
+    "cub200_eye_imgs": 5623,
+    "ap10k_eye_imgs": 977,
+    "coco_animal_neg_imgs": 500
+  }
+}

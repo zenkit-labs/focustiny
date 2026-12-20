@@ -1,0 +1,248 @@
+{
+  "description": "All faces in WIDER FACE Val (3,226 imgs) with attribute blur==2, invalid==0, and resized width,height >= 10px at 128x96.",
+  "n_faces": 22,
+  "faces": [
+    {
+      "image": "1--Handshaking/1_Handshaking_Handshaking_1_411.jpg",
+      "box_128x96": [
+        107.75,
+        21.89,
+        124.0,
+        67.58
+      ],
+      "w_px": 16.25,
+      "h_px": 45.7
+    },
+    {
+      "image": "13--Interview/13_Interview_Interview_Sequences_13_187.jpg",
+      "box_128x96": [
+        102.0,
+        30.66,
+        113.0,
+        50.48
+      ],
+      "w_px": 11.0,
+      "h_px": 19.81
+    },
+    {
+      "image": "13--Interview/13_Interview_Interview_Sequences_13_37.jpg",
+      "box_128x96": [
+        31.25,
+        22.97,
+        41.5,
+        35.2
+      ],
+      "w_px": 10.25,
+      "h_px": 12.23
+    },
+    {
+      "image": "2--Demonstration/2_Demonstration_Protesters_2_24.jpg",
+      "box_128x96": [
+        36.88,
+        19.69,
+        48.25,
+        30.06
+      ],
+      "w_px": 11.38,
+      "h_px": 10.37
+    },
+    {
+      "image": "2--Demonstration/2_Demonstration_Political_Rally_2_940.jpg",
+      "box_128x96": [
+        26.0,
+        4.3,
+        41.25,
+        22.45
+      ],
+      "w_px": 15.25,
+      "h_px": 18.15
+    },
+    {
+      "image": "20--Family_Group/20_Family_Group_Family_Group_20_90.jpg",
+      "box_128x96": [
+        55.25,
+        3.5,
+        66.75,
+        24.0
+      ],
+      "w_px": 11.5,
+      "h_px": 20.5
+    },
+    {
+      "image": "23--Shoppers/23_Shoppers_Shoppers_23_122.jpg",
+      "box_128x96": [
+        91.25,
+        0.6,
+        108.0,
+        19.53
+      ],
+      "w_px": 16.75,
+      "h_px": 18.93
+    },
+    {
+      "image": "24--Soldier_Firing/24_Soldier_Firing_Soldier_Firing_24_329.jpg",
+      "box_128x96": [
+        108.75,
+        34.16,
+        124.75,
+        64.23
+      ],
+      "w_px": 16.0,
+      "h_px": 30.06
+    },
+    {
+      "image": "24--Soldier_Firing/24_Soldier_Firing_Soldier_Firing_24_95.jpg",
+      "box_128x96": [
+        65.75,
+        28.43,
+        75.75,
+        44.2
+      ],
+      "w_px": 10.0,
+      "h_px": 15.77
+    },
+    {
+      "image": "30--Surgeons/30_Surgeons_Surgeons_30_911.jpg",
+      "box_128x96": [
+        71.75,
+        38.32,
+        90.25,
+        60.49
+      ],
+      "w_px": 18.5,
+      "h_px": 22.17
+    },
+    {
+      "image": "31--Waiter_Waitress/31_Waiter_Waitress_Waiter_Waitress_31_212.jpg",
+      "box_128x96": [
+        72.75,
+        27.0,
+        88.25,
+        44.0
+      ],
+      "w_px": 15.5,
+      "h_px": 17.0
+    },
+    {
+      "image": "34--Baseball/34_Baseball_Baseball_34_580.jpg",
+      "box_128x96": [
+        54.12,
+        4.67,
+        76.25,
+        22.66
+      ],
+      "w_px": 22.12,
+      "h_px": 17.99
+    },
+    {
+      "image": "35--Basketball/35_Basketball_playingbasketball_35_636.jpg",
+      "box_128x96": [
+        108.25,
+        61.0,
+        119.5,
+        78.67
+      ],
+      "w_px": 11.25,
+      "h_px": 17.67
+    },
+    {
+      "image": "38--Tennis/38_Tennis_Tennis_38_501.jpg",
+      "box_128x96": [
+        18.25,
+        68.42,
+        29.0,
+        80.29
+      ],
+      "w_px": 10.75,
+      "h_px": 11.87
+    },
+    {
+      "image": "41--Swimming/41_Swimming_Swimmer_41_308.jpg",
+      "box_128x96": [
+        54.0,
+        48.55,
+        64.5,
+        59.86
+      ],
+      "w_px": 10.5,
+      "h_px": 11.31
+    },
+    {
+      "image": "41--Swimming/41_Swimming_Swimmer_41_704.jpg",
+      "box_128x96": [
+        11.25,
+        50.01,
+        27.0,
+        76.46
+      ],
+      "w_px": 15.75,
+      "h_px": 26.44
+    },
+    {
+      "image": "41--Swimming/41_Swimming_Swimming_41_240.jpg",
+      "box_128x96": [
+        52.0,
+        14.62,
+        66.25,
+        29.25
+      ],
+      "w_px": 14.25,
+      "h_px": 14.62
+    },
+    {
+      "image": "56--Voter/56_Voter_peoplevoting_56_21.jpg",
+      "box_128x96": [
+        80.5,
+        33.25,
+        96.75,
+        51.51
+      ],
+      "w_px": 16.25,
+      "h_px": 18.26
+    },
+    {
+      "image": "59--people--driving--car/59_peopledrivingcar_peopledrivingcar_59_202.jpg",
+      "box_128x96": [
+        53.75,
+        23.97,
+        68.25,
+        47.12
+      ],
+      "w_px": 14.5,
+      "h_px": 23.16
+    },
+    {
+      "image": "61--Street_Battle/61_Street_Battle_streetfight_61_815.jpg",
+      "box_128x96": [
+        50.0,
+        39.7,
+        65.0,
+        52.18
+      ],
+      "w_px": 15.0,
+      "h_px": 12.48
+    },
+    {
+      "image": "8--Election_Campain/8_Election_Campain_Election_Campaign_8_148.jpg",
+      "box_128x96": [
+        29.25,
+        37.12,
+        39.25,
+        50.88
+      ],
+      "w_px": 10.0,
+      "h_px": 13.75
+    },
+    {
+      "image": "9--Press_Conference/9_Press_Conference_Press_Conference_9_346.jpg",
+      "box_128x96": [
+        52.75,
+        13.88,
+        71.12,
+        27.83
+      ],
+      "w_px": 18.38,
+      "h_px": 13.95
+    }
+  ]
+}

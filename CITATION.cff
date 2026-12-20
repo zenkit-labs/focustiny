@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+title: "FocusTiny: Synthetic-Degradation-Aware, Pure-Integer Subject and Eye Detection Under Bounded SRAM"
+message: "If you use FocusTiny, its ANSI-C pure-integer core, or its evaluation manifests, please cite our paper."
+type: software
+authors:
+  - family-names: Zheng
+    given-names: Zhichen
+    email: zhichen@zenkit.ai
+    affiliation: Zenkit Labs
+  - family-names: Wang
+    given-names: Weiyang
+    email: weiyang@zenkit.ai
+    affiliation: Zenkit Labs
+repository-code: "https://github.com/zenkit-labs/focustiny"
+license: MIT
+keywords:
+  - embedded computer vision
+  - pure-integer inference
+  - subject and eye detection
+  - quantization-aware training
+  - structural reparameterization

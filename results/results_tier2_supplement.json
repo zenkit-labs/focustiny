@@ -1,0 +1,3532 @@
+{
+  "manifest_summary": {
+    "wider_val_imgs": 3226,
+    "wider_realblur2_faces": 22,
+    "300w_imgs": 600,
+    "coco_face_neg_imgs": 500,
+    "animal_4cls_eval_imgs": 2005,
+    "animal_4cls_sources": {
+      "coco": 1205,
+      "cub200": 400,
+      "ap10k": 400
+    },
+    "animal_4cls_valid_boxes": {
+      "vehicle": 667,
+      "person": 1842,
+      "mammal": 1020,
+      "bird": 459
+    },
+    "animal_4cls_ignored_boxes": {
+      "person": 823,
+      "vehicle": 338,
+      "mammal": 96,
+      "bird": 23
+    },
+    "animal_4cls_img_presence": {
+      "vehicle": 330,
+      "person": 751,
+      "mammal": 659,
+      "bird": 432
+    },
+    "cub200_eye_imgs": 5623,
+    "ap10k_eye_imgs": 977,
+    "coco_animal_neg_imgs": 500
+  },
+  "focusface_l_seed1024": {
+    "seed": 1024,
+    "macs_128x96_M": 7.8,
+    "params_K": 121.2,
+    "used_cwd_kd": false,
+    "fp32": {
+      "wider_clean": {
+        "ap50": 72.15,
+        "best_f1": 71.95,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 23.12,
+        "ap50_95": 32.34
+      },
+      "wider_clean_easy": 83.2,
+      "wider_clean_med": 75.49,
+      "wider_real_blur0_recall": {
+        "n_faces": 1885,
+        "hits": 1496,
+        "recall_pct": 79.36
+      },
+      "wider_real_blur2_recall": {
+        "n_faces": 22,
+        "hits": 5,
+        "recall_pct": 22.73
+      },
+      "wider_bokeh": {
+        "ap50": 61.36,
+        "best_f1": 62.35,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 17.47,
+        "ap50_95": 25.87
+      },
+      "wider_log_gamma": {
+        "ap50": 66.95,
+        "best_f1": 67.71,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 20.86,
+        "ap50_95": 29.68
+      },
+      "wider_motion": {
+        "ap50": 63.48,
+        "best_f1": 64.93,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 16.7,
+        "ap50_95": 26.2
+      },
+      "wider_lowlight_pg": {
+        "ap50": 50.46,
+        "best_f1": 54.68,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 11.13,
+        "ap50_95": 19.83
+      },
+      "300w_human_clean": {
+        "n_samples": 600,
+        "det_recall_pct": 83.0,
+        "nme_diag_pct": 6.97,
+        "nme_iod_pct": 30.43,
+        "eye_recall_10_pct": 67.33,
+        "eye_recall_05_pct": 40.67,
+        "n_evaluated": 498
+      },
+      "300w_human_bokeh": {
+        "n_samples": 600,
+        "det_recall_pct": 80.5,
+        "nme_diag_pct": 7.74,
+        "nme_iod_pct": 33.58,
+        "eye_recall_10_pct": 62.5,
+        "eye_recall_05_pct": 34.0,
+        "n_evaluated": 483
+      },
+      "fppi_clean": {
+        "n_neg_images": 500,
+        "score_thr": 0.45,
+        "total_fps": 32,
+        "fppi": 0.064,
+        "false_alarm_rate_pct": 6.4
+      },
+      "fppi_bokeh": {
+        "n_neg_images": 500,
+        "score_thr": 0.45,
+        "total_fps": 48,
+        "fppi": 0.096,
+        "false_alarm_rate_pct": 9.2
+      },
+      "roi_nom_clean": {
+        "n_samples": 300,
+        "det_recall_pct": 98.0,
+        "nme_diag_pct": 5.9,
+        "nme_iod_pct": 25.42,
+        "eye_recall_10_pct": 86.33,
+        "eye_recall_05_pct": 52.33,
+        "n_evaluated": 294
+      },
+      "roi_nom_bokeh": {
+        "n_samples": 300,
+        "det_recall_pct": 97.67,
+        "nme_diag_pct": 6.76,
+        "nme_iod_pct": 29.03,
+        "eye_recall_10_pct": 80.33,
+        "eye_recall_05_pct": 39.67,
+        "n_evaluated": 293
+      },
+      "roi_drift_clean": {
+        "n_samples": 300,
+        "det_recall_pct": 94.67,
+        "nme_diag_pct": 5.95,
+        "nme_iod_pct": 25.29,
+        "eye_recall_10_pct": 84.0,
+        "eye_recall_05_pct": 46.0,
+        "n_evaluated": 284
+      },
+      "roi_drift_bokeh": {
+        "n_samples": 300,
+        "det_recall_pct": 93.0,
+        "nme_diag_pct": 7.13,
+        "nme_iod_pct": 30.07,
+        "eye_recall_10_pct": 76.33,
+        "eye_recall_05_pct": 38.67,
+        "n_evaluated": 279
+      },
+      "roi_empty_neg": {
+        "n_neg_images": 200,
+        "score_thr": 0.45,
+        "total_fps": 10,
+        "fppi": 0.05,
+        "false_alarm_rate_pct": 5.0
+      }
+    },
+    "int8_ptq": {
+      "wider_clean": {
+        "ap50": 71.08,
+        "best_f1": 71.3,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 18.47,
+        "ap50_95": 30.38
+      },
+      "wider_clean_easy": 82.05,
+      "wider_clean_med": 74.41,
+      "wider_real_blur0_recall": {
+        "n_faces": 1885,
+        "hits": 1476,
+        "recall_pct": 78.3
+      },
+      "wider_real_blur2_recall": {
+        "n_faces": 22,
+        "hits": 5,
+        "recall_pct": 22.73
+      },
+      "pure_int_lut_wider_clean": {
+        "ap50": 71.12,
+        "best_f1": 71.32,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 18.29,
+        "ap50_95": 30.45
+      },
+      "pure_int_lut_delta_ap50": 0.04,
+      "wider_bokeh": {
+        "ap50": 60.77,
+        "best_f1": 62.58,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 14.29,
+        "ap50_95": 24.32
+      },
+      "wider_log_gamma": {
+        "ap50": 66.46,
+        "best_f1": 67.54,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 17.15,
+        "ap50_95": 28.0
+      },
+      "wider_motion": {
+        "ap50": 62.89,
+        "best_f1": 64.76,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 13.52,
+        "ap50_95": 25.05
+      },
+      "wider_lowlight_pg": {
+        "ap50": 49.7,
+        "best_f1": 54.19,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 10.14,
+        "ap50_95": 19.13
+      },
+      "defocus_sweep_ap50": {
+        "r0": 71.08,
+        "r2": 67.09,
+        "r3": 60.77,
+        "r5": 46.73,
+        "r7": 31.85
+      },
+      "300w_human_clean": {
+        "n_samples": 600,
+        "det_recall_pct": 81.5,
+        "nme_diag_pct": 6.84,
+        "nme_iod_pct": 29.58,
+        "eye_recall_10_pct": 67.5,
+        "eye_recall_05_pct": 39.83,
+        "n_evaluated": 489
+      },
+      "pure_int_lut_300w_clean": {
+        "n_samples": 600,
+        "det_recall_pct": 81.5,
+        "nme_diag_pct": 6.83,
+        "nme_iod_pct": 29.56,
+        "eye_recall_10_pct": 67.5,
+        "eye_recall_05_pct": 39.67,
+        "n_evaluated": 489
+      },
+      "pure_int_lut_delta_nme_iod": -0.02,
+      "300w_human_bokeh": {
+        "n_samples": 600,
+        "det_recall_pct": 79.5,
+        "nme_diag_pct": 7.87,
+        "nme_iod_pct": 34.25,
+        "eye_recall_10_pct": 61.33,
+        "eye_recall_05_pct": 35.0,
+        "n_evaluated": 477
+      },
+      "fppi_clean": {
+        "n_neg_images": 500,
+        "score_thr": 0.45,
+        "total_fps": 13,
+        "fppi": 0.026,
+        "false_alarm_rate_pct": 2.6
+      },
+      "fppi_bokeh": {
+        "n_neg_images": 500,
+        "score_thr": 0.45,
+        "total_fps": 24,
+        "fppi": 0.048,
+        "false_alarm_rate_pct": 4.6
+      },
+      "roi_nom_clean": {
+        "n_samples": 300,
+        "det_recall_pct": 98.33,
+        "nme_diag_pct": 6.15,
+        "nme_iod_pct": 26.47,
+        "eye_recall_10_pct": 85.67,
+        "eye_recall_05_pct": 49.67,
+        "n_evaluated": 295
+      },
+      "roi_nom_bokeh": {
+        "n_samples": 300,
+        "det_recall_pct": 97.67,
+        "nme_diag_pct": 6.81,
+        "nme_iod_pct": 29.23,
+        "eye_recall_10_pct": 79.67,
+        "eye_recall_05_pct": 40.67,
+        "n_evaluated": 293
+      },
+      "roi_drift_clean": {
+        "n_samples": 300,
+        "det_recall_pct": 94.33,
+        "nme_diag_pct": 6.01,
+        "nme_iod_pct": 25.54,
+        "eye_recall_10_pct": 83.33,
+        "eye_recall_05_pct": 46.67,
+        "n_evaluated": 283
+      },
+      "roi_drift_bokeh": {
+        "n_samples": 300,
+        "det_recall_pct": 92.67,
+        "nme_diag_pct": 7.05,
+        "nme_iod_pct": 29.84,
+        "eye_recall_10_pct": 76.0,
+        "eye_recall_05_pct": 39.67,
+        "n_evaluated": 278
+      },
+      "roi_empty_neg": {
+        "n_neg_images": 200,
+        "score_thr": 0.45,
+        "total_fps": 5,
+        "fppi": 0.025,
+        "false_alarm_rate_pct": 2.5
+      }
+    },
+    "lsq_int16head_qat": {
+      "wider_clean": {
+        "ap50": 71.97,
+        "best_f1": 72.27,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 23.38,
+        "ap50_95": 32.17
+      },
+      "wider_clean_easy": 83.14,
+      "wider_clean_med": 75.43,
+      "wider_real_blur0_recall": {
+        "n_faces": 1885,
+        "hits": 1494,
+        "recall_pct": 79.26
+      },
+      "wider_real_blur2_recall": {
+        "n_faces": 22,
+        "hits": 5,
+        "recall_pct": 22.73
+      },
+      "pure_int_lut_wider_clean": {
+        "ap50": 71.95,
+        "best_f1": 72.25,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 23.46,
+        "ap50_95": 32.18
+      },
+      "pure_int_lut_delta_ap50": -0.02,
+      "wider_bokeh": {
+        "ap50": 61.17,
+        "best_f1": 62.74,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 17.36,
+        "ap50_95": 25.7
+      },
+      "wider_log_gamma": {
+        "ap50": 66.47,
+        "best_f1": 68.01,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 21.51,
+        "ap50_95": 29.55
+      },
+      "wider_motion": {
+        "ap50": 63.11,
+        "best_f1": 64.78,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 15.6,
+        "ap50_95": 25.93
+      },
+      "wider_lowlight_pg": {
+        "ap50": 50.92,
+        "best_f1": 54.94,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 11.02,
+        "ap50_95": 19.95
+      },
+      "defocus_sweep_ap50": {
+        "r0": 71.97,
+        "r2": 67.97,
+        "r3": 61.17,
+        "r5": 46.82,
+        "r7": 32.59
+      },
+      "300w_human_clean": {
+        "n_samples": 600,
+        "det_recall_pct": 82.0,
+        "nme_diag_pct": 6.92,
+        "nme_iod_pct": 30.21,
+        "eye_recall_10_pct": 67.33,
+        "eye_recall_05_pct": 39.33,
+        "n_evaluated": 492
+      },
+      "pure_int_lut_300w_clean": {
+        "n_samples": 600,
+        "det_recall_pct": 82.0,
+        "nme_diag_pct": 6.92,
+        "nme_iod_pct": 30.21,
+        "eye_recall_10_pct": 67.17,
+        "eye_recall_05_pct": 39.5,
+        "n_evaluated": 492
+      },
+      "pure_int_lut_delta_nme_iod": 0.0,
+      "300w_human_bokeh": {
+        "n_samples": 600,
+        "det_recall_pct": 78.83,
+        "nme_diag_pct": 7.68,
+        "nme_iod_pct": 33.34,
+        "eye_recall_10_pct": 61.33,
+        "eye_recall_05_pct": 33.33,
+        "n_evaluated": 473
+      },
+      "fppi_clean": {
+        "n_neg_images": 500,
+        "score_thr": 0.45,
+        "total_fps": 29,
+        "fppi": 0.058,
+        "false_alarm_rate_pct": 5.8
+      },
+      "fppi_bokeh": {
+        "n_neg_images": 500,
+        "score_thr": 0.45,
+        "total_fps": 46,
+        "fppi": 0.092,
+        "false_alarm_rate_pct": 8.6
+      },
+      "roi_nom_clean": {
+        "n_samples": 300,
+        "det_recall_pct": 97.33,
+        "nme_diag_pct": 6.03,
+        "nme_iod_pct": 25.93,
+        "eye_recall_10_pct": 85.67,
+        "eye_recall_05_pct": 51.67,
+        "n_evaluated": 292
+      },
+      "roi_nom_bokeh": {
+        "n_samples": 300,
+        "det_recall_pct": 97.0,
+        "nme_diag_pct": 7.07,
+        "nme_iod_pct": 30.35,
+        "eye_recall_10_pct": 78.33,
+        "eye_recall_05_pct": 37.33,
+        "n_evaluated": 291
+      },
+      "roi_drift_clean": {
+        "n_samples": 300,
+        "det_recall_pct": 93.33,
+        "nme_diag_pct": 5.95,
+        "nme_iod_pct": 25.41,
+        "eye_recall_10_pct": 84.0,
+        "eye_recall_05_pct": 44.67,
+        "n_evaluated": 280
+      },
+      "roi_drift_bokeh": {
+        "n_samples": 300,
+        "det_recall_pct": 90.67,
+        "nme_diag_pct": 7.2,
+        "nme_iod_pct": 30.5,
+        "eye_recall_10_pct": 73.0,
+        "eye_recall_05_pct": 38.33,
+        "n_evaluated": 272
+      },
+      "roi_empty_neg": {
+        "n_neg_images": 200,
+        "score_thr": 0.45,
+        "total_fps": 9,
+        "fppi": 0.045,
+        "false_alarm_rate_pct": 4.5
+      }
+    },
+    "elapsed_min": 22.41
+  },
+  "focusface_l_seed2025": {
+    "seed": 2025,
+    "macs_128x96_M": 7.8,
+    "params_K": 121.2,
+    "used_cwd_kd": false,
+    "fp32": {
+      "wider_clean": {
+        "ap50": 71.72,
+        "best_f1": 72.2,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 23.13,
+        "ap50_95": 32.01
+      },
+      "wider_clean_easy": 83.4,
+      "wider_clean_med": 75.19,
+      "wider_real_blur0_recall": {
+        "n_faces": 1885,
+        "hits": 1482,
+        "recall_pct": 78.62
+      },
+      "wider_real_blur2_recall": {
+        "n_faces": 22,
+        "hits": 4,
+        "recall_pct": 18.18
+      },
+      "wider_bokeh": {
+        "ap50": 61.95,
+        "best_f1": 63.05,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 17.62,
+        "ap50_95": 26.06
+      },
+      "wider_log_gamma": {
+        "ap50": 65.93,
+        "best_f1": 66.72,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 21.58,
+        "ap50_95": 29.33
+      },
+      "wider_motion": {
+        "ap50": 62.14,
+        "best_f1": 64.47,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 14.65,
+        "ap50_95": 24.81
+      },
+      "wider_lowlight_pg": {
+        "ap50": 50.61,
+        "best_f1": 55.29,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 11.62,
+        "ap50_95": 19.95
+      },
+      "300w_human_clean": {
+        "n_samples": 600,
+        "det_recall_pct": 82.5,
+        "nme_diag_pct": 7.06,
+        "nme_iod_pct": 30.84,
+        "eye_recall_10_pct": 66.17,
+        "eye_recall_05_pct": 41.0,
+        "n_evaluated": 495
+      },
+      "300w_human_bokeh": {
+        "n_samples": 600,
+        "det_recall_pct": 80.0,
+        "nme_diag_pct": 7.84,
+        "nme_iod_pct": 34.05,
+        "eye_recall_10_pct": 61.0,
+        "eye_recall_05_pct": 34.17,
+        "n_evaluated": 480
+      },
+      "fppi_clean": {
+        "n_neg_images": 500,
+        "score_thr": 0.45,
+        "total_fps": 28,
+        "fppi": 0.056,
+        "false_alarm_rate_pct": 5.6
+      },
+      "fppi_bokeh": {
+        "n_neg_images": 500,
+        "score_thr": 0.45,
+        "total_fps": 38,
+        "fppi": 0.076,
+        "false_alarm_rate_pct": 7.6
+      },
+      "roi_nom_clean": {
+        "n_samples": 300,
+        "det_recall_pct": 98.33,
+        "nme_diag_pct": 6.0,
+        "nme_iod_pct": 25.95,
+        "eye_recall_10_pct": 87.0,
+        "eye_recall_05_pct": 54.67,
+        "n_evaluated": 295
+      },
+      "roi_nom_bokeh": {
+        "n_samples": 300,
+        "det_recall_pct": 98.67,
+        "nme_diag_pct": 6.7,
+        "nme_iod_pct": 28.9,
+        "eye_recall_10_pct": 83.0,
+        "eye_recall_05_pct": 46.67,
+        "n_evaluated": 296
+      },
+      "roi_drift_clean": {
+        "n_samples": 300,
+        "det_recall_pct": 96.67,
+        "nme_diag_pct": 6.19,
+        "nme_iod_pct": 26.28,
+        "eye_recall_10_pct": 83.0,
+        "eye_recall_05_pct": 45.33,
+        "n_evaluated": 290
+      },
+      "roi_drift_bokeh": {
+        "n_samples": 300,
+        "det_recall_pct": 95.0,
+        "nme_diag_pct": 7.21,
+        "nme_iod_pct": 30.49,
+        "eye_recall_10_pct": 75.33,
+        "eye_recall_05_pct": 37.67,
+        "n_evaluated": 285
+      },
+      "roi_empty_neg": {
+        "n_neg_images": 200,
+        "score_thr": 0.45,
+        "total_fps": 14,
+        "fppi": 0.07,
+        "false_alarm_rate_pct": 6.5
+      }
+    },
+    "int8_ptq": {
+      "wider_clean": {
+        "ap50": 70.43,
+        "best_f1": 71.03,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 19.05,
+        "ap50_95": 29.98
+      },
+      "wider_clean_easy": 81.41,
+      "wider_clean_med": 73.87,
+      "wider_real_blur0_recall": {
+        "n_faces": 1885,
+        "hits": 1454,
+        "recall_pct": 77.14
+      },
+      "wider_real_blur2_recall": {
+        "n_faces": 22,
+        "hits": 4,
+        "recall_pct": 18.18
+      },
+      "pure_int_lut_wider_clean": {
+        "ap50": 70.45,
+        "best_f1": 71.07,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 19.11,
+        "ap50_95": 30.02
+      },
+      "pure_int_lut_delta_ap50": 0.02,
+      "wider_bokeh": {
+        "ap50": 60.73,
+        "best_f1": 62.8,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 14.42,
+        "ap50_95": 24.52
+      },
+      "wider_log_gamma": {
+        "ap50": 65.61,
+        "best_f1": 66.82,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 19.29,
+        "ap50_95": 28.36
+      },
+      "wider_motion": {
+        "ap50": 60.84,
+        "best_f1": 63.45,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 12.5,
+        "ap50_95": 23.33
+      },
+      "wider_lowlight_pg": {
+        "ap50": 49.61,
+        "best_f1": 54.73,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 10.07,
+        "ap50_95": 19.12
+      },
+      "defocus_sweep_ap50": {
+        "r0": 70.43,
+        "r2": 66.76,
+        "r3": 60.73,
+        "r5": 46.69,
+        "r7": 31.81
+      },
+      "300w_human_clean": {
+        "n_samples": 600,
+        "det_recall_pct": 81.0,
+        "nme_diag_pct": 6.97,
+        "nme_iod_pct": 30.53,
+        "eye_recall_10_pct": 65.17,
+        "eye_recall_05_pct": 39.83,
+        "n_evaluated": 486
+      },
+      "pure_int_lut_300w_clean": {
+        "n_samples": 600,
+        "det_recall_pct": 81.17,
+        "nme_diag_pct": 7.03,
+        "nme_iod_pct": 30.73,
+        "eye_recall_10_pct": 65.0,
+        "eye_recall_05_pct": 40.0,
+        "n_evaluated": 487
+      },
+      "pure_int_lut_delta_nme_iod": 0.2,
+      "300w_human_bokeh": {
+        "n_samples": 600,
+        "det_recall_pct": 79.5,
+        "nme_diag_pct": 7.96,
+        "nme_iod_pct": 34.58,
+        "eye_recall_10_pct": 59.67,
+        "eye_recall_05_pct": 34.0,
+        "n_evaluated": 477
+      },
+      "fppi_clean": {
+        "n_neg_images": 500,
+        "score_thr": 0.45,
+        "total_fps": 9,
+        "fppi": 0.018,
+        "false_alarm_rate_pct": 1.8
+      },
+      "fppi_bokeh": {
+        "n_neg_images": 500,
+        "score_thr": 0.45,
+        "total_fps": 21,
+        "fppi": 0.042,
+        "false_alarm_rate_pct": 4.2
+      },
+      "roi_nom_clean": {
+        "n_samples": 300,
+        "det_recall_pct": 98.0,
+        "nme_diag_pct": 6.23,
+        "nme_iod_pct": 26.89,
+        "eye_recall_10_pct": 85.67,
+        "eye_recall_05_pct": 48.0,
+        "n_evaluated": 294
+      },
+      "roi_nom_bokeh": {
+        "n_samples": 300,
+        "det_recall_pct": 98.67,
+        "nme_diag_pct": 6.83,
+        "nme_iod_pct": 29.41,
+        "eye_recall_10_pct": 83.33,
+        "eye_recall_05_pct": 43.33,
+        "n_evaluated": 296
+      },
+      "roi_drift_clean": {
+        "n_samples": 300,
+        "det_recall_pct": 96.33,
+        "nme_diag_pct": 6.32,
+        "nme_iod_pct": 26.76,
+        "eye_recall_10_pct": 81.67,
+        "eye_recall_05_pct": 44.67,
+        "n_evaluated": 289
+      },
+      "roi_drift_bokeh": {
+        "n_samples": 300,
+        "det_recall_pct": 94.67,
+        "nme_diag_pct": 7.31,
+        "nme_iod_pct": 30.9,
+        "eye_recall_10_pct": 74.0,
+        "eye_recall_05_pct": 35.0,
+        "n_evaluated": 284
+      },
+      "roi_empty_neg": {
+        "n_neg_images": 200,
+        "score_thr": 0.45,
+        "total_fps": 7,
+        "fppi": 0.035,
+        "false_alarm_rate_pct": 3.5
+      }
+    },
+    "lsq_int16head_qat": {
+      "wider_clean": {
+        "ap50": 71.43,
+        "best_f1": 72.14,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 23.64,
+        "ap50_95": 32.01
+      },
+      "wider_clean_easy": 82.73,
+      "wider_clean_med": 74.89,
+      "wider_real_blur0_recall": {
+        "n_faces": 1885,
+        "hits": 1499,
+        "recall_pct": 79.52
+      },
+      "wider_real_blur2_recall": {
+        "n_faces": 22,
+        "hits": 7,
+        "recall_pct": 31.82
+      },
+      "pure_int_lut_wider_clean": {
+        "ap50": 71.37,
+        "best_f1": 72.11,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 23.64,
+        "ap50_95": 32.06
+      },
+      "pure_int_lut_delta_ap50": -0.06,
+      "wider_bokeh": {
+        "ap50": 62.35,
+        "best_f1": 63.58,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 17.77,
+        "ap50_95": 26.38
+      },
+      "wider_log_gamma": {
+        "ap50": 67.24,
+        "best_f1": 67.8,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 22.62,
+        "ap50_95": 29.87
+      },
+      "wider_motion": {
+        "ap50": 62.23,
+        "best_f1": 64.17,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 13.84,
+        "ap50_95": 24.69
+      },
+      "wider_lowlight_pg": {
+        "ap50": 50.59,
+        "best_f1": 55.16,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 11.87,
+        "ap50_95": 20.04
+      },
+      "defocus_sweep_ap50": {
+        "r0": 71.43,
+        "r2": 68.01,
+        "r3": 62.35,
+        "r5": 48.51,
+        "r7": 34.21
+      },
+      "300w_human_clean": {
+        "n_samples": 600,
+        "det_recall_pct": 85.0,
+        "nme_diag_pct": 7.24,
+        "nme_iod_pct": 31.7,
+        "eye_recall_10_pct": 65.83,
+        "eye_recall_05_pct": 42.67,
+        "n_evaluated": 510
+      },
+      "pure_int_lut_300w_clean": {
+        "n_samples": 600,
+        "det_recall_pct": 84.83,
+        "nme_diag_pct": 7.24,
+        "nme_iod_pct": 31.68,
+        "eye_recall_10_pct": 65.83,
+        "eye_recall_05_pct": 43.0,
+        "n_evaluated": 509
+      },
+      "pure_int_lut_delta_nme_iod": -0.02,
+      "300w_human_bokeh": {
+        "n_samples": 600,
+        "det_recall_pct": 80.83,
+        "nme_diag_pct": 8.04,
+        "nme_iod_pct": 35.09,
+        "eye_recall_10_pct": 59.5,
+        "eye_recall_05_pct": 34.5,
+        "n_evaluated": 485
+      },
+      "fppi_clean": {
+        "n_neg_images": 500,
+        "score_thr": 0.45,
+        "total_fps": 29,
+        "fppi": 0.058,
+        "false_alarm_rate_pct": 5.8
+      },
+      "fppi_bokeh": {
+        "n_neg_images": 500,
+        "score_thr": 0.45,
+        "total_fps": 38,
+        "fppi": 0.076,
+        "false_alarm_rate_pct": 7.6
+      },
+      "roi_nom_clean": {
+        "n_samples": 300,
+        "det_recall_pct": 98.0,
+        "nme_diag_pct": 6.11,
+        "nme_iod_pct": 26.32,
+        "eye_recall_10_pct": 86.0,
+        "eye_recall_05_pct": 49.33,
+        "n_evaluated": 294
+      },
+      "roi_nom_bokeh": {
+        "n_samples": 300,
+        "det_recall_pct": 98.0,
+        "nme_diag_pct": 6.91,
+        "nme_iod_pct": 29.8,
+        "eye_recall_10_pct": 82.0,
+        "eye_recall_05_pct": 45.0,
+        "n_evaluated": 294
+      },
+      "roi_drift_clean": {
+        "n_samples": 300,
+        "det_recall_pct": 96.0,
+        "nme_diag_pct": 6.32,
+        "nme_iod_pct": 26.79,
+        "eye_recall_10_pct": 82.33,
+        "eye_recall_05_pct": 46.67,
+        "n_evaluated": 288
+      },
+      "roi_drift_bokeh": {
+        "n_samples": 300,
+        "det_recall_pct": 94.33,
+        "nme_diag_pct": 7.23,
+        "nme_iod_pct": 30.53,
+        "eye_recall_10_pct": 74.33,
+        "eye_recall_05_pct": 38.33,
+        "n_evaluated": 283
+      },
+      "roi_empty_neg": {
+        "n_neg_images": 200,
+        "score_thr": 0.45,
+        "total_fps": 14,
+        "fppi": 0.07,
+        "false_alarm_rate_pct": 6.5
+      }
+    },
+    "elapsed_min": 22.35
+  },
+  "teacher_fp32_check": {
+    "macs_M": 224.33,
+    "wider_clean": {
+      "ap50": 87.24,
+      "best_f1": 86.04,
+      "nme_diag": 99.0,
+      "nme_iod": 99.0,
+      "eye_recall_10": 0.0,
+      "n_eye_eval": 0,
+      "ap75": 51.75,
+      "ap50_95": 49.08
+    }
+  },
+  "focusface_l_with_cwd_seed42": {
+    "seed": 42,
+    "macs_128x96_M": 7.8,
+    "params_K": 121.2,
+    "used_cwd_kd": true,
+    "cwd_w": 0.18,
+    "cwd_tau": 2.0,
+    "fp32": {
+      "wider_clean": {
+        "ap50": 73.45,
+        "best_f1": 73.33,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 27.09,
+        "ap50_95": 34.47
+      },
+      "wider_clean_easy": 84.94,
+      "wider_clean_med": 76.96,
+      "wider_real_blur0_recall": {
+        "n_faces": 1885,
+        "hits": 1508,
+        "recall_pct": 80.0
+      },
+      "wider_real_blur2_recall": {
+        "n_faces": 22,
+        "hits": 4,
+        "recall_pct": 18.18
+      },
+      "wider_bokeh": {
+        "ap50": 63.35,
+        "best_f1": 64.44,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 18.4,
+        "ap50_95": 27.37
+      },
+      "wider_log_gamma": {
+        "ap50": 68.09,
+        "best_f1": 68.88,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 23.68,
+        "ap50_95": 31.11
+      },
+      "wider_motion": {
+        "ap50": 64.23,
+        "best_f1": 65.4,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 17.23,
+        "ap50_95": 26.94
+      },
+      "wider_lowlight_pg": {
+        "ap50": 52.84,
+        "best_f1": 56.72,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 11.91,
+        "ap50_95": 20.73
+      },
+      "300w_human_clean": {
+        "n_samples": 600,
+        "det_recall_pct": 82.83,
+        "nme_diag_pct": 6.86,
+        "nme_iod_pct": 30.11,
+        "eye_recall_10_pct": 68.17,
+        "eye_recall_05_pct": 42.17,
+        "n_evaluated": 497
+      },
+      "300w_human_bokeh": {
+        "n_samples": 600,
+        "det_recall_pct": 79.67,
+        "nme_diag_pct": 8.18,
+        "nme_iod_pct": 35.58,
+        "eye_recall_10_pct": 59.0,
+        "eye_recall_05_pct": 31.0,
+        "n_evaluated": 478
+      },
+      "fppi_clean": {
+        "n_neg_images": 500,
+        "score_thr": 0.45,
+        "total_fps": 23,
+        "fppi": 0.046,
+        "false_alarm_rate_pct": 4.6
+      },
+      "fppi_bokeh": {
+        "n_neg_images": 500,
+        "score_thr": 0.45,
+        "total_fps": 37,
+        "fppi": 0.074,
+        "false_alarm_rate_pct": 7.4
+      },
+      "roi_nom_clean": {
+        "n_samples": 300,
+        "det_recall_pct": 99.33,
+        "nme_diag_pct": 5.83,
+        "nme_iod_pct": 25.08,
+        "eye_recall_10_pct": 91.0,
+        "eye_recall_05_pct": 50.0,
+        "n_evaluated": 298
+      },
+      "roi_nom_bokeh": {
+        "n_samples": 300,
+        "det_recall_pct": 98.33,
+        "nme_diag_pct": 7.05,
+        "nme_iod_pct": 30.46,
+        "eye_recall_10_pct": 79.0,
+        "eye_recall_05_pct": 40.67,
+        "n_evaluated": 295
+      },
+      "roi_drift_clean": {
+        "n_samples": 300,
+        "det_recall_pct": 98.0,
+        "nme_diag_pct": 5.67,
+        "nme_iod_pct": 23.97,
+        "eye_recall_10_pct": 88.67,
+        "eye_recall_05_pct": 53.67,
+        "n_evaluated": 294
+      },
+      "roi_drift_bokeh": {
+        "n_samples": 300,
+        "det_recall_pct": 96.0,
+        "nme_diag_pct": 7.21,
+        "nme_iod_pct": 30.54,
+        "eye_recall_10_pct": 77.0,
+        "eye_recall_05_pct": 44.0,
+        "n_evaluated": 288
+      },
+      "roi_empty_neg": {
+        "n_neg_images": 200,
+        "score_thr": 0.45,
+        "total_fps": 15,
+        "fppi": 0.075,
+        "false_alarm_rate_pct": 7.5
+      }
+    },
+    "int8_ptq": {
+      "wider_clean": {
+        "ap50": 72.4,
+        "best_f1": 72.87,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 22.62,
+        "ap50_95": 32.74
+      },
+      "wider_clean_easy": 83.64,
+      "wider_clean_med": 75.89,
+      "wider_real_blur0_recall": {
+        "n_faces": 1885,
+        "hits": 1476,
+        "recall_pct": 78.3
+      },
+      "wider_real_blur2_recall": {
+        "n_faces": 22,
+        "hits": 4,
+        "recall_pct": 18.18
+      },
+      "pure_int_lut_wider_clean": {
+        "ap50": 72.44,
+        "best_f1": 72.86,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 22.54,
+        "ap50_95": 32.79
+      },
+      "pure_int_lut_delta_ap50": 0.04,
+      "wider_bokeh": {
+        "ap50": 62.6,
+        "best_f1": 63.81,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 16.38,
+        "ap50_95": 26.17
+      },
+      "wider_log_gamma": {
+        "ap50": 67.72,
+        "best_f1": 68.84,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 21.24,
+        "ap50_95": 29.96
+      },
+      "wider_motion": {
+        "ap50": 63.75,
+        "best_f1": 64.84,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 14.96,
+        "ap50_95": 25.7
+      },
+      "wider_lowlight_pg": {
+        "ap50": 52.29,
+        "best_f1": 56.35,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 10.32,
+        "ap50_95": 20.2
+      },
+      "defocus_sweep_ap50": {
+        "r0": 72.4,
+        "r2": 68.89,
+        "r3": 62.6,
+        "r5": 47.95,
+        "r7": 31.87
+      },
+      "300w_human_clean": {
+        "n_samples": 600,
+        "det_recall_pct": 81.0,
+        "nme_diag_pct": 6.96,
+        "nme_iod_pct": 30.31,
+        "eye_recall_10_pct": 66.67,
+        "eye_recall_05_pct": 40.67,
+        "n_evaluated": 486
+      },
+      "pure_int_lut_300w_clean": {
+        "n_samples": 600,
+        "det_recall_pct": 81.0,
+        "nme_diag_pct": 6.96,
+        "nme_iod_pct": 30.32,
+        "eye_recall_10_pct": 66.83,
+        "eye_recall_05_pct": 40.83,
+        "n_evaluated": 486
+      },
+      "pure_int_lut_delta_nme_iod": 0.01,
+      "300w_human_bokeh": {
+        "n_samples": 600,
+        "det_recall_pct": 78.33,
+        "nme_diag_pct": 8.04,
+        "nme_iod_pct": 34.88,
+        "eye_recall_10_pct": 59.17,
+        "eye_recall_05_pct": 31.0,
+        "n_evaluated": 470
+      },
+      "fppi_clean": {
+        "n_neg_images": 500,
+        "score_thr": 0.45,
+        "total_fps": 18,
+        "fppi": 0.036,
+        "false_alarm_rate_pct": 3.6
+      },
+      "fppi_bokeh": {
+        "n_neg_images": 500,
+        "score_thr": 0.45,
+        "total_fps": 32,
+        "fppi": 0.064,
+        "false_alarm_rate_pct": 6.4
+      },
+      "roi_nom_clean": {
+        "n_samples": 300,
+        "det_recall_pct": 99.33,
+        "nme_diag_pct": 6.03,
+        "nme_iod_pct": 25.89,
+        "eye_recall_10_pct": 87.67,
+        "eye_recall_05_pct": 48.0,
+        "n_evaluated": 298
+      },
+      "roi_nom_bokeh": {
+        "n_samples": 300,
+        "det_recall_pct": 98.67,
+        "nme_diag_pct": 7.14,
+        "nme_iod_pct": 30.85,
+        "eye_recall_10_pct": 79.67,
+        "eye_recall_05_pct": 40.33,
+        "n_evaluated": 296
+      },
+      "roi_drift_clean": {
+        "n_samples": 300,
+        "det_recall_pct": 98.33,
+        "nme_diag_pct": 6.01,
+        "nme_iod_pct": 25.38,
+        "eye_recall_10_pct": 86.0,
+        "eye_recall_05_pct": 51.67,
+        "n_evaluated": 295
+      },
+      "roi_drift_bokeh": {
+        "n_samples": 300,
+        "det_recall_pct": 96.0,
+        "nme_diag_pct": 7.34,
+        "nme_iod_pct": 31.03,
+        "eye_recall_10_pct": 76.33,
+        "eye_recall_05_pct": 44.33,
+        "n_evaluated": 288
+      },
+      "roi_empty_neg": {
+        "n_neg_images": 200,
+        "score_thr": 0.45,
+        "total_fps": 11,
+        "fppi": 0.055,
+        "false_alarm_rate_pct": 5.5
+      }
+    },
+    "lsq_int16head_qat": {
+      "wider_clean": {
+        "ap50": 72.55,
+        "best_f1": 73.02,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 24.43,
+        "ap50_95": 33.41
+      },
+      "wider_clean_easy": 83.82,
+      "wider_clean_med": 76.03,
+      "wider_real_blur0_recall": {
+        "n_faces": 1885,
+        "hits": 1518,
+        "recall_pct": 80.53
+      },
+      "wider_real_blur2_recall": {
+        "n_faces": 22,
+        "hits": 4,
+        "recall_pct": 18.18
+      },
+      "pure_int_lut_wider_clean": {
+        "ap50": 72.86,
+        "best_f1": 73.1,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 24.56,
+        "ap50_95": 33.56
+      },
+      "pure_int_lut_delta_ap50": 0.31,
+      "wider_bokeh": {
+        "ap50": 62.81,
+        "best_f1": 64.18,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 17.3,
+        "ap50_95": 26.61
+      },
+      "wider_log_gamma": {
+        "ap50": 67.38,
+        "best_f1": 68.67,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 22.79,
+        "ap50_95": 30.38
+      },
+      "wider_motion": {
+        "ap50": 62.37,
+        "best_f1": 64.22,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 15.11,
+        "ap50_95": 25.18
+      },
+      "wider_lowlight_pg": {
+        "ap50": 52.2,
+        "best_f1": 56.28,
+        "nme_diag": 99.0,
+        "nme_iod": 99.0,
+        "eye_recall_10": 0.0,
+        "n_eye_eval": 0,
+        "ap75": 12.14,
+        "ap50_95": 20.53
+      },
+      "defocus_sweep_ap50": {
+        "r0": 72.55,
+        "r2": 68.42,
+        "r3": 62.81,
+        "r5": 48.16,
+        "r7": 31.69
+      },
+      "300w_human_clean": {
+        "n_samples": 600,
+        "det_recall_pct": 84.0,
+        "nme_diag_pct": 7.08,
+        "nme_iod_pct": 31.18,
+        "eye_recall_10_pct": 67.33,
+        "eye_recall_05_pct": 42.83,
+        "n_evaluated": 504
+      },
+      "pure_int_lut_300w_clean": {
+        "n_samples": 600,
+        "det_recall_pct": 84.0,
+        "nme_diag_pct": 7.08,
+        "nme_iod_pct": 31.17,
+        "eye_recall_10_pct": 67.17,
+        "eye_recall_05_pct": 42.5,
+        "n_evaluated": 504
+      },
+      "pure_int_lut_delta_nme_iod": -0.01,
+      "300w_human_bokeh": {
+        "n_samples": 600,
+        "det_recall_pct": 81.17,
+        "nme_diag_pct": 8.18,
+        "nme_iod_pct": 35.71,
+        "eye_recall_10_pct": 60.0,
+        "eye_recall_05_pct": 32.83,
+        "n_evaluated": 487
+      },
+      "fppi_clean": {
+        "n_neg_images": 500,
+        "score_thr": 0.45,
+        "total_fps": 32,
+        "fppi": 0.064,
+        "false_alarm_rate_pct": 6.2
+      },
+      "fppi_bokeh": {
+        "n_neg_images": 500,
+        "score_thr": 0.45,
+        "total_fps": 45,
+        "fppi": 0.09,
+        "false_alarm_rate_pct": 8.8
+      },
+      "roi_nom_clean": {
+        "n_samples": 300,
+        "det_recall_pct": 99.33,
+        "nme_diag_pct": 5.9,
+        "nme_iod_pct": 25.38,
+        "eye_recall_10_pct": 88.67,
+        "eye_recall_05_pct": 50.67,
+        "n_evaluated": 298
+      },
+      "roi_nom_bokeh": {
+        "n_samples": 300,
+        "det_recall_pct": 98.67,
+        "nme_diag_pct": 7.2,
+        "nme_iod_pct": 31.13,
+        "eye_recall_10_pct": 77.67,
+        "eye_recall_05_pct": 40.33,
+        "n_evaluated": 296
+      },
+      "roi_drift_clean": {
+        "n_samples": 300,
+        "det_recall_pct": 98.33,
+        "nme_diag_pct": 5.99,
+        "nme_iod_pct": 25.36,
+        "eye_recall_10_pct": 86.0,
+        "eye_recall_05_pct": 51.67,
+        "n_evaluated": 295
+      },
+      "roi_drift_bokeh": {
+        "n_samples": 300,
+        "det_recall_pct": 97.0,
+        "nme_diag_pct": 7.35,
+        "nme_iod_pct": 31.11,
+        "eye_recall_10_pct": 75.33,
+        "eye_recall_05_pct": 44.33,
+        "n_evaluated": 291
+      },
+      "roi_empty_neg": {
+        "n_neg_images": 200,
+        "score_thr": 0.45,
+        "total_fps": 16,
+        "fppi": 0.08,
+        "false_alarm_rate_pct": 8.0
+      }
+    },
+    "elapsed_min": 30.21
+  },
+  "focusanimal_l_seed1024": {
+    "seed": 1024,
+    "macs_160x128_M": 9.56,
+    "macs_roi_96x96_M": 4.3,
+    "params_K": 124.2,
+    "fp32": {
+      "det4_clean": {
+        "mAP50": 29.39,
+        "mAP50_95": 12.08,
+        "per_class": {
+          "bird": {
+            "ap50": 59.9,
+            "best_f1": 64.11,
+            "nme_diag": 10.37,
+            "nme_iod": 53.02,
+            "eye_recall_10": 57.89,
+            "n_eye_eval": 13,
+            "ap75": 18.27,
+            "ap50_95": 25.55
+          },
+          "mammal": {
+            "ap50": 38.17,
+            "best_f1": 45.02,
+            "nme_diag": 12.45,
+            "nme_iod": 89.98,
+            "eye_recall_10": 37.46,
+            "n_eye_eval": 230,
+            "ap75": 14.82,
+            "ap50_95": 17.29
+          },
+          "vehicle": {
+            "ap50": 4.05,
+            "best_f1": 13.05,
+            "nme_diag": 99.0,
+            "nme_iod": 99.0,
+            "eye_recall_10": 0.0,
+            "n_eye_eval": 0,
+            "ap75": 0.29,
+            "ap50_95": 1.09
+          },
+          "person": {
+            "ap50": 15.45,
+            "best_f1": 26.05,
+            "nme_diag": 9.18,
+            "nme_iod": 78.62,
+            "eye_recall_10": 14.86,
+            "n_eye_eval": 171,
+            "ap75": 1.22,
+            "ap50_95": 4.39
+          }
+        },
+        "bird_nme_diag": 10.37,
+        "bird_eye_recall_10": 57.89,
+        "mammal_nme_diag": 12.45,
+        "mammal_eye_recall_10": 37.46
+      },
+      "det4_bokeh": {
+        "mAP50": 27.33,
+        "mAP50_95": 11.22,
+        "per_class": {
+          "bird": {
+            "ap50": 55.83,
+            "best_f1": 61.31,
+            "nme_diag": 10.11,
+            "nme_iod": 51.78,
+            "eye_recall_10": 52.63,
+            "n_eye_eval": 14,
+            "ap75": 15.41,
+            "ap50_95": 23.34
+          },
+          "mammal": {
+            "ap50": 35.59,
+            "best_f1": 43.22,
+            "nme_diag": 12.89,
+            "nme_iod": 94.38,
+            "eye_recall_10": 38.1,
+            "n_eye_eval": 231,
+            "ap75": 14.23,
+            "ap50_95": 16.53
+          },
+          "vehicle": {
+            "ap50": 4.22,
+            "best_f1": 13.56,
+            "nme_diag": 99.0,
+            "nme_iod": 99.0,
+            "eye_recall_10": 0.0,
+            "n_eye_eval": 0,
+            "ap75": 0.39,
+            "ap50_95": 1.23
+          },
+          "person": {
+            "ap50": 13.68,
+            "best_f1": 24.88,
+            "nme_diag": 9.66,
+            "nme_iod": 77.46,
+            "eye_recall_10": 12.65,
+            "n_eye_eval": 156,
+            "ap75": 1.13,
+            "ap50_95": 3.78
+          }
+        },
+        "bird_nme_diag": 10.11,
+        "bird_eye_recall_10": 52.63,
+        "mammal_nme_diag": 12.89,
+        "mammal_eye_recall_10": 38.1
+      },
+      "det4_log_gamma": {
+        "mAP50": 27.22,
+        "mAP50_95": 11.1,
+        "per_class": {
+          "bird": {
+            "ap50": 55.8,
+            "best_f1": 60.16,
+            "nme_diag": 10.24,
+            "nme_iod": 54.65,
+            "eye_recall_10": 57.89,
+            "n_eye_eval": 13,
+            "ap75": 16.75,
+            "ap50_95": 23.62
+          },
+          "mammal": {
+            "ap50": 35.03,
+            "best_f1": 43.04,
+            "nme_diag": 12.96,
+            "nme_iod": 89.75,
+            "eye_recall_10": 37.78,
+            "n_eye_eval": 229,
+            "ap75": 13.14,
+            "ap50_95": 15.71
+          },
+          "vehicle": {
+            "ap50": 3.43,
+            "best_f1": 10.85,
+            "nme_diag": 99.0,
+            "nme_iod": 99.0,
+            "eye_recall_10": 0.0,
+            "n_eye_eval": 0,
+            "ap75": 0.39,
+            "ap50_95": 0.92
+          },
+          "person": {
+            "ap50": 14.63,
+            "best_f1": 25.3,
+            "nme_diag": 8.67,
+            "nme_iod": 92.56,
+            "eye_recall_10": 8.47,
+            "n_eye_eval": 93,
+            "ap75": 1.35,
+            "ap50_95": 4.14
+          }
+        },
+        "bird_nme_diag": 10.24,
+        "bird_eye_recall_10": 57.89,
+        "mammal_nme_diag": 12.96,
+        "mammal_eye_recall_10": 37.78
+      },
+      "det4_motion": {
+        "mAP50": 26.79,
+        "mAP50_95": 11.02,
+        "per_class": {
+          "bird": {
+            "ap50": 55.68,
+            "best_f1": 59.9,
+            "nme_diag": 10.95,
+            "nme_iod": 52.11,
+            "eye_recall_10": 47.37,
+            "n_eye_eval": 13,
+            "ap75": 17.41,
+            "ap50_95": 23.73
+          },
+          "mammal": {
+            "ap50": 35.21,
+            "best_f1": 43.46,
+            "nme_diag": 12.67,
+            "nme_iod": 91.52,
+            "eye_recall_10": 37.14,
+            "n_eye_eval": 220,
+            "ap75": 13.54,
+            "ap50_95": 15.76
+          },
+          "vehicle": {
+            "ap50": 3.96,
+            "best_f1": 12.91,
+            "nme_diag": 99.0,
+            "nme_iod": 99.0,
+            "eye_recall_10": 0.0,
+            "n_eye_eval": 0,
+            "ap75": 0.58,
+            "ap50_95": 1.2
+          },
+          "person": {
+            "ap50": 12.33,
+            "best_f1": 23.44,
+            "nme_diag": 9.44,
+            "nme_iod": 83.87,
+            "eye_recall_10": 12.78,
+            "n_eye_eval": 148,
+            "ap75": 1.07,
+            "ap50_95": 3.4
+          }
+        },
+        "bird_nme_diag": 10.95,
+        "bird_eye_recall_10": 47.37,
+        "mammal_nme_diag": 12.67,
+        "mammal_eye_recall_10": 37.14
+      },
+      "det4_lowlight_pg": {
+        "mAP50": 23.13,
+        "mAP50_95": 9.14,
+        "per_class": {
+          "bird": {
+            "ap50": 48.34,
+            "best_f1": 54.11,
+            "nme_diag": 10.11,
+            "nme_iod": 67.23,
+            "eye_recall_10": 42.11,
+            "n_eye_eval": 14,
+            "ap75": 12.48,
+            "ap50_95": 19.61
+          },
+          "mammal": {
+            "ap50": 29.29,
+            "best_f1": 38.6,
+            "nme_diag": 13.59,
+            "nme_iod": 90.99,
+            "eye_recall_10": 32.06,
+            "n_eye_eval": 216,
+            "ap75": 9.78,
+            "ap50_95": 12.87
+          },
+          "vehicle": {
+            "ap50": 3.12,
+            "best_f1": 11.65,
+            "nme_diag": 99.0,
+            "nme_iod": 99.0,
+            "eye_recall_10": 0.0,
+            "n_eye_eval": 0,
+            "ap75": 0.29,
+            "ap50_95": 0.82
+          },
+          "person": {
+            "ap50": 11.79,
+            "best_f1": 22.19,
+            "nme_diag": 9.13,
+            "nme_iod": 78.03,
+            "eye_recall_10": 5.87,
+            "n_eye_eval": 76,
+            "ap75": 0.86,
+            "ap50_95": 3.27
+          }
+        },
+        "bird_nme_diag": 10.11,
+        "bird_eye_recall_10": 42.11,
+        "mammal_nme_diag": 13.59,
+        "mammal_eye_recall_10": 32.06
+      },
+      "cub200_human_full_clean": {
+        "n_samples": 5623,
+        "det_recall_pct": 92.19,
+        "nme_diag_pct": 7.6,
+        "nme_iod_pct": 69.31,
+        "eye_recall_10_pct": 73.89,
+        "eye_recall_05_pct": 49.97,
+        "n_evaluated": 5184
+      },
+      "cub200_human_roi_clean": {
+        "n_samples": 1868,
+        "det_recall_pct": 97.22,
+        "nme_diag_pct": 9.94,
+        "nme_iod_pct": 102.8,
+        "eye_recall_10_pct": 66.06,
+        "eye_recall_05_pct": 33.78,
+        "n_evaluated": 1816
+      },
+      "cub200_human_full_bokeh": {
+        "n_samples": 5623,
+        "det_recall_pct": 89.76,
+        "nme_diag_pct": 7.8,
+        "nme_iod_pct": 71.06,
+        "eye_recall_10_pct": 70.53,
+        "eye_recall_05_pct": 46.93,
+        "n_evaluated": 5047
+      },
+      "cub200_human_roi_bokeh": {
+        "n_samples": 1868,
+        "det_recall_pct": 96.36,
+        "nme_diag_pct": 10.35,
+        "nme_iod_pct": 101.46,
+        "eye_recall_10_pct": 63.01,
+        "eye_recall_05_pct": 31.21,
+        "n_evaluated": 1800
+      },
+      "ap10k_human_full_clean": {
+        "n_samples": 977,
+        "det_recall_pct": 89.87,
+        "nme_diag_pct": 13.67,
+        "nme_iod_pct": 89.32,
+        "eye_recall_10_pct": 45.04,
+        "eye_recall_05_pct": 19.55,
+        "n_evaluated": 878
+      },
+      "ap10k_human_roi_clean": {
+        "n_samples": 977,
+        "det_recall_pct": 96.72,
+        "nme_diag_pct": 16.96,
+        "nme_iod_pct": 123.03,
+        "eye_recall_10_pct": 32.86,
+        "eye_recall_05_pct": 10.03,
+        "n_evaluated": 945
+      },
+      "ap10k_human_full_bokeh": {
+        "n_samples": 977,
+        "det_recall_pct": 88.95,
+        "nme_diag_pct": 14.13,
+        "nme_iod_pct": 94.31,
+        "eye_recall_10_pct": 42.68,
+        "eye_recall_05_pct": 17.3,
+        "n_evaluated": 869
+      },
+      "ap10k_human_roi_bokeh": {
+        "n_samples": 977,
+        "det_recall_pct": 96.42,
+        "nme_diag_pct": 17.48,
+        "nme_iod_pct": 128.35,
+        "eye_recall_10_pct": 32.04,
+        "eye_recall_05_pct": 8.09,
+        "n_evaluated": 942
+      },
+      "fppi_clean": {
+        "n_neg_images": 500,
+        "score_thr": 0.45,
+        "total_fps": 216,
+        "fppi": 0.432,
+        "false_alarm_rate_pct": 38.0
+      },
+      "fppi_bokeh": {
+        "n_neg_images": 500,
+        "score_thr": 0.45,
+        "total_fps": 240,
+        "fppi": 0.48,
+        "false_alarm_rate_pct": 42.0
+      }
+    },
+    "int8_ptq": {
+      "det4_clean": {
+        "mAP50": 28.42,
+        "mAP50_95": 11.74,
+        "per_class": {
+          "bird": {
+            "ap50": 58.08,
+            "best_f1": 63.27,
+            "nme_diag": 11.1,
+            "nme_iod": 60.69,
+            "eye_recall_10": 52.63,
+            "n_eye_eval": 13,
+            "ap75": 16.33,
+            "ap50_95": 24.4
+          },
+          "mammal": {
+            "ap50": 36.75,
+            "best_f1": 44.11,
+            "nme_diag": 12.07,
+            "nme_iod": 84.19,
+            "eye_recall_10": 40.32,
+            "n_eye_eval": 230,
+            "ap75": 15.08,
+            "ap50_95": 17.22
+          },
+          "vehicle": {
+            "ap50": 4.31,
+            "best_f1": 13.15,
+            "nme_diag": 99.0,
+            "nme_iod": 99.0,
+            "eye_recall_10": 0.0,
+            "n_eye_eval": 0,
+            "ap75": 0.22,
+            "ap50_95": 1.16
+          },
+          "person": {
+            "ap50": 14.54,
+            "best_f1": 24.89,
+            "nme_diag": 9.39,
+            "nme_iod": 91.23,
+            "eye_recall_10": 12.78,
+            "n_eye_eval": 155,
+            "ap75": 1.0,
+            "ap50_95": 4.17
+          }
+        },
+        "bird_nme_diag": 11.1,
+        "bird_eye_recall_10": 52.63,
+        "mammal_nme_diag": 12.07,
+        "mammal_eye_recall_10": 40.32
+      },
+      "det4_bokeh": {
+        "mAP50": 26.42,
+        "mAP50_95": 10.85,
+        "per_class": {
+          "bird": {
+            "ap50": 54.15,
+            "best_f1": 60.23,
+            "nme_diag": 10.3,
+            "nme_iod": 58.36,
+            "eye_recall_10": 52.63,
+            "n_eye_eval": 13,
+            "ap75": 15.18,
+            "ap50_95": 22.33
+          },
+          "mammal": {
+            "ap50": 34.55,
+            "best_f1": 42.17,
+            "nme_diag": 12.8,
+            "nme_iod": 90.99,
+            "eye_recall_10": 39.05,
+            "n_eye_eval": 229,
+            "ap75": 14.13,
+            "ap50_95": 16.34
+          },
+          "vehicle": {
+            "ap50": 4.19,
+            "best_f1": 13.34,
+            "nme_diag": 99.0,
+            "nme_iod": 99.0,
+            "eye_recall_10": 0.0,
+            "n_eye_eval": 0,
+            "ap75": 0.39,
+            "ap50_95": 1.2
+          },
+          "person": {
+            "ap50": 12.78,
+            "best_f1": 23.59,
+            "nme_diag": 10.11,
+            "nme_iod": 80.99,
+            "eye_recall_10": 11.73,
+            "n_eye_eval": 145,
+            "ap75": 1.02,
+            "ap50_95": 3.54
+          }
+        },
+        "bird_nme_diag": 10.3,
+        "bird_eye_recall_10": 52.63,
+        "mammal_nme_diag": 12.8,
+        "mammal_eye_recall_10": 39.05
+      },
+      "det4_log_gamma": {
+        "mAP50": 26.55,
+        "mAP50_95": 10.92,
+        "per_class": {
+          "bird": {
+            "ap50": 55.42,
+            "best_f1": 60.26,
+            "nme_diag": 9.89,
+            "nme_iod": 49.11,
+            "eye_recall_10": 57.89,
+            "n_eye_eval": 13,
+            "ap75": 16.44,
+            "ap50_95": 23.5
+          },
+          "mammal": {
+            "ap50": 33.43,
+            "best_f1": 42.34,
+            "nme_diag": 12.89,
+            "nme_iod": 89.17,
+            "eye_recall_10": 38.41,
+            "n_eye_eval": 228,
+            "ap75": 13.19,
+            "ap50_95": 15.25
+          },
+          "vehicle": {
+            "ap50": 3.63,
+            "best_f1": 11.29,
+            "nme_diag": 99.0,
+            "nme_iod": 99.0,
+            "eye_recall_10": 0.0,
+            "n_eye_eval": 0,
+            "ap75": 0.43,
+            "ap50_95": 1.0
+          },
+          "person": {
+            "ap50": 13.74,
+            "best_f1": 24.33,
+            "nme_diag": 8.35,
+            "nme_iod": 96.02,
+            "eye_recall_10": 7.3,
+            "n_eye_eval": 83,
+            "ap75": 1.35,
+            "ap50_95": 3.94
+          }
+        },
+        "bird_nme_diag": 9.89,
+        "bird_eye_recall_10": 57.89,
+        "mammal_nme_diag": 12.89,
+        "mammal_eye_recall_10": 38.41
+      },
+      "det4_motion": {
+        "mAP50": 25.91,
+        "mAP50_95": 10.8,
+        "per_class": {
+          "bird": {
+            "ap50": 53.39,
+            "best_f1": 58.75,
+            "nme_diag": 11.84,
+            "nme_iod": 59.72,
+            "eye_recall_10": 47.37,
+            "n_eye_eval": 13,
+            "ap75": 16.04,
+            "ap50_95": 22.89
+          },
+          "mammal": {
+            "ap50": 34.22,
+            "best_f1": 42.2,
+            "nme_diag": 12.79,
+            "nme_iod": 96.04,
+            "eye_recall_10": 37.14,
+            "n_eye_eval": 220,
+            "ap75": 13.78,
+            "ap50_95": 15.83
+          },
+          "vehicle": {
+            "ap50": 4.03,
+            "best_f1": 13.12,
+            "nme_diag": 99.0,
+            "nme_iod": 99.0,
+            "eye_recall_10": 0.0,
+            "n_eye_eval": 0,
+            "ap75": 0.52,
+            "ap50_95": 1.19
+          },
+          "person": {
+            "ap50": 12.02,
+            "best_f1": 23.02,
+            "nme_diag": 10.08,
+            "nme_iod": 98.9,
+            "eye_recall_10": 10.95,
+            "n_eye_eval": 138,
+            "ap75": 1.03,
+            "ap50_95": 3.31
+          }
+        },
+        "bird_nme_diag": 11.84,
+        "bird_eye_recall_10": 47.37,
+        "mammal_nme_diag": 12.79,
+        "mammal_eye_recall_10": 37.14
+      },
+      "det4_lowlight_pg": {
+        "mAP50": 22.6,
+        "mAP50_95": 8.94,
+        "per_class": {
+          "bird": {
+            "ap50": 46.9,
+            "best_f1": 52.54,
+            "nme_diag": 10.33,
+            "nme_iod": 68.96,
+            "eye_recall_10": 36.84,
+            "n_eye_eval": 14,
+            "ap75": 12.33,
+            "ap50_95": 18.99
+          },
+          "mammal": {
+            "ap50": 29.13,
+            "best_f1": 38.58,
+            "nme_diag": 13.34,
+            "nme_iod": 89.15,
+            "eye_recall_10": 34.29,
+            "n_eye_eval": 216,
+            "ap75": 10.09,
+            "ap50_95": 12.82
+          },
+          "vehicle": {
+            "ap50": 3.03,
+            "best_f1": 11.45,
+            "nme_diag": 99.0,
+            "nme_iod": 99.0,
+            "eye_recall_10": 0.0,
+            "n_eye_eval": 0,
+            "ap75": 0.3,
+            "ap50_95": 0.8
+          },
+          "person": {
+            "ap50": 11.33,
+            "best_f1": 21.9,
+            "nme_diag": 9.37,
+            "nme_iod": 85.51,
+            "eye_recall_10": 4.95,
+            "n_eye_eval": 69,
+            "ap75": 0.72,
+            "ap50_95": 3.14
+          }
+        },
+        "bird_nme_diag": 10.33,
+        "bird_eye_recall_10": 36.84,
+        "mammal_nme_diag": 13.34,
+        "mammal_eye_recall_10": 34.29
+      },
+      "cub200_human_full_clean": {
+        "n_samples": 5623,
+        "det_recall_pct": 91.3,
+        "nme_diag_pct": 7.62,
+        "nme_iod_pct": 68.19,
+        "eye_recall_10_pct": 73.06,
+        "eye_recall_05_pct": 49.19,
+        "n_evaluated": 5134
+      },
+      "cub200_human_roi_clean": {
+        "n_samples": 1868,
+        "det_recall_pct": 97.0,
+        "nme_diag_pct": 10.1,
+        "nme_iod_pct": 102.46,
+        "eye_recall_10_pct": 64.67,
+        "eye_recall_05_pct": 32.71,
+        "n_evaluated": 1812
+      },
+      "cub200_human_full_bokeh": {
+        "n_samples": 5623,
+        "det_recall_pct": 88.99,
+        "nme_diag_pct": 7.86,
+        "nme_iod_pct": 70.72,
+        "eye_recall_10_pct": 69.98,
+        "eye_recall_05_pct": 46.58,
+        "n_evaluated": 5004
+      },
+      "cub200_human_roi_bokeh": {
+        "n_samples": 1868,
+        "det_recall_pct": 96.2,
+        "nme_diag_pct": 10.47,
+        "nme_iod_pct": 103.29,
+        "eye_recall_10_pct": 62.63,
+        "eye_recall_05_pct": 30.46,
+        "n_evaluated": 1797
+      },
+      "ap10k_human_full_clean": {
+        "n_samples": 977,
+        "det_recall_pct": 89.76,
+        "nme_diag_pct": 13.5,
+        "nme_iod_pct": 87.47,
+        "eye_recall_10_pct": 45.96,
+        "eye_recall_05_pct": 18.73,
+        "n_evaluated": 877
+      },
+      "ap10k_human_roi_clean": {
+        "n_samples": 977,
+        "det_recall_pct": 96.72,
+        "nme_diag_pct": 17.02,
+        "nme_iod_pct": 122.61,
+        "eye_recall_10_pct": 32.86,
+        "eye_recall_05_pct": 9.62,
+        "n_evaluated": 945
+      },
+      "ap10k_human_full_bokeh": {
+        "n_samples": 977,
+        "det_recall_pct": 88.64,
+        "nme_diag_pct": 14.04,
+        "nme_iod_pct": 92.09,
+        "eye_recall_10_pct": 41.97,
+        "eye_recall_05_pct": 17.09,
+        "n_evaluated": 866
+      },
+      "ap10k_human_roi_bokeh": {
+        "n_samples": 977,
+        "det_recall_pct": 96.32,
+        "nme_diag_pct": 17.34,
+        "nme_iod_pct": 124.79,
+        "eye_recall_10_pct": 31.42,
+        "eye_recall_05_pct": 7.88,
+        "n_evaluated": 941
+      },
+      "fppi_clean": {
+        "n_neg_images": 500,
+        "score_thr": 0.45,
+        "total_fps": 224,
+        "fppi": 0.448,
+        "false_alarm_rate_pct": 40.0
+      },
+      "fppi_bokeh": {
+        "n_neg_images": 500,
+        "score_thr": 0.45,
+        "total_fps": 246,
+        "fppi": 0.492,
+        "false_alarm_rate_pct": 43.6
+      }
+    },
+    "lsq_int16head_qat": {
+      "det4_clean": {
+        "mAP50": 30.73,
+        "mAP50_95": 12.87,
+        "per_class": {
+          "bird": {
+            "ap50": 63.42,
+            "best_f1": 66.13,
+            "nme_diag": 11.15,
+            "nme_iod": 59.34,
+            "eye_recall_10": 47.37,
+            "n_eye_eval": 13,
+            "ap75": 18.46,
+            "ap50_95": 27.31
+          },
+          "mammal": {
+            "ap50": 39.36,
+            "best_f1": 46.82,
+            "nme_diag": 12.25,
+            "nme_iod": 90.5,
+            "eye_recall_10": 39.68,
+            "n_eye_eval": 231,
+            "ap75": 16.48,
+            "ap50_95": 18.55
+          },
+          "vehicle": {
+            "ap50": 3.93,
+            "best_f1": 11.68,
+            "nme_diag": 99.0,
+            "nme_iod": 99.0,
+            "eye_recall_10": 0.0,
+            "n_eye_eval": 0,
+            "ap75": 0.16,
+            "ap50_95": 0.99
+          },
+          "person": {
+            "ap50": 16.22,
+            "best_f1": 26.77,
+            "nme_diag": 8.8,
+            "nme_iod": 81.23,
+            "eye_recall_10": 16.3,
+            "n_eye_eval": 183,
+            "ap75": 1.07,
+            "ap50_95": 4.61
+          }
+        },
+        "bird_nme_diag": 11.15,
+        "bird_eye_recall_10": 47.37,
+        "mammal_nme_diag": 12.25,
+        "mammal_eye_recall_10": 39.68
+      },
+      "det4_bokeh": {
+        "mAP50": 29.08,
+        "mAP50_95": 12.12,
+        "per_class": {
+          "bird": {
+            "ap50": 59.32,
+            "best_f1": 63.79,
+            "nme_diag": 10.47,
+            "nme_iod": 57.96,
+            "eye_recall_10": 47.37,
+            "n_eye_eval": 13,
+            "ap75": 16.91,
+            "ap50_95": 25.2
+          },
+          "mammal": {
+            "ap50": 38.3,
+            "best_f1": 44.95,
+            "nme_diag": 12.75,
+            "nme_iod": 93.78,
+            "eye_recall_10": 41.9,
+            "n_eye_eval": 233,
+            "ap75": 15.76,
+            "ap50_95": 17.93
+          },
+          "vehicle": {
+            "ap50": 3.55,
+            "best_f1": 12.34,
+            "nme_diag": 99.0,
+            "nme_iod": 99.0,
+            "eye_recall_10": 0.0,
+            "n_eye_eval": 0,
+            "ap75": 0.4,
+            "ap50_95": 1.07
+          },
+          "person": {
+            "ap50": 15.15,
+            "best_f1": 25.77,
+            "nme_diag": 9.01,
+            "nme_iod": 74.94,
+            "eye_recall_10": 14.73,
+            "n_eye_eval": 165,
+            "ap75": 1.21,
+            "ap50_95": 4.3
+          }
+        },
+        "bird_nme_diag": 10.47,
+        "bird_eye_recall_10": 47.37,
+        "mammal_nme_diag": 12.75,
+        "mammal_eye_recall_10": 41.9
+      },
+      "det4_log_gamma": {
+        "mAP50": 28.79,
+        "mAP50_95": 12.09,
+        "per_class": {
+          "bird": {
+            "ap50": 57.75,
+            "best_f1": 61.37,
+            "nme_diag": 10.07,
+            "nme_iod": 52.43,
+            "eye_recall_10": 52.63,
+            "n_eye_eval": 13,
+            "ap75": 18.78,
+            "ap50_95": 26.05
+          },
+          "mammal": {
+            "ap50": 38.78,
+            "best_f1": 45.43,
+            "nme_diag": 13.03,
+            "nme_iod": 91.45,
+            "eye_recall_10": 38.1,
+            "n_eye_eval": 233,
+            "ap75": 14.27,
+            "ap50_95": 17.14
+          },
+          "vehicle": {
+            "ap50": 3.03,
+            "best_f1": 10.46,
+            "nme_diag": 99.0,
+            "nme_iod": 99.0,
+            "eye_recall_10": 0.0,
+            "n_eye_eval": 0,
+            "ap75": 0.17,
+            "ap50_95": 0.79
+          },
+          "person": {
+            "ap50": 15.58,
+            "best_f1": 25.73,
+            "nme_diag": 8.08,
+            "nme_iod": 82.88,
+            "eye_recall_10": 10.69,
+            "n_eye_eval": 110,
+            "ap75": 1.27,
+            "ap50_95": 4.38
+          }
+        },
+        "bird_nme_diag": 10.07,
+        "bird_eye_recall_10": 52.63,
+        "mammal_nme_diag": 13.03,
+        "mammal_eye_recall_10": 38.1
+      },
+      "det4_motion": {
+        "mAP50": 29.08,
+        "mAP50_95": 12.23,
+        "per_class": {
+          "bird": {
+            "ap50": 59.57,
+            "best_f1": 62.64,
+            "nme_diag": 11.61,
+            "nme_iod": 60.99,
+            "eye_recall_10": 36.84,
+            "n_eye_eval": 12,
+            "ap75": 19.26,
+            "ap50_95": 26.08
+          },
+          "mammal": {
+            "ap50": 38.15,
+            "best_f1": 45.42,
+            "nme_diag": 12.77,
+            "nme_iod": 94.06,
+            "eye_recall_10": 38.41,
+            "n_eye_eval": 225,
+            "ap75": 15.09,
+            "ap50_95": 17.51
+          },
+          "vehicle": {
+            "ap50": 4.04,
+            "best_f1": 12.85,
+            "nme_diag": 99.0,
+            "nme_iod": 99.0,
+            "eye_recall_10": 0.0,
+            "n_eye_eval": 0,
+            "ap75": 0.52,
+            "ap50_95": 1.25
+          },
+          "person": {
+            "ap50": 14.57,
+            "best_f1": 25.28,
+            "nme_diag": 9.19,
+            "nme_iod": 84.77,
+            "eye_recall_10": 13.56,
+            "n_eye_eval": 155,
+            "ap75": 1.2,
+            "ap50_95": 4.06
+          }
+        },
+        "bird_nme_diag": 11.61,
+        "bird_eye_recall_10": 36.84,
+        "mammal_nme_diag": 12.77,
+        "mammal_eye_recall_10": 38.41
+      },
+      "det4_lowlight_pg": {
+        "mAP50": 24.72,
+        "mAP50_95": 9.78,
+        "per_class": {
+          "bird": {
+            "ap50": 52.07,
+            "best_f1": 56.39,
+            "nme_diag": 9.46,
+            "nme_iod": 64.07,
+            "eye_recall_10": 42.11,
+            "n_eye_eval": 12,
+            "ap75": 14.13,
+            "ap50_95": 21.72
+          },
+          "mammal": {
+            "ap50": 31.17,
+            "best_f1": 39.95,
+            "nme_diag": 13.52,
+            "nme_iod": 94.59,
+            "eye_recall_10": 32.38,
+            "n_eye_eval": 213,
+            "ap75": 9.58,
+            "ap50_95": 13.29
+          },
+          "vehicle": {
+            "ap50": 2.52,
+            "best_f1": 10.08,
+            "nme_diag": 99.0,
+            "nme_iod": 99.0,
+            "eye_recall_10": 0.0,
+            "n_eye_eval": 0,
+            "ap75": 0.04,
+            "ap50_95": 0.57
+          },
+          "person": {
+            "ap50": 13.12,
+            "best_f1": 23.8,
+            "nme_diag": 8.47,
+            "nme_iod": 78.77,
+            "eye_recall_10": 7.56,
+            "n_eye_eval": 93,
+            "ap75": 0.78,
+            "ap50_95": 3.53
+          }
+        },
+        "bird_nme_diag": 9.46,
+        "bird_eye_recall_10": 42.11,
+        "mammal_nme_diag": 13.52,
+        "mammal_eye_recall_10": 32.38
+      },
+      "cub200_human_full_clean": {
+        "n_samples": 5623,
+        "det_recall_pct": 93.35,
+        "nme_diag_pct": 7.6,
+        "nme_iod_pct": 70.24,
+        "eye_recall_10_pct": 74.94,
+        "eye_recall_05_pct": 51.15,
+        "n_evaluated": 5249
+      },
+      "cub200_human_roi_clean": {
+        "n_samples": 1868,
+        "det_recall_pct": 96.15,
+        "nme_diag_pct": 10.05,
+        "nme_iod_pct": 106.1,
+        "eye_recall_10_pct": 64.61,
+        "eye_recall_05_pct": 33.19,
+        "n_evaluated": 1796
+      },
+      "cub200_human_full_bokeh": {
+        "n_samples": 5623,
+        "det_recall_pct": 91.57,
+        "nme_diag_pct": 7.87,
+        "nme_iod_pct": 73.02,
+        "eye_recall_10_pct": 72.13,
+        "eye_recall_05_pct": 48.66,
+        "n_evaluated": 5149
+      },
+      "cub200_human_roi_bokeh": {
+        "n_samples": 1868,
+        "det_recall_pct": 95.88,
+        "nme_diag_pct": 10.39,
+        "nme_iod_pct": 104.8,
+        "eye_recall_10_pct": 63.12,
+        "eye_recall_05_pct": 31.1,
+        "n_evaluated": 1791
+      },
+      "ap10k_human_full_clean": {
+        "n_samples": 977,
+        "det_recall_pct": 90.58,
+        "nme_diag_pct": 13.48,
+        "nme_iod_pct": 89.52,
+        "eye_recall_10_pct": 44.93,
+        "eye_recall_05_pct": 19.75,
+        "n_evaluated": 885
+      },
+      "ap10k_human_roi_clean": {
+        "n_samples": 977,
+        "det_recall_pct": 96.83,
+        "nme_diag_pct": 17.23,
+        "nme_iod_pct": 122.88,
+        "eye_recall_10_pct": 31.63,
+        "eye_recall_05_pct": 10.24,
+        "n_evaluated": 946
+      },
+      "ap10k_human_full_bokeh": {
+        "n_samples": 977,
+        "det_recall_pct": 89.46,
+        "nme_diag_pct": 13.98,
+        "nme_iod_pct": 93.71,
+        "eye_recall_10_pct": 44.11,
+        "eye_recall_05_pct": 18.12,
+        "n_evaluated": 874
+      },
+      "ap10k_human_roi_bokeh": {
+        "n_samples": 977,
+        "det_recall_pct": 96.32,
+        "nme_diag_pct": 17.7,
+        "nme_iod_pct": 127.95,
+        "eye_recall_10_pct": 31.42,
+        "eye_recall_05_pct": 8.5,
+        "n_evaluated": 941
+      },
+      "fppi_clean": {
+        "n_neg_images": 500,
+        "score_thr": 0.45,
+        "total_fps": 156,
+        "fppi": 0.312,
+        "false_alarm_rate_pct": 29.2
+      },
+      "fppi_bokeh": {
+        "n_neg_images": 500,
+        "score_thr": 0.45,
+        "total_fps": 166,
+        "fppi": 0.332,
+        "false_alarm_rate_pct": 30.2
+      }
+    },
+    "elapsed_min": 23.35
+  },
+  "focusanimal_l_seed2025": {
+    "seed": 2025,
+    "macs_160x128_M": 9.56,
+    "macs_roi_96x96_M": 4.3,
+    "params_K": 124.2,
+    "fp32": {
+      "det4_clean": {
+        "mAP50": 28.46,
+        "mAP50_95": 12.1,
+        "per_class": {
+          "bird": {
+            "ap50": 58.25,
+            "best_f1": 61.14,
+            "nme_diag": 8.29,
+            "nme_iod": 48.77,
+            "eye_recall_10": 52.63,
+            "n_eye_eval": 13,
+            "ap75": 21.3,
+            "ap50_95": 26.96
+          },
+          "mammal": {
+            "ap50": 36.91,
+            "best_f1": 44.75,
+            "nme_diag": 12.58,
+            "nme_iod": 88.52,
+            "eye_recall_10": 40.0,
+            "n_eye_eval": 229,
+            "ap75": 12.01,
+            "ap50_95": 16.35
+          },
+          "vehicle": {
+            "ap50": 3.43,
+            "best_f1": 12.2,
+            "nme_diag": 99.0,
+            "nme_iod": 99.0,
+            "eye_recall_10": 0.0,
+            "n_eye_eval": 0,
+            "ap75": 0.14,
+            "ap50_95": 0.87
+          },
+          "person": {
+            "ap50": 15.23,
+            "best_f1": 25.44,
+            "nme_diag": 9.83,
+            "nme_iod": 71.34,
+            "eye_recall_10": 13.17,
+            "n_eye_eval": 174,
+            "ap75": 1.07,
+            "ap50_95": 4.23
+          }
+        },
+        "bird_nme_diag": 8.29,
+        "bird_eye_recall_10": 52.63,
+        "mammal_nme_diag": 12.58,
+        "mammal_eye_recall_10": 40.0
+      },
+      "det4_bokeh": {
+        "mAP50": 26.57,
+        "mAP50_95": 11.04,
+        "per_class": {
+          "bird": {
+            "ap50": 55.72,
+            "best_f1": 59.75,
+            "nme_diag": 7.89,
+            "nme_iod": 46.07,
+            "eye_recall_10": 57.89,
+            "n_eye_eval": 13,
+            "ap75": 17.97,
+            "ap50_95": 23.83
+          },
+          "mammal": {
+            "ap50": 34.52,
+            "best_f1": 42.98,
+            "nme_diag": 13.01,
+            "nme_iod": 88.2,
+            "eye_recall_10": 37.78,
+            "n_eye_eval": 229,
+            "ap75": 13.89,
+            "ap50_95": 15.9
+          },
+          "vehicle": {
+            "ap50": 3.71,
+            "best_f1": 12.97,
+            "nme_diag": 99.0,
+            "nme_iod": 99.0,
+            "eye_recall_10": 0.0,
+            "n_eye_eval": 0,
+            "ap75": 0.1,
+            "ap50_95": 0.9
+          },
+          "person": {
+            "ap50": 12.32,
+            "best_f1": 22.64,
+            "nme_diag": 9.79,
+            "nme_iod": 80.0,
+            "eye_recall_10": 11.99,
+            "n_eye_eval": 147,
+            "ap75": 1.05,
+            "ap50_95": 3.54
+          }
+        },
+        "bird_nme_diag": 7.89,
+        "bird_eye_recall_10": 57.89,
+        "mammal_nme_diag": 13.01,
+        "mammal_eye_recall_10": 37.78
+      },
+      "det4_log_gamma": {
+        "mAP50": 26.86,
+        "mAP50_95": 11.3,
+        "per_class": {
+          "bird": {
+            "ap50": 56.12,
+            "best_f1": 57.83,
+            "nme_diag": 7.68,
+            "nme_iod": 51.69,
+            "eye_recall_10": 57.89,
+            "n_eye_eval": 14,
+            "ap75": 20.08,
+            "ap50_95": 25.23
+          },
+          "mammal": {
+            "ap50": 34.58,
+            "best_f1": 42.52,
+            "nme_diag": 13.23,
+            "nme_iod": 89.19,
+            "eye_recall_10": 36.19,
+            "n_eye_eval": 224,
+            "ap75": 13.19,
+            "ap50_95": 15.41
+          },
+          "vehicle": {
+            "ap50": 3.2,
+            "best_f1": 11.04,
+            "nme_diag": 99.0,
+            "nme_iod": 99.0,
+            "eye_recall_10": 0.0,
+            "n_eye_eval": 0,
+            "ap75": 0.06,
+            "ap50_95": 0.74
+          },
+          "person": {
+            "ap50": 13.55,
+            "best_f1": 23.67,
+            "nme_diag": 8.95,
+            "nme_iod": 100.13,
+            "eye_recall_10": 7.43,
+            "n_eye_eval": 89,
+            "ap75": 0.97,
+            "ap50_95": 3.84
+          }
+        },
+        "bird_nme_diag": 7.68,
+        "bird_eye_recall_10": 57.89,
+        "mammal_nme_diag": 13.23,
+        "mammal_eye_recall_10": 36.19
+      },
+      "det4_motion": {
+        "mAP50": 26.49,
+        "mAP50_95": 10.98,
+        "per_class": {
+          "bird": {
+            "ap50": 56.04,
+            "best_f1": 61.15,
+            "nme_diag": 7.97,
+            "nme_iod": 49.14,
+            "eye_recall_10": 57.89,
+            "n_eye_eval": 13,
+            "ap75": 18.17,
+            "ap50_95": 24.39
+          },
+          "mammal": {
+            "ap50": 33.8,
+            "best_f1": 42.78,
+            "nme_diag": 12.81,
+            "nme_iod": 90.45,
+            "eye_recall_10": 37.14,
+            "n_eye_eval": 222,
+            "ap75": 12.6,
+            "ap50_95": 15.17
+          },
+          "vehicle": {
+            "ap50": 4.33,
+            "best_f1": 14.04,
+            "nme_diag": 99.0,
+            "nme_iod": 99.0,
+            "eye_recall_10": 0.0,
+            "n_eye_eval": 0,
+            "ap75": 0.1,
+            "ap50_95": 1.04
+          },
+          "person": {
+            "ap50": 11.79,
+            "best_f1": 21.92,
+            "nme_diag": 10.12,
+            "nme_iod": 76.53,
+            "eye_recall_10": 9.91,
+            "n_eye_eval": 128,
+            "ap75": 0.95,
+            "ap50_95": 3.32
+          }
+        },
+        "bird_nme_diag": 7.97,
+        "bird_eye_recall_10": 57.89,
+        "mammal_nme_diag": 12.81,
+        "mammal_eye_recall_10": 37.14
+      },
+      "det4_lowlight_pg": {
+        "mAP50": 22.7,
+        "mAP50_95": 9.39,
+        "per_class": {
+          "bird": {
+            "ap50": 48.6,
+            "best_f1": 54.09,
+            "nme_diag": 9.84,
+            "nme_iod": 53.53,
+            "eye_recall_10": 47.37,
+            "n_eye_eval": 12,
+            "ap75": 16.17,
+            "ap50_95": 21.78
+          },
+          "mammal": {
+            "ap50": 29.46,
+            "best_f1": 39.6,
+            "nme_diag": 14.45,
+            "nme_iod": 106.74,
+            "eye_recall_10": 28.25,
+            "n_eye_eval": 215,
+            "ap75": 8.5,
+            "ap50_95": 12.31
+          },
+          "vehicle": {
+            "ap50": 2.84,
+            "best_f1": 11.12,
+            "nme_diag": 99.0,
+            "nme_iod": 99.0,
+            "eye_recall_10": 0.0,
+            "n_eye_eval": 0,
+            "ap75": 0.28,
+            "ap50_95": 0.79
+          },
+          "person": {
+            "ap50": 9.88,
+            "best_f1": 19.63,
+            "nme_diag": 10.37,
+            "nme_iod": 95.43,
+            "eye_recall_10": 5.35,
+            "n_eye_eval": 71,
+            "ap75": 0.59,
+            "ap50_95": 2.66
+          }
+        },
+        "bird_nme_diag": 9.84,
+        "bird_eye_recall_10": 47.37,
+        "mammal_nme_diag": 14.45,
+        "mammal_eye_recall_10": 28.25
+      },
+      "cub200_human_full_clean": {
+        "n_samples": 5623,
+        "det_recall_pct": 91.29,
+        "nme_diag_pct": 7.43,
+        "nme_iod_pct": 68.78,
+        "eye_recall_10_pct": 73.8,
+        "eye_recall_05_pct": 50.88,
+        "n_evaluated": 5133
+      },
+      "cub200_human_roi_clean": {
+        "n_samples": 1868,
+        "det_recall_pct": 97.7,
+        "nme_diag_pct": 9.76,
+        "nme_iod_pct": 109.61,
+        "eye_recall_10_pct": 67.72,
+        "eye_recall_05_pct": 36.03,
+        "n_evaluated": 1825
+      },
+      "cub200_human_full_bokeh": {
+        "n_samples": 5623,
+        "det_recall_pct": 88.81,
+        "nme_diag_pct": 7.7,
+        "nme_iod_pct": 74.89,
+        "eye_recall_10_pct": 70.99,
+        "eye_recall_05_pct": 48.09,
+        "n_evaluated": 4994
+      },
+      "cub200_human_roi_bokeh": {
+        "n_samples": 1868,
+        "det_recall_pct": 97.06,
+        "nme_diag_pct": 10.35,
+        "nme_iod_pct": 110.96,
+        "eye_recall_10_pct": 63.65,
+        "eye_recall_05_pct": 32.66,
+        "n_evaluated": 1813
+      },
+      "ap10k_human_full_clean": {
+        "n_samples": 977,
+        "det_recall_pct": 88.95,
+        "nme_diag_pct": 13.31,
+        "nme_iod_pct": 86.01,
+        "eye_recall_10_pct": 45.34,
+        "eye_recall_05_pct": 21.39,
+        "n_evaluated": 869
+      },
+      "ap10k_human_roi_clean": {
+        "n_samples": 977,
+        "det_recall_pct": 97.85,
+        "nme_diag_pct": 17.28,
+        "nme_iod_pct": 122.26,
+        "eye_recall_10_pct": 32.86,
+        "eye_recall_05_pct": 9.52,
+        "n_evaluated": 956
+      },
+      "ap10k_human_full_bokeh": {
+        "n_samples": 977,
+        "det_recall_pct": 89.15,
+        "nme_diag_pct": 14.29,
+        "nme_iod_pct": 93.2,
+        "eye_recall_10_pct": 43.5,
+        "eye_recall_05_pct": 15.97,
+        "n_evaluated": 871
+      },
+      "ap10k_human_roi_bokeh": {
+        "n_samples": 977,
+        "det_recall_pct": 97.24,
+        "nme_diag_pct": 17.66,
+        "nme_iod_pct": 126.33,
+        "eye_recall_10_pct": 30.3,
+        "eye_recall_05_pct": 8.29,
+        "n_evaluated": 950
+      },
+      "fppi_clean": {
+        "n_neg_images": 500,
+        "score_thr": 0.45,
+        "total_fps": 233,
+        "fppi": 0.466,
+        "false_alarm_rate_pct": 40.6
+      },
+      "fppi_bokeh": {
+        "n_neg_images": 500,
+        "score_thr": 0.45,
+        "total_fps": 251,
+        "fppi": 0.502,
+        "false_alarm_rate_pct": 42.8
+      }
+    },
+    "int8_ptq": {
+      "det4_clean": {
+        "mAP50": 27.95,
+        "mAP50_95": 11.77,
+        "per_class": {
+          "bird": {
+            "ap50": 56.94,
+            "best_f1": 61.29,
+            "nme_diag": 7.95,
+            "nme_iod": 48.05,
+            "eye_recall_10": 52.63,
+            "n_eye_eval": 13,
+            "ap75": 19.4,
+            "ap50_95": 25.79
+          },
+          "mammal": {
+            "ap50": 36.69,
+            "best_f1": 44.31,
+            "nme_diag": 12.58,
+            "nme_iod": 88.47,
+            "eye_recall_10": 39.37,
+            "n_eye_eval": 228,
+            "ap75": 12.07,
+            "ap50_95": 16.34
+          },
+          "vehicle": {
+            "ap50": 3.5,
+            "best_f1": 11.94,
+            "nme_diag": 99.0,
+            "nme_iod": 99.0,
+            "eye_recall_10": 0.0,
+            "n_eye_eval": 0,
+            "ap75": 0.16,
+            "ap50_95": 0.86
+          },
+          "person": {
+            "ap50": 14.66,
+            "best_f1": 24.87,
+            "nme_diag": 9.57,
+            "nme_iod": 76.1,
+            "eye_recall_10": 13.04,
+            "n_eye_eval": 159,
+            "ap75": 1.24,
+            "ap50_95": 4.08
+          }
+        },
+        "bird_nme_diag": 7.95,
+        "bird_eye_recall_10": 52.63,
+        "mammal_nme_diag": 12.58,
+        "mammal_eye_recall_10": 39.37
+      },
+      "det4_bokeh": {
+        "mAP50": 26.27,
+        "mAP50_95": 10.78,
+        "per_class": {
+          "bird": {
+            "ap50": 55.04,
+            "best_f1": 59.65,
+            "nme_diag": 7.68,
+            "nme_iod": 43.88,
+            "eye_recall_10": 57.89,
+            "n_eye_eval": 13,
+            "ap75": 16.5,
+            "ap50_95": 23.02
+          },
+          "mammal": {
+            "ap50": 34.51,
+            "best_f1": 42.87,
+            "nme_diag": 13.13,
+            "nme_iod": 88.63,
+            "eye_recall_10": 39.37,
+            "n_eye_eval": 230,
+            "ap75": 12.95,
+            "ap50_95": 15.74
+          },
+          "vehicle": {
+            "ap50": 3.65,
+            "best_f1": 12.83,
+            "nme_diag": 99.0,
+            "nme_iod": 99.0,
+            "eye_recall_10": 0.0,
+            "n_eye_eval": 0,
+            "ap75": 0.08,
+            "ap50_95": 0.88
+          },
+          "person": {
+            "ap50": 11.87,
+            "best_f1": 22.01,
+            "nme_diag": 9.62,
+            "nme_iod": 80.25,
+            "eye_recall_10": 11.34,
+            "n_eye_eval": 137,
+            "ap75": 1.02,
+            "ap50_95": 3.47
+          }
+        },
+        "bird_nme_diag": 7.68,
+        "bird_eye_recall_10": 57.89,
+        "mammal_nme_diag": 13.13,
+        "mammal_eye_recall_10": 39.37
+      },
+      "det4_log_gamma": {
+        "mAP50": 26.63,
+        "mAP50_95": 11.05,
+        "per_class": {
+          "bird": {
+            "ap50": 55.35,
+            "best_f1": 58.03,
+            "nme_diag": 6.84,
+            "nme_iod": 49.82,
+            "eye_recall_10": 57.89,
+            "n_eye_eval": 14,
+            "ap75": 18.98,
+            "ap50_95": 24.62
+          },
+          "mammal": {
+            "ap50": 34.2,
+            "best_f1": 42.29,
+            "nme_diag": 13.19,
+            "nme_iod": 88.96,
+            "eye_recall_10": 36.51,
+            "n_eye_eval": 223,
+            "ap75": 12.13,
+            "ap50_95": 14.91
+          },
+          "vehicle": {
+            "ap50": 3.39,
+            "best_f1": 11.52,
+            "nme_diag": 99.0,
+            "nme_iod": 99.0,
+            "eye_recall_10": 0.0,
+            "n_eye_eval": 0,
+            "ap75": 0.07,
+            "ap50_95": 0.82
+          },
+          "person": {
+            "ap50": 13.59,
+            "best_f1": 23.77,
+            "nme_diag": 8.91,
+            "nme_iod": 98.6,
+            "eye_recall_10": 7.69,
+            "n_eye_eval": 86,
+            "ap75": 1.11,
+            "ap50_95": 3.84
+          }
+        },
+        "bird_nme_diag": 6.84,
+        "bird_eye_recall_10": 57.89,
+        "mammal_nme_diag": 13.19,
+        "mammal_eye_recall_10": 36.51
+      },
+      "det4_motion": {
+        "mAP50": 25.85,
+        "mAP50_95": 10.73,
+        "per_class": {
+          "bird": {
+            "ap50": 53.9,
+            "best_f1": 59.71,
+            "nme_diag": 8.05,
+            "nme_iod": 50.28,
+            "eye_recall_10": 57.89,
+            "n_eye_eval": 13,
+            "ap75": 16.66,
+            "ap50_95": 23.4
+          },
+          "mammal": {
+            "ap50": 34.09,
+            "best_f1": 42.69,
+            "nme_diag": 12.97,
+            "nme_iod": 90.85,
+            "eye_recall_10": 37.46,
+            "n_eye_eval": 224,
+            "ap75": 12.59,
+            "ap50_95": 15.31
+          },
+          "vehicle": {
+            "ap50": 3.98,
+            "best_f1": 13.5,
+            "nme_diag": 99.0,
+            "nme_iod": 99.0,
+            "eye_recall_10": 0.0,
+            "n_eye_eval": 0,
+            "ap75": 0.13,
+            "ap50_95": 1.01
+          },
+          "person": {
+            "ap50": 11.43,
+            "best_f1": 21.29,
+            "nme_diag": 9.52,
+            "nme_iod": 83.52,
+            "eye_recall_10": 9.78,
+            "n_eye_eval": 121,
+            "ap75": 0.9,
+            "ap50_95": 3.21
+          }
+        },
+        "bird_nme_diag": 8.05,
+        "bird_eye_recall_10": 57.89,
+        "mammal_nme_diag": 12.97,
+        "mammal_eye_recall_10": 37.46
+      },
+      "det4_lowlight_pg": {
+        "mAP50": 23.12,
+        "mAP50_95": 9.39,
+        "per_class": {
+          "bird": {
+            "ap50": 49.47,
+            "best_f1": 54.46,
+            "nme_diag": 9.69,
+            "nme_iod": 52.46,
+            "eye_recall_10": 47.37,
+            "n_eye_eval": 12,
+            "ap75": 15.78,
+            "ap50_95": 21.64
+          },
+          "mammal": {
+            "ap50": 29.94,
+            "best_f1": 39.69,
+            "nme_diag": 14.62,
+            "nme_iod": 107.77,
+            "eye_recall_10": 27.94,
+            "n_eye_eval": 216,
+            "ap75": 8.37,
+            "ap50_95": 12.42
+          },
+          "vehicle": {
+            "ap50": 3.23,
+            "best_f1": 11.45,
+            "nme_diag": 99.0,
+            "nme_iod": 99.0,
+            "eye_recall_10": 0.0,
+            "n_eye_eval": 0,
+            "ap75": 0.28,
+            "ap50_95": 0.86
+          },
+          "person": {
+            "ap50": 9.85,
+            "best_f1": 19.91,
+            "nme_diag": 10.25,
+            "nme_iod": 88.95,
+            "eye_recall_10": 5.35,
+            "n_eye_eval": 69,
+            "ap75": 0.58,
+            "ap50_95": 2.65
+          }
+        },
+        "bird_nme_diag": 9.69,
+        "bird_eye_recall_10": 47.37,
+        "mammal_nme_diag": 14.62,
+        "mammal_eye_recall_10": 27.94
+      },
+      "cub200_human_full_clean": {
+        "n_samples": 5623,
+        "det_recall_pct": 90.86,
+        "nme_diag_pct": 7.47,
+        "nme_iod_pct": 67.17,
+        "eye_recall_10_pct": 73.27,
+        "eye_recall_05_pct": 50.74,
+        "n_evaluated": 5109
+      },
+      "cub200_human_roi_clean": {
+        "n_samples": 1868,
+        "det_recall_pct": 97.59,
+        "nme_diag_pct": 9.8,
+        "nme_iod_pct": 108.81,
+        "eye_recall_10_pct": 66.7,
+        "eye_recall_05_pct": 35.17,
+        "n_evaluated": 1823
+      },
+      "cub200_human_full_bokeh": {
+        "n_samples": 5623,
+        "det_recall_pct": 88.8,
+        "nme_diag_pct": 7.74,
+        "nme_iod_pct": 75.29,
+        "eye_recall_10_pct": 70.57,
+        "eye_recall_05_pct": 48.11,
+        "n_evaluated": 4993
+      },
+      "cub200_human_roi_bokeh": {
+        "n_samples": 1868,
+        "det_recall_pct": 97.16,
+        "nme_diag_pct": 10.38,
+        "nme_iod_pct": 110.22,
+        "eye_recall_10_pct": 63.28,
+        "eye_recall_05_pct": 32.39,
+        "n_evaluated": 1815
+      },
+      "ap10k_human_full_clean": {
+        "n_samples": 977,
+        "det_recall_pct": 88.74,
+        "nme_diag_pct": 13.4,
+        "nme_iod_pct": 87.07,
+        "eye_recall_10_pct": 45.45,
+        "eye_recall_05_pct": 20.78,
+        "n_evaluated": 867
+      },
+      "ap10k_human_roi_clean": {
+        "n_samples": 977,
+        "det_recall_pct": 97.65,
+        "nme_diag_pct": 17.48,
+        "nme_iod_pct": 124.34,
+        "eye_recall_10_pct": 32.65,
+        "eye_recall_05_pct": 8.7,
+        "n_evaluated": 954
+      },
+      "ap10k_human_full_bokeh": {
+        "n_samples": 977,
+        "det_recall_pct": 88.64,
+        "nme_diag_pct": 14.29,
+        "nme_iod_pct": 93.22,
+        "eye_recall_10_pct": 43.3,
+        "eye_recall_05_pct": 16.27,
+        "n_evaluated": 866
+      },
+      "ap10k_human_roi_bokeh": {
+        "n_samples": 977,
+        "det_recall_pct": 97.24,
+        "nme_diag_pct": 17.71,
+        "nme_iod_pct": 126.6,
+        "eye_recall_10_pct": 30.6,
+        "eye_recall_05_pct": 8.19,
+        "n_evaluated": 950
+      },
+      "fppi_clean": {
+        "n_neg_images": 500,
+        "score_thr": 0.45,
+        "total_fps": 230,
+        "fppi": 0.46,
+        "false_alarm_rate_pct": 39.6
+      },
+      "fppi_bokeh": {
+        "n_neg_images": 500,
+        "score_thr": 0.45,
+        "total_fps": 241,
+        "fppi": 0.482,
+        "false_alarm_rate_pct": 40.8
+      }
+    },
+    "lsq_int16head_qat": {
+      "det4_clean": {
+        "mAP50": 29.67,
+        "mAP50_95": 12.97,
+        "per_class": {
+          "bird": {
+            "ap50": 60.14,
+            "best_f1": 62.91,
+            "nme_diag": 8.16,
+            "nme_iod": 47.85,
+            "eye_recall_10": 52.63,
+            "n_eye_eval": 13,
+            "ap75": 21.99,
+            "ap50_95": 28.67
+          },
+          "mammal": {
+            "ap50": 38.96,
+            "best_f1": 46.61,
+            "nme_diag": 12.35,
+            "nme_iod": 88.59,
+            "eye_recall_10": 39.68,
+            "n_eye_eval": 230,
+            "ap75": 15.26,
+            "ap50_95": 17.73
+          },
+          "vehicle": {
+            "ap50": 3.38,
+            "best_f1": 11.69,
+            "nme_diag": 99.0,
+            "nme_iod": 99.0,
+            "eye_recall_10": 0.0,
+            "n_eye_eval": 0,
+            "ap75": 0.14,
+            "ap50_95": 0.9
+          },
+          "person": {
+            "ap50": 16.19,
+            "best_f1": 26.73,
+            "nme_diag": 9.43,
+            "nme_iod": 69.44,
+            "eye_recall_10": 13.82,
+            "n_eye_eval": 178,
+            "ap75": 1.24,
+            "ap50_95": 4.59
+          }
+        },
+        "bird_nme_diag": 8.16,
+        "bird_eye_recall_10": 52.63,
+        "mammal_nme_diag": 12.35,
+        "mammal_eye_recall_10": 39.68
+      },
+      "det4_bokeh": {
+        "mAP50": 28.39,
+        "mAP50_95": 12.17,
+        "per_class": {
+          "bird": {
+            "ap50": 58.47,
+            "best_f1": 62.18,
+            "nme_diag": 7.95,
+            "nme_iod": 46.44,
+            "eye_recall_10": 57.89,
+            "n_eye_eval": 13,
+            "ap75": 18.76,
+            "ap50_95": 26.32
+          },
+          "mammal": {
+            "ap50": 37.68,
+            "best_f1": 45.3,
+            "nme_diag": 13.04,
+            "nme_iod": 90.79,
+            "eye_recall_10": 38.1,
+            "n_eye_eval": 230,
+            "ap75": 15.34,
+            "ap50_95": 17.54
+          },
+          "vehicle": {
+            "ap50": 3.65,
+            "best_f1": 12.23,
+            "nme_diag": 99.0,
+            "nme_iod": 99.0,
+            "eye_recall_10": 0.0,
+            "n_eye_eval": 0,
+            "ap75": 0.07,
+            "ap50_95": 0.88
+          },
+          "person": {
+            "ap50": 13.76,
+            "best_f1": 24.66,
+            "nme_diag": 9.71,
+            "nme_iod": 74.43,
+            "eye_recall_10": 12.65,
+            "n_eye_eval": 157,
+            "ap75": 0.89,
+            "ap50_95": 3.95
+          }
+        },
+        "bird_nme_diag": 7.95,
+        "bird_eye_recall_10": 57.89,
+        "mammal_nme_diag": 13.04,
+        "mammal_eye_recall_10": 38.1
+      },
+      "det4_log_gamma": {
+        "mAP50": 28.41,
+        "mAP50_95": 12.4,
+        "per_class": {
+          "bird": {
+            "ap50": 58.3,
+            "best_f1": 60.68,
+            "nme_diag": 7.35,
+            "nme_iod": 50.26,
+            "eye_recall_10": 63.16,
+            "n_eye_eval": 14,
+            "ap75": 22.13,
+            "ap50_95": 27.84
+          },
+          "mammal": {
+            "ap50": 37.7,
+            "best_f1": 45.3,
+            "nme_diag": 13.08,
+            "nme_iod": 89.4,
+            "eye_recall_10": 38.1,
+            "n_eye_eval": 231,
+            "ap75": 13.48,
+            "ap50_95": 16.76
+          },
+          "vehicle": {
+            "ap50": 3.55,
+            "best_f1": 12.27,
+            "nme_diag": 99.0,
+            "nme_iod": 99.0,
+            "eye_recall_10": 0.0,
+            "n_eye_eval": 0,
+            "ap75": 0.15,
+            "ap50_95": 0.86
+          },
+          "person": {
+            "ap50": 14.11,
+            "best_f1": 24.27,
+            "nme_diag": 8.83,
+            "nme_iod": 98.2,
+            "eye_recall_10": 8.08,
+            "n_eye_eval": 97,
+            "ap75": 1.1,
+            "ap50_95": 4.15
+          }
+        },
+        "bird_nme_diag": 7.35,
+        "bird_eye_recall_10": 63.16,
+        "mammal_nme_diag": 13.08,
+        "mammal_eye_recall_10": 38.1
+      },
+      "det4_motion": {
+        "mAP50": 28.45,
+        "mAP50_95": 12.18,
+        "per_class": {
+          "bird": {
+            "ap50": 58.47,
+            "best_f1": 62.39,
+            "nme_diag": 7.83,
+            "nme_iod": 51.43,
+            "eye_recall_10": 63.16,
+            "n_eye_eval": 13,
+            "ap75": 19.29,
+            "ap50_95": 26.93
+          },
+          "mammal": {
+            "ap50": 37.25,
+            "best_f1": 45.26,
+            "nme_diag": 12.57,
+            "nme_iod": 90.13,
+            "eye_recall_10": 39.68,
+            "n_eye_eval": 225,
+            "ap75": 14.2,
+            "ap50_95": 16.78
+          },
+          "vehicle": {
+            "ap50": 4.28,
+            "best_f1": 13.68,
+            "nme_diag": 99.0,
+            "nme_iod": 99.0,
+            "eye_recall_10": 0.0,
+            "n_eye_eval": 0,
+            "ap75": 0.15,
+            "ap50_95": 1.05
+          },
+          "person": {
+            "ap50": 13.79,
+            "best_f1": 24.5,
+            "nme_diag": 9.24,
+            "nme_iod": 71.88,
+            "eye_recall_10": 12.13,
+            "n_eye_eval": 151,
+            "ap75": 1.05,
+            "ap50_95": 3.96
+          }
+        },
+        "bird_nme_diag": 7.83,
+        "bird_eye_recall_10": 63.16,
+        "mammal_nme_diag": 12.57,
+        "mammal_eye_recall_10": 39.68
+      },
+      "det4_lowlight_pg": {
+        "mAP50": 23.94,
+        "mAP50_95": 10.0,
+        "per_class": {
+          "bird": {
+            "ap50": 50.75,
+            "best_f1": 55.65,
+            "nme_diag": 8.4,
+            "nme_iod": 53.23,
+            "eye_recall_10": 42.11,
+            "n_eye_eval": 10,
+            "ap75": 18.71,
+            "ap50_95": 23.26
+          },
+          "mammal": {
+            "ap50": 31.03,
+            "best_f1": 39.88,
+            "nme_diag": 14.48,
+            "nme_iod": 101.79,
+            "eye_recall_10": 28.25,
+            "n_eye_eval": 212,
+            "ap75": 8.91,
+            "ap50_95": 12.95
+          },
+          "vehicle": {
+            "ap50": 2.69,
+            "best_f1": 11.36,
+            "nme_diag": 99.0,
+            "nme_iod": 99.0,
+            "eye_recall_10": 0.0,
+            "n_eye_eval": 0,
+            "ap75": 0.22,
+            "ap50_95": 0.69
+          },
+          "person": {
+            "ap50": 11.3,
+            "best_f1": 22.19,
+            "nme_diag": 9.04,
+            "nme_iod": 66.35,
+            "eye_recall_10": 6.78,
+            "n_eye_eval": 77,
+            "ap75": 0.64,
+            "ap50_95": 3.12
+          }
+        },
+        "bird_nme_diag": 8.4,
+        "bird_eye_recall_10": 42.11,
+        "mammal_nme_diag": 14.48,
+        "mammal_eye_recall_10": 28.25
+      },
+      "cub200_human_full_clean": {
+        "n_samples": 5623,
+        "det_recall_pct": 92.96,
+        "nme_diag_pct": 7.28,
+        "nme_iod_pct": 67.42,
+        "eye_recall_10_pct": 75.76,
+        "eye_recall_05_pct": 52.55,
+        "n_evaluated": 5227
+      },
+      "cub200_human_roi_clean": {
+        "n_samples": 1868,
+        "det_recall_pct": 97.38,
+        "nme_diag_pct": 9.65,
+        "nme_iod_pct": 109.02,
+        "eye_recall_10_pct": 67.61,
+        "eye_recall_05_pct": 36.35,
+        "n_evaluated": 1819
+      },
+      "cub200_human_full_bokeh": {
+        "n_samples": 5623,
+        "det_recall_pct": 90.73,
+        "nme_diag_pct": 7.65,
+        "nme_iod_pct": 76.27,
+        "eye_recall_10_pct": 72.35,
+        "eye_recall_05_pct": 49.58,
+        "n_evaluated": 5102
+      },
+      "cub200_human_roi_bokeh": {
+        "n_samples": 1868,
+        "det_recall_pct": 96.63,
+        "nme_diag_pct": 10.3,
+        "nme_iod_pct": 111.38,
+        "eye_recall_10_pct": 63.49,
+        "eye_recall_05_pct": 32.28,
+        "n_evaluated": 1805
+      },
+      "ap10k_human_full_clean": {
+        "n_samples": 977,
+        "det_recall_pct": 90.38,
+        "nme_diag_pct": 13.08,
+        "nme_iod_pct": 86.15,
+        "eye_recall_10_pct": 46.98,
+        "eye_recall_05_pct": 21.29,
+        "n_evaluated": 883
+      },
+      "ap10k_human_roi_clean": {
+        "n_samples": 977,
+        "det_recall_pct": 97.44,
+        "nme_diag_pct": 17.34,
+        "nme_iod_pct": 125.73,
+        "eye_recall_10_pct": 33.06,
+        "eye_recall_05_pct": 9.21,
+        "n_evaluated": 952
+      },
+      "ap10k_human_full_bokeh": {
+        "n_samples": 977,
+        "det_recall_pct": 89.97,
+        "nme_diag_pct": 14.03,
+        "nme_iod_pct": 92.85,
+        "eye_recall_10_pct": 44.63,
+        "eye_recall_05_pct": 17.6,
+        "n_evaluated": 879
+      },
+      "ap10k_human_roi_bokeh": {
+        "n_samples": 977,
+        "det_recall_pct": 97.34,
+        "nme_diag_pct": 17.81,
+        "nme_iod_pct": 128.64,
+        "eye_recall_10_pct": 30.6,
+        "eye_recall_05_pct": 8.39,
+        "n_evaluated": 951
+      },
+      "fppi_clean": {
+        "n_neg_images": 500,
+        "score_thr": 0.45,
+        "total_fps": 169,
+        "fppi": 0.338,
+        "false_alarm_rate_pct": 31.4
+      },
+      "fppi_bokeh": {
+        "n_neg_images": 500,
+        "score_thr": 0.45,
+        "total_fps": 191,
+        "fppi": 0.382,
+        "false_alarm_rate_pct": 34.6
+      }
+    },
+    "elapsed_min": 22.73
+  }
+}

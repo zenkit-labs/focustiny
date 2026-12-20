@@ -1,0 +1,397 @@
+{
+  "host_machine": "arm64",
+  "host_system": "Darwin",
+  "host_cpu_model": "Apple M4",
+  "compiler_version": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "benchmark_protocol": {
+    "threads": 1,
+    "warmup_iters": 5,
+    "timed_iters": 60,
+    "cache_state": "warm (5 consecutive warmup inferences preceding 60 timed inferences on 1 thread)",
+    "timer": "clock_gettime(CLOCK_MONOTONIC)",
+    "note_sram_scope": "Activation Peak SRAM + 5.5 KB LUT/NMS scratch covers all dynamic tensor working memory. Read-only INT8 weights + per-channel Q31 scales/biases reside in Flash/ROM (reported separately under flash_rom); stack frames (<4 KB) and OS/code image are excluded."
+  },
+  "sram_arena_proof": {
+    "FocusFace-S_128x96": {
+      "peak_stage": "stem_3x3_s2",
+      "activation_peak_bytes": 73728,
+      "activation_peak_kb": 72.0,
+      "lut_and_nms_bytes": 5638,
+      "total_sram_bytes": 79366,
+      "total_sram_kb": 77.51,
+      "flash_rom": {
+        "int8_weight_bytes": 57576,
+        "quant_meta_bytes": 15408,
+        "total_flash_int8_bytes": 72984,
+        "total_flash_int8_kb": 71.27,
+        "int16_reg_head_delta_bytes": 1344,
+        "total_flash_lsq16_kb": 72.59
+      },
+      "stage_breakdown_bytes": {
+        "stem_3x3_s2": 73728,
+        "stage1_dw_s2": 46080,
+        "stage1_pw": 27648,
+        "stage2_dw_s2": 23040,
+        "stage2_pw": 12288,
+        "stage2_res_b1": 23040,
+        "stage3_dw_s2": 9600,
+        "stage3_res_b1": 13824,
+        "stage4_res_b1": 12864,
+        "fpn_p4_merge": 14208,
+        "fpn_p3_merge": 21888,
+        "head_p3_decoupl": 20352
+      }
+    },
+    "FocusFace-M_128x96": {
+      "peak_stage": "stem_3x3_s2",
+      "activation_peak_bytes": 86016,
+      "activation_peak_kb": 84.0,
+      "lut_and_nms_bytes": 5638,
+      "total_sram_bytes": 91654,
+      "total_sram_kb": 89.51,
+      "flash_rom": {
+        "int8_weight_bytes": 80072,
+        "quant_meta_bytes": 17712,
+        "total_flash_int8_bytes": 97784,
+        "total_flash_int8_kb": 95.49,
+        "int16_reg_head_delta_bytes": 1344,
+        "total_flash_lsq16_kb": 96.8
+      },
+      "stage_breakdown_bytes": {
+        "stem_3x3_s2": 86016,
+        "stage1_dw_s2": 61440,
+        "stage1_pw": 30720,
+        "stage2_dw_s2": 23040,
+        "stage2_pw": 13824,
+        "stage2_res_b1": 27648,
+        "stage3_dw_s2": 11520,
+        "stage3_res_b1": 16896,
+        "stage4_res_b1": 15744,
+        "fpn_p4_merge": 16512,
+        "fpn_p3_merge": 23424,
+        "head_p3_decoupl": 20352
+      }
+    },
+    "FocusFace-M_ROI_96x64": {
+      "peak_stage": "stem_3x3_s2",
+      "activation_peak_bytes": 43008,
+      "activation_peak_kb": 42.0,
+      "lut_and_nms_bytes": 5638,
+      "total_sram_bytes": 48646,
+      "total_sram_kb": 47.51,
+      "flash_rom": {
+        "int8_weight_bytes": 80072,
+        "quant_meta_bytes": 17712,
+        "total_flash_int8_bytes": 97784,
+        "total_flash_int8_kb": 95.49,
+        "int16_reg_head_delta_bytes": 1344,
+        "total_flash_lsq16_kb": 96.8
+      },
+      "stage_breakdown_bytes": {
+        "stem_3x3_s2": 43008,
+        "stage1_dw_s2": 30720,
+        "stage1_pw": 15360,
+        "stage2_dw_s2": 11520,
+        "stage2_pw": 6912,
+        "stage2_res_b1": 13824,
+        "stage3_dw_s2": 5760,
+        "stage3_res_b1": 8448,
+        "stage4_res_b1": 7872,
+        "fpn_p4_merge": 8256,
+        "fpn_p3_merge": 11712,
+        "head_p3_decoupl": 10176
+      }
+    },
+    "FocusFace-L_128x96": {
+      "peak_stage": "stem_3x3_s2",
+      "activation_peak_bytes": 86016,
+      "activation_peak_kb": 84.0,
+      "lut_and_nms_bytes": 5638,
+      "total_sram_bytes": 91654,
+      "total_sram_kb": 89.51,
+      "flash_rom": {
+        "int8_weight_bytes": 118704,
+        "quant_meta_bytes": 22464,
+        "total_flash_int8_bytes": 141168,
+        "total_flash_int8_kb": 137.86,
+        "int16_reg_head_delta_bytes": 2016,
+        "total_flash_lsq16_kb": 139.83
+      },
+      "stage_breakdown_bytes": {
+        "stem_3x3_s2": 86016,
+        "stage1_dw_s2": 61440,
+        "stage1_pw": 36864,
+        "stage2_dw_s2": 30720,
+        "stage2_pw": 16896,
+        "stage2_res_b1": 32256,
+        "stage3_dw_s2": 13440,
+        "stage3_res_b1": 19968,
+        "stage4_res_b1": 18432,
+        "fpn_p4_merge": 20544,
+        "fpn_p3_merge": 32064,
+        "head_p3_decoupl": 30528
+      }
+    },
+    "FocusFace-L_ROI_96x64": {
+      "peak_stage": "stem_3x3_s2",
+      "activation_peak_bytes": 43008,
+      "activation_peak_kb": 42.0,
+      "lut_and_nms_bytes": 5638,
+      "total_sram_bytes": 48646,
+      "total_sram_kb": 47.51,
+      "flash_rom": {
+        "int8_weight_bytes": 118704,
+        "quant_meta_bytes": 22464,
+        "total_flash_int8_bytes": 141168,
+        "total_flash_int8_kb": 137.86,
+        "int16_reg_head_delta_bytes": 2016,
+        "total_flash_lsq16_kb": 139.83
+      },
+      "stage_breakdown_bytes": {
+        "stem_3x3_s2": 43008,
+        "stage1_dw_s2": 30720,
+        "stage1_pw": 18432,
+        "stage2_dw_s2": 15360,
+        "stage2_pw": 8448,
+        "stage2_res_b1": 16128,
+        "stage3_dw_s2": 6720,
+        "stage3_res_b1": 9984,
+        "stage4_res_b1": 9216,
+        "fpn_p4_merge": 10272,
+        "fpn_p3_merge": 16032,
+        "head_p3_decoupl": 15264
+      }
+    },
+    "FocusAnimal-M_160x128": {
+      "peak_stage": "stem_3x3_s2",
+      "activation_peak_bytes": 122880,
+      "activation_peak_kb": 120.0,
+      "lut_and_nms_bytes": 5638,
+      "total_sram_bytes": 128518,
+      "total_sram_kb": 125.51,
+      "flash_rom": {
+        "int8_weight_bytes": 87464,
+        "quant_meta_bytes": 18018,
+        "total_flash_int8_bytes": 105482,
+        "total_flash_int8_kb": 103.01,
+        "int16_reg_head_delta_bytes": 768,
+        "total_flash_lsq16_kb": 103.76
+      },
+      "stage_breakdown_bytes": {
+        "stem_3x3_s2": 122880,
+        "stage1_dw_s2": 76800,
+        "stage1_pw": 46080,
+        "stage2_dw_s2": 38400,
+        "stage2_pw": 20480,
+        "stage2_res_b1": 38400,
+        "stage3_dw_s2": 16000,
+        "stage3_res_b1": 25600,
+        "stage4_res_b1": 24320,
+        "fpn_p4_merge": 24960,
+        "fpn_p3_merge": 36480,
+        "head_p3_decoupl": 33920
+      }
+    },
+    "FocusAnimal-L_160x128": {
+      "peak_stage": "stem_3x3_s2",
+      "activation_peak_bytes": 122880,
+      "activation_peak_kb": 120.0,
+      "lut_and_nms_bytes": 5638,
+      "total_sram_bytes": 128518,
+      "total_sram_kb": 125.51,
+      "flash_rom": {
+        "int8_weight_bytes": 121896,
+        "quant_meta_bytes": 20610,
+        "total_flash_int8_bytes": 142506,
+        "total_flash_int8_kb": 139.17,
+        "int16_reg_head_delta_bytes": 768,
+        "total_flash_lsq16_kb": 139.92
+      },
+      "stage_breakdown_bytes": {
+        "stem_3x3_s2": 122880,
+        "stage1_dw_s2": 76800,
+        "stage1_pw": 46080,
+        "stage2_dw_s2": 38400,
+        "stage2_pw": 23040,
+        "stage2_res_b1": 46080,
+        "stage3_dw_s2": 19200,
+        "stage3_res_b1": 30720,
+        "stage4_res_b1": 29440,
+        "fpn_p4_merge": 28800,
+        "fpn_p3_merge": 39040,
+        "head_p3_decoupl": 33920
+      }
+    },
+    "FocusAnimal-L_ROI_96x96": {
+      "peak_stage": "stem_3x3_s2",
+      "activation_peak_bytes": 55296,
+      "activation_peak_kb": 54.0,
+      "lut_and_nms_bytes": 5638,
+      "total_sram_bytes": 60934,
+      "total_sram_kb": 59.51,
+      "flash_rom": {
+        "int8_weight_bytes": 121896,
+        "quant_meta_bytes": 20610,
+        "total_flash_int8_bytes": 142506,
+        "total_flash_int8_kb": 139.17,
+        "int16_reg_head_delta_bytes": 768,
+        "total_flash_lsq16_kb": 139.92
+      },
+      "stage_breakdown_bytes": {
+        "stem_3x3_s2": 55296,
+        "stage1_dw_s2": 34560,
+        "stage1_pw": 20736,
+        "stage2_dw_s2": 17280,
+        "stage2_pw": 10368,
+        "stage2_res_b1": 20736,
+        "stage3_dw_s2": 8640,
+        "stage3_res_b1": 13824,
+        "stage4_res_b1": 13248,
+        "fpn_p4_merge": 12960,
+        "fpn_p3_merge": 17568,
+        "head_p3_decoupl": 15264
+      }
+    },
+    "Matched-YuNet_128x96": {
+      "peak_stage": "stage1_s1_16ch_48x64",
+      "activation_peak_bytes": 98304,
+      "activation_peak_kb": 96.0,
+      "lut_and_nms_bytes": 5638,
+      "total_sram_bytes": 103942,
+      "total_sram_kb": 101.51,
+      "note": "MatchedYuNetBaseline (16-ch stem -> 64-ch stride-4). Official YuNet-2023 (32-ch stem @ 64x48 + 64-ch @ 32x24) peaks at 144.0 KB activation SRAM."
+    },
+    "YuNet-2023_Official_128x96": {
+      "peak_stage": "stem_32ch_48x64_plus_s1_64ch_24x32",
+      "activation_peak_bytes": 147456,
+      "activation_peak_kb": 144.0,
+      "lut_and_nms_bytes": 5638,
+      "total_sram_bytes": 153094,
+      "total_sram_kb": 149.51
+    }
+  },
+  "modes": {
+    "scalar_pure_int": {
+      "compiler_flags": [
+        "-O3",
+        "-fno-vectorize",
+        "-fno-slp-vectorize"
+      ],
+      "fp_binary_audit": {
+        "undefined_fp_symbols": [],
+        "fp_instructions_found": 0,
+        "strict_zero_fp_verified": true
+      },
+      "numerical_accuracy": {
+        "sigmoid_q15_max_abs_err": 6.71e-05,
+        "sigmoid_q15_rmse": 1.965e-05,
+        "exp_q16_max_rel_err": 0.00069503,
+        "exp_q16_rmse_rel": 0.00013532,
+        "joint_score_isqrt_max_abs_err": 0.00021997,
+        "iou_exact_mismatches_out_of_10000": 0
+      },
+      "benchmarks": {
+        "FocusFace-S_128x96": {
+          "macs": 4252608,
+          "ms_per_frame": 1.5601,
+          "fps": 641.0
+        },
+        "FocusFace-M_128x96": {
+          "macs": 5416512,
+          "ms_per_frame": 1.7259,
+          "fps": 579.4
+        },
+        "FocusFace-M_ROI_96x64": {
+          "macs": 2708256,
+          "ms_per_frame": 0.8725,
+          "fps": 1146.15
+        },
+        "FocusFace-L_128x96": {
+          "macs": 7797888,
+          "ms_per_frame": 2.5184,
+          "fps": 397.07
+        },
+        "FocusFace-L_ROI_96x64": {
+          "macs": 3898944,
+          "ms_per_frame": 1.261,
+          "fps": 793.03
+        },
+        "FocusAnimal-M_160x128": {
+          "macs": 8025280,
+          "ms_per_frame": 2.5988,
+          "fps": 384.79
+        },
+        "FocusAnimal-L_160x128": {
+          "macs": 9555840,
+          "ms_per_frame": 3.0913,
+          "fps": 323.49
+        },
+        "FocusAnimal-L_ROI_96x96": {
+          "macs": 4300128,
+          "ms_per_frame": 1.3796,
+          "fps": 724.85
+        }
+      }
+    },
+    "simd_pure_int": {
+      "compiler_flags": [
+        "-O3"
+      ],
+      "fp_binary_audit": {
+        "undefined_fp_symbols": [],
+        "fp_instructions_found": 0,
+        "strict_zero_fp_verified": true
+      },
+      "numerical_accuracy": {
+        "sigmoid_q15_max_abs_err": 6.71e-05,
+        "sigmoid_q15_rmse": 1.965e-05,
+        "exp_q16_max_rel_err": 0.00069503,
+        "exp_q16_rmse_rel": 0.00013532,
+        "joint_score_isqrt_max_abs_err": 0.00021997,
+        "iou_exact_mismatches_out_of_10000": 0
+      },
+      "benchmarks": {
+        "FocusFace-S_128x96": {
+          "macs": 4252608,
+          "ms_per_frame": 0.9897,
+          "fps": 1010.44
+        },
+        "FocusFace-M_128x96": {
+          "macs": 5416512,
+          "ms_per_frame": 0.9571,
+          "fps": 1044.79
+        },
+        "FocusFace-M_ROI_96x64": {
+          "macs": 2708256,
+          "ms_per_frame": 0.4843,
+          "fps": 2065.05
+        },
+        "FocusFace-L_128x96": {
+          "macs": 7797888,
+          "ms_per_frame": 1.1855,
+          "fps": 843.49
+        },
+        "FocusFace-L_ROI_96x64": {
+          "macs": 3898944,
+          "ms_per_frame": 0.5928,
+          "fps": 1686.86
+        },
+        "FocusAnimal-M_160x128": {
+          "macs": 8025280,
+          "ms_per_frame": 1.3556,
+          "fps": 737.71
+        },
+        "FocusAnimal-L_160x128": {
+          "macs": 9555840,
+          "ms_per_frame": 1.4724,
+          "fps": 679.16
+        },
+        "FocusAnimal-L_ROI_96x96": {
+          "macs": 4300128,
+          "ms_per_frame": 0.6685,
+          "fps": 1495.92
+        }
+      }
+    }
+  }
+}

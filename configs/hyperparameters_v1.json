@@ -1,0 +1,195 @@
+{
+  "project": "FocusTiny",
+  "authors": [
+    {
+      "name": "Zhichen Zheng",
+      "email": "zhichen@zenkit.ai",
+      "role": "first_and_corresponding",
+      "affiliation": "Zenkit Labs"
+    },
+    {
+      "name": "Weiyang Wang",
+      "email": "weiyang@zenkit.ai",
+      "role": "co_author",
+      "affiliation": "Zenkit Labs"
+    }
+  ],
+  "repository": "https://github.com/zenkit-labs/focustiny",
+  "random_seeds": [
+    42,
+    1024,
+    2025
+  ],
+  "preprocessing_order": [
+    "1. Direct anisotropic OpenCV cv2.INTER_AREA resize from original image to model resolution (128x96 face or 160x128 wildlife; no letterboxing; GT boxes scaled by (W_in/W, H_in/H) without clipping; predicted boxes clipped to image bounds).",
+    "2. Deterministic or stochastic synthetic degradation applied at model resolution in exact order: photometric/log-gamma -> directional motion OR circular disk PSF blur -> linear-light Poisson-Gaussian noise -> ITU-R BT.601 YCbCr 4:2:0 chroma-only subsampling."
+  ],
+  "face_training": {
+    "input_full_wh": [
+      128,
+      96
+    ],
+    "input_roi_wh": [
+      96,
+      64
+    ],
+    "full_vs_roi_batch_mix": [
+      0.75,
+      0.25
+    ],
+    "roi_drift_train_pct": 0.28,
+    "optimizer": "AdamW",
+    "weight_decay": 0.0003,
+    "peak_lr": 0.0035,
+    "warmup_epochs": 4,
+    "batch_size": 160,
+    "base_epochs": {
+      "FocusFace-S": 75,
+      "FocusFace-M": 75,
+      "FocusFace-L": 80,
+      "Matched-YuNet": 75,
+      "SingleFactorAblation-M": 50
+    },
+    "curriculum_anneal_last_base_epochs": 15,
+    "ema_decay": 0.992,
+    "ema_ramp_steps": 150,
+    "loss_weights": {
+      "lambda_cls": 4.2,
+      "lambda_obj": 4.2,
+      "lambda_box": 5.0,
+      "lambda_kp": 2.4,
+      "lambda_vis": 0.0
+    },
+    "optional_cwd": {
+      "tau": 2.0,
+      "lambda_cwd_on": 0.18,
+      "lambda_cwd_off": 0.0,
+      "teacher_fpn_channels": [
+        64,
+        64,
+        64
+      ]
+    },
+    "quantization": {
+      "ptq_calibration_images": 128,
+      "ptq_calibration_source": "WIDER_train strided deterministic subset",
+      "lsq_int16head_qat_additional_epochs": 10,
+      "total_epochs_with_qat": {
+        "FocusFace-S/M": 85,
+        "FocusFace-L": 90
+      }
+    }
+  },
+  "wildlife_training": {
+    "input_full_wh": [
+      160,
+      128
+    ],
+    "input_roi_wh": [
+      96,
+      96
+    ],
+    "optimizer": "AdamW",
+    "weight_decay": 0.0003,
+    "peak_lr": 0.0032,
+    "warmup_epochs": 4,
+    "batch_size": 128,
+    "base_epochs": {
+      "FocusAnimal-M": 50,
+      "FocusAnimal-L": 50,
+      "Matched-FastestDet": 50
+    },
+    "curriculum_anneal_last_base_epochs": 10,
+    "ema_decay": 0.992,
+    "ema_ramp_steps": 150,
+    "loss_weights": {
+      "lambda_cls": 6.0,
+      "lambda_obj": 5.0,
+      "lambda_box": 5.5,
+      "lambda_kp": 1.5,
+      "lambda_vis": 1.5,
+      "lambda_cwd": 0.0
+    },
+    "quantization": {
+      "ptq_calibration_images": 128,
+      "ptq_calibration_source": "CUB_train + AP10K_train + COCO_train_0_3399 strided deterministic subset",
+      "lsq_int16head_qat_additional_epochs": 8,
+      "total_epochs_with_qat": {
+        "FocusAnimal-M/L": 58
+      }
+    }
+  },
+  "deterministic_stress_benchmarks": {
+    "bokeh_r3": {
+      "disk_psf_radius_px": 3
+    },
+    "defocus_sweep": {
+      "disk_psf_radii_px": [
+        0,
+        2,
+        3,
+        5,
+        7
+      ]
+    },
+    "motion_k7": {
+      "kernel_length_px": 7,
+      "angle_deg": 0.0
+    },
+    "log_gamma": {
+      "gamma": 0.65,
+      "gain": 0.72,
+      "bias": 0.12,
+      "alpha_sat": 0.65
+    },
+    "lowlight_minus_2ev": {
+      "linear_gain_g": 0.25,
+      "poisson_peak_P": 32.0,
+      "read_sigma_r": 0.022,
+      "rng": "numpy.random.default_rng(idx + 1337) PCG64",
+      "followed_by": "ITU-R BT.601 full-range YCbCr 4:2:0 (INTER_AREA 2x2 downsample + INTER_LINEAR upsample on Cr/Cb only)"
+    }
+  },
+  "inference_and_evaluation_thresholds": {
+    "nms_iou_thr": 0.4,
+    "wider_lowres_ge10px_protocol": {
+      "keep_min_side_px": 10.0,
+      "ignore_min_side_range_px": [
+        3.0,
+        10.0
+      ],
+      "n_valid_targets": 2224
+    },
+    "wider_size_unfiltered_protocol": {
+      "n_valid_targets": 38726,
+      "default_score_floor": 0.1,
+      "sensitivity_score_floors": [
+        0.01,
+        0.05,
+        0.1,
+        0.2
+      ]
+    },
+    "wider_blur2_diagnostic": {
+      "n_targets_ge10px": 22,
+      "prefixed_score_thr": 0.28,
+      "sweep_thresholds": [
+        0.15,
+        0.2,
+        0.28,
+        0.35
+      ]
+    },
+    "eye_localization_300w_cub_ap10k": {
+      "match_score_thr": 0.25,
+      "match_iou_thr": 0.35,
+      "eye_recall_nme_diag_thr": 0.1,
+      "table6_overall_matching": "target-class-filtered (cls == 0 bird on CUB-200; cls == 1 mammal on AP-10K)",
+      "section4e_visibility_split_matching": "class-agnostic box matching (target_cls=None) over identical denominators (CUB 5623=244+5379; AP-10K 977=705+272)"
+    },
+    "fppi_background": {
+      "n_unseen_zero_target_coco_images": 500,
+      "score_thr": 0.45
+    }
+  }
+}

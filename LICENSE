@@ -1,0 +1,30 @@
+MIT License
+
+Copyright (c) 2026 Zenkit Labs (Zhichen Zheng and Weiyang Wang)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-------------------------------------------------------------------------------
+Dataset & Third-Party Baseline License Notice
+-------------------------------------------------------------------------------
+This repository does NOT redistribute raw images from WIDER FACE, 300W,
+CUB-200-2011, AP-10K, or MS-COCO 2017. Only file-list split manifests, SHA256
+verification metadata, and official download scripts are provided. Users must
+comply with the original academic/non-commercial licenses of each dataset and
+third-party baseline (OpenCV Zoo YuNet-2023 and InsightFace SCRFD).

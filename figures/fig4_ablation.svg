@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 326" width="920" height="326">
+<rect width="920" height="326" fill="#ffffff"/>
+<text x="281.0" y="20" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.0" font-weight="700" fill="#1a1a1a">(a) Single-Factor Ablation (FocusFace-M, 50 ep, Seed 42)</text>
+<rect x="58" y="36" width="446" height="212" fill="#fafbfd" stroke="#cbd5e1" stroke-width="1"/>
+<text x="17" y="142.0" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.0" font-weight="700" fill="#1a1a1a" transform="rotate(-90 17 142.0)">WIDER AP@0.50 (%)</text>
+<line x1="58" y1="248.0" x2="504" y2="248.0" stroke="#e2e6ec" stroke-width="0.9"/>
+<text x="52" y="251.5" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.5" fill="#5f6773">0</text>
+<line x1="58" y1="192.2" x2="504" y2="192.2" stroke="#e2e6ec" stroke-width="0.9"/>
+<text x="52" y="195.7" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.5" fill="#5f6773">20</text>
+<line x1="58" y1="136.4" x2="504" y2="136.4" stroke="#e2e6ec" stroke-width="0.9"/>
+<text x="52" y="139.9" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.5" fill="#5f6773">40</text>
+<line x1="58" y1="80.6" x2="504" y2="80.6" stroke="#e2e6ec" stroke-width="0.9"/>
+<text x="52" y="84.1" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.5" fill="#5f6773">60</text>
+<rect x="66.9" y="68.8" width="14" height="179.2" rx="1.8" fill="#1f5a99"/>
+<text x="73.9" y="65.8" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="6.9" font-weight="700" fill="#1f5a99">64</text>
+<rect x="82.9" y="101.2" width="14" height="146.8" rx="1.8" fill="#218358"/>
+<text x="89.9" y="98.2" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="6.9" font-weight="700" fill="#218358">53</text>
+<rect x="98.9" y="125.3" width="14" height="122.7" rx="1.8" fill="#d98218"/>
+<text x="105.9" y="122.3" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="6.9" font-weight="700" fill="#d98218">44</text>
+<text x="89.9" y="261.0" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="8.0" fill="#1a1a1a">Full</text>
+<text x="89.9" y="271.5" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="8.0" fill="#1a1a1a">V2+CWD</text>
+<rect x="130.6" y="57.7" width="14" height="190.3" rx="1.8" fill="#1f5a99"/>
+<text x="137.6" y="54.7" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="6.9" font-weight="700" fill="#1f5a99">68</text>
+<rect x="146.6" y="152.2" width="14" height="95.8" rx="1.8" fill="#218358"/>
+<text x="153.6" y="149.2" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="6.9" font-weight="700" fill="#218358">34</text>
+<rect x="162.6" y="215.1" width="14" height="32.9" rx="1.8" fill="#d98218"/>
+<text x="169.6" y="212.1" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="6.9" font-weight="700" fill="#d98218">12</text>
+<text x="153.6" y="261.0" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="8.0" fill="#1a1a1a">−Opt</text>
+<text x="153.6" y="271.5" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="8.0" fill="#1a1a1a">Aug</text>
+<rect x="194.3" y="64.5" width="14" height="183.5" rx="1.8" fill="#1f5a99"/>
+<text x="201.3" y="61.5" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="6.9" font-weight="700" fill="#1f5a99">66</text>
+<rect x="210.3" y="91.1" width="14" height="156.9" rx="1.8" fill="#218358"/>
+<text x="217.3" y="88.1" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="6.9" font-weight="700" fill="#218358">56</text>
+<rect x="226.3" y="114.1" width="14" height="133.9" rx="1.8" fill="#d98218"/>
+<text x="233.3" y="111.1" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="6.9" font-weight="700" fill="#d98218">48</text>
+<text x="217.3" y="261.0" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="8.0" fill="#1a1a1a">−Hard</text>
+<text x="217.3" y="271.5" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="8.0" fill="#1a1a1a">Negs</text>
+<rect x="258.0" y="78.2" width="14" height="169.8" rx="1.8" fill="#1f5a99"/>
+<text x="265.0" y="75.2" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="6.9" font-weight="700" fill="#1f5a99">61</text>
+<rect x="274.0" y="105.1" width="14" height="142.9" rx="1.8" fill="#218358"/>
+<text x="281.0" y="102.1" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="6.9" font-weight="700" fill="#218358">51</text>
+<rect x="290.0" y="124.3" width="14" height="123.7" rx="1.8" fill="#d98218"/>
+<text x="297.0" y="121.3" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="6.9" font-weight="700" fill="#d98218">44</text>
+<text x="281.0" y="261.0" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="8.0" fill="#1a1a1a">−Rep</text>
+<text x="281.0" y="271.5" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="8.0" fill="#1a1a1a">Conv</text>
+<rect x="321.7" y="75.9" width="14" height="172.1" rx="1.8" fill="#1f5a99"/>
+<text x="328.7" y="72.9" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="6.9" font-weight="700" fill="#1f5a99">62</text>
+<rect x="337.7" y="101.4" width="14" height="146.6" rx="1.8" fill="#218358"/>
+<text x="344.7" y="98.4" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="6.9" font-weight="700" fill="#218358">53</text>
+<rect x="353.7" y="122.2" width="14" height="125.8" rx="1.8" fill="#d98218"/>
+<text x="360.7" y="119.2" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="6.9" font-weight="700" fill="#d98218">45</text>
+<text x="344.7" y="261.0" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="8.0" fill="#1a1a1a">−Decoup</text>
+<rect x="385.4" y="70.1" width="14" height="177.9" rx="1.8" fill="#1f5a99"/>
+<text x="392.4" y="67.1" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="6.9" font-weight="700" fill="#1f5a99">64</text>
+<rect x="401.4" y="92.2" width="14" height="155.8" rx="1.8" fill="#218358"/>
+<text x="408.4" y="89.2" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="6.9" font-weight="700" fill="#218358">56</text>
+<rect x="417.4" y="119.0" width="14" height="129.0" rx="1.8" fill="#d98218"/>
+<text x="424.4" y="116.0" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="6.9" font-weight="700" fill="#d98218">46</text>
+<text x="408.4" y="261.0" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="8.0" fill="#1a1a1a">−CWD</text>
+<text x="408.4" y="271.5" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="8.0" fill="#1a1a1a">KD</text>
+<rect x="449.1" y="71.4" width="14" height="176.6" rx="1.8" fill="#1f5a99"/>
+<text x="456.1" y="68.4" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="6.9" font-weight="700" fill="#1f5a99">63</text>
+<rect x="465.1" y="104.4" width="14" height="143.6" rx="1.8" fill="#218358"/>
+<text x="472.1" y="101.4" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="6.9" font-weight="700" fill="#218358">51</text>
+<rect x="481.1" y="131.7" width="14" height="116.3" rx="1.8" fill="#d98218"/>
+<text x="488.1" y="128.7" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="6.9" font-weight="700" fill="#d98218">42</text>
+<text x="472.1" y="261.0" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="8.0" fill="#1a1a1a">−ROI</text>
+<text x="472.1" y="271.5" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="8.0" fill="#1a1a1a">CoTr</text>
+<rect x="308" y="42" width="190" height="19" rx="4" fill="#fff" fill-opacity="0.92" stroke="#cbd5e1" stroke-width="0.8"/>
+<rect x="314" y="47" width="8" height="8" rx="1.5" fill="#1f5a99"/>
+<text x="325" y="54" font-family="Helvetica Neue, Arial, sans-serif" font-size="7.9" fill="#1a1a1a">Clean</text>
+<rect x="375" y="47" width="8" height="8" rx="1.5" fill="#218358"/>
+<text x="386" y="54" font-family="Helvetica Neue, Arial, sans-serif" font-size="7.9" fill="#1a1a1a">Bokeh-r3</text>
+<rect x="436" y="47" width="8" height="8" rx="1.5" fill="#d98218"/>
+<text x="447" y="54" font-family="Helvetica Neue, Arial, sans-serif" font-size="7.9" fill="#1a1a1a">LowLight</text>
+<text x="281.0" y="290" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="8.7" fill="#444">Single-run 50-ep controlled sweep · −ROI Co-Training cuts Drift-ROI bokeh 93.3% → 81.7%</text>
+<text x="735.0" y="20" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.0" font-weight="700" fill="#1a1a1a">(b) Quantization Recovery (All 3-Seed ± Std)</text>
+<rect x="562" y="36" width="346" height="212" fill="#fafbfd" stroke="#cbd5e1" stroke-width="1"/>
+<text x="528" y="142.0" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.6" font-weight="700" fill="#1a1a1a" transform="rotate(-90 528 142.0)">Clean AP@0.50 / mAP@0.50 (%)</text>
+<line x1="562" y1="248.0" x2="908" y2="248.0" stroke="#e2e6ec" stroke-width="0.9"/>
+<text x="556" y="251.5" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.5" fill="#5f6773">0</text>
+<line x1="562" y1="203.8" x2="908" y2="203.8" stroke="#e2e6ec" stroke-width="0.9"/>
+<text x="556" y="207.3" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.5" fill="#5f6773">20</text>
+<line x1="562" y1="159.7" x2="908" y2="159.7" stroke="#e2e6ec" stroke-width="0.9"/>
+<text x="556" y="163.2" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.5" fill="#5f6773">40</text>
+<line x1="562" y1="115.5" x2="908" y2="115.5" stroke="#e2e6ec" stroke-width="0.9"/>
+<text x="556" y="119.0" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.5" fill="#5f6773">60</text>
+<line x1="562" y1="71.3" x2="908" y2="71.3" stroke="#e2e6ec" stroke-width="0.9"/>
+<text x="556" y="74.8" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.5" fill="#5f6773">80</text>
+<line x1="792.7" y1="62" x2="792.7" y2="248" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="4,3"/>
+<rect x="580.7" y="89.4" width="24" height="158.6" rx="2" fill="#788799"/>
+<line x1="592.7" y1="88.7" x2="592.7" y2="90.0" stroke="#1a1a1a" stroke-width="1.05"/>
+<line x1="589.9" y1="88.7" x2="595.5" y2="88.7" stroke="#1a1a1a" stroke-width="1.05"/>
+<line x1="589.9" y1="90.0" x2="595.5" y2="90.0" stroke="#1a1a1a" stroke-width="1.05"/>
+<text x="592.7" y="85.5" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="7.8" font-weight="700" fill="#788799">71.8</text>
+<rect x="607.7" y="91.7" width="24" height="156.3" rx="2" fill="#c93b2b"/>
+<line x1="619.7" y1="90.9" x2="619.7" y2="92.4" stroke="#1a1a1a" stroke-width="1.05"/>
+<line x1="616.9" y1="90.9" x2="622.5" y2="90.9" stroke="#1a1a1a" stroke-width="1.05"/>
+<line x1="616.9" y1="92.4" x2="622.5" y2="92.4" stroke="#1a1a1a" stroke-width="1.05"/>
+<text x="619.7" y="87.7" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="7.8" font-weight="700" fill="#c93b2b">70.8</text>
+<rect x="634.7" y="89.8" width="24" height="158.2" rx="2" fill="#218358"/>
+<line x1="646.7" y1="89.2" x2="646.7" y2="90.4" stroke="#1a1a1a" stroke-width="1.05"/>
+<line x1="643.9" y1="89.2" x2="649.5" y2="89.2" stroke="#1a1a1a" stroke-width="1.05"/>
+<line x1="643.9" y1="90.4" x2="649.5" y2="90.4" stroke="#1a1a1a" stroke-width="1.05"/>
+<text x="646.7" y="86.0" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="7.8" font-weight="700" fill="#218358">71.7</text>
+<text x="619.7" y="261.0" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="8.0" fill="#1a1a1a">Face-L noCWD</text>
+<text x="619.7" y="271.5" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="8.0" fill="#1a1a1a">(WIDER AP50)</text>
+<rect x="696.0" y="87.9" width="24" height="160.1" rx="2" fill="#788799"/>
+<line x1="708.0" y1="85.8" x2="708.0" y2="89.9" stroke="#1a1a1a" stroke-width="1.05"/>
+<line x1="705.2" y1="85.8" x2="710.8" y2="85.8" stroke="#1a1a1a" stroke-width="1.05"/>
+<line x1="705.2" y1="89.9" x2="710.8" y2="89.9" stroke="#1a1a1a" stroke-width="1.05"/>
+<text x="708.0" y="82.6" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="7.8" font-weight="700" fill="#788799">72.5</text>
+<rect x="723.0" y="91.0" width="24" height="157.0" rx="2" fill="#c93b2b"/>
+<line x1="735.0" y1="87.6" x2="735.0" y2="94.5" stroke="#1a1a1a" stroke-width="1.05"/>
+<line x1="732.2" y1="87.6" x2="737.8" y2="87.6" stroke="#1a1a1a" stroke-width="1.05"/>
+<line x1="732.2" y1="94.5" x2="737.8" y2="94.5" stroke="#1a1a1a" stroke-width="1.05"/>
+<text x="735.0" y="84.4" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="7.8" font-weight="700" fill="#c93b2b">71.1</text>
+<rect x="750.0" y="88.6" width="24" height="159.4" rx="2" fill="#218358"/>
+<line x1="762.0" y1="87.1" x2="762.0" y2="90.1" stroke="#1a1a1a" stroke-width="1.05"/>
+<line x1="759.2" y1="87.1" x2="764.8" y2="87.1" stroke="#1a1a1a" stroke-width="1.05"/>
+<line x1="759.2" y1="90.1" x2="764.8" y2="90.1" stroke="#1a1a1a" stroke-width="1.05"/>
+<text x="762.0" y="83.9" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="7.8" font-weight="700" fill="#218358">72.2</text>
+<text x="735.0" y="261.0" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="8.0" fill="#1a1a1a">Face-L CWD</text>
+<text x="735.0" y="271.5" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="8.0" fill="#1a1a1a">(WIDER AP50)</text>
+<rect x="811.3" y="184.2" width="24" height="63.8" rx="2" fill="#788799"/>
+<line x1="823.3" y1="183.1" x2="823.3" y2="185.2" stroke="#1a1a1a" stroke-width="1.05"/>
+<line x1="820.5" y1="183.1" x2="826.1" y2="183.1" stroke="#1a1a1a" stroke-width="1.05"/>
+<line x1="820.5" y1="185.2" x2="826.1" y2="185.2" stroke="#1a1a1a" stroke-width="1.05"/>
+<text x="823.3" y="179.9" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="7.8" font-weight="700" fill="#788799">28.9</text>
+<rect x="838.3" y="185.7" width="24" height="62.3" rx="2" fill="#c93b2b"/>
+<line x1="850.3" y1="185.2" x2="850.3" y2="186.3" stroke="#1a1a1a" stroke-width="1.05"/>
+<line x1="847.5" y1="185.2" x2="853.1" y2="185.2" stroke="#1a1a1a" stroke-width="1.05"/>
+<line x1="847.5" y1="186.3" x2="853.1" y2="186.3" stroke="#1a1a1a" stroke-width="1.05"/>
+<text x="850.3" y="182.0" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="7.8" font-weight="700" fill="#c93b2b">28.2</text>
+<rect x="865.3" y="180.9" width="24" height="67.1" rx="2" fill="#218358"/>
+<line x1="877.3" y1="179.6" x2="877.3" y2="182.3" stroke="#1a1a1a" stroke-width="1.05"/>
+<line x1="874.5" y1="179.6" x2="880.1" y2="179.6" stroke="#1a1a1a" stroke-width="1.05"/>
+<line x1="874.5" y1="182.3" x2="880.1" y2="182.3" stroke="#1a1a1a" stroke-width="1.05"/>
+<text x="877.3" y="176.4" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="7.8" font-weight="700" fill="#218358">30.4</text>
+<text x="850.3" y="261.0" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="8.0" fill="#1a1a1a">Animal-L</text>
+<text x="850.3" y="271.5" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="8.0" fill="#1a1a1a">(4-Cls mAP50)</text>
+<rect x="570" y="42" width="224" height="19" rx="4" fill="#fff" fill-opacity="0.93" stroke="#cbd5e1" stroke-width="0.8"/>
+<rect x="576" y="47" width="8" height="8" rx="1.5" fill="#788799"/>
+<text x="587" y="54" font-family="Helvetica Neue, Arial, sans-serif" font-size="7.8" fill="#1a1a1a">FP32</text>
+<rect x="645" y="47" width="8" height="8" rx="1.5" fill="#c93b2b"/>
+<text x="656" y="54" font-family="Helvetica Neue, Arial, sans-serif" font-size="7.8" fill="#1a1a1a">INT8 PTQ</text>
+<rect x="714" y="47" width="8" height="8" rx="1.5" fill="#218358"/>
+<text x="725" y="54" font-family="Helvetica Neue, Arial, sans-serif" font-size="7.8" fill="#1a1a1a">LSQ+INT16 QAT</text>
+<text x="735.0" y="290" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="8.7" font-weight="700" fill="#218358">LSQ+INT16 QAT recovers PTQ drop across Face &amp; Wildlife (3-seed)</text>
+</svg>

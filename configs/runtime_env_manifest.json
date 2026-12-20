@@ -1,0 +1,22 @@
+{
+  "host_c_verification": {
+    "cpu": "Apple M4 (ARM64)",
+    "os": "macOS Darwin arm64",
+    "c_compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+    "python": "3.11.14",
+    "numpy": "2.4.6",
+    "opencv_python": "4.13.0",
+    "scalar_flags": "-std=c11 -O3 -fno-vectorize -fno-slp-vectorize -DFOCUSTINY_STRICT_NO_FLOAT",
+    "simd_flags": "-std=c11 -O3 -DFOCUSTINY_STRICT_NO_FLOAT"
+  },
+  "gpu_training_and_evaluation": {
+    "gpus_used": [
+      "NVIDIA L4 (22.5 GB VRAM)",
+      "NVIDIA RTX PRO 6000 (G4)"
+    ],
+    "python": "3.11",
+    "pytorch": "2.5.1+cu121",
+    "onnxruntime_gpu": "1.20.1",
+    "insightface": "0.7.3"
+  }
+}

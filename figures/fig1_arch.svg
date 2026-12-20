@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 286" width="920" height="286">
+<rect width="920" height="286" fill="#ffffff"/>
+<defs>
+  <marker id="arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1a1a1a"/>
+  </marker>
+  <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#d98218"/>
+  </marker>
+</defs>
+<rect x="10" y="10" width="248" height="266" rx="8" fill="#f6f9fd" stroke="#1f5a99" stroke-width="1.3" stroke-dasharray="5,3"/>
+<text x="134" y="30" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.8" font-weight="700" fill="#1f5a99">(a) Training-Only Degradation</text>
+<rect x="272" y="10" width="334" height="266" rx="8" fill="#faf7fc" stroke="#6d4c9f" stroke-width="1.3" stroke-dasharray="5,3"/>
+<text x="439" y="30" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.8" font-weight="700" fill="#6d4c9f">(b) RepDS Backbone &amp; Tiny FPN</text>
+<rect x="620" y="10" width="290" height="266" rx="8" fill="#f5fbf7" stroke="#218358" stroke-width="1.3" stroke-dasharray="5,3"/>
+<text x="765" y="30" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.8" font-weight="700" fill="#218358">(c) Heads &amp; Linear Rep-Fusion</text>
+<rect x="24" y="44" width="220" height="52" rx="6" fill="#eaf2fb" stroke="#1f5a99" stroke-width="1.35"/>
+<text x="134.0" y="66.0" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.0" font-weight="700" fill="#1f5a99">Dual-Scale Views</text>
+<text x="134.0" y="83.0" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.2" fill="#3a424d">Full-Frame + Drifted ROI</text>
+<line x1="134" y1="96" x2="134" y2="114" stroke="#1a1a1a" stroke-width="1.55" marker-end="url(#arr1)"/>
+<rect x="24" y="116" width="220" height="68" rx="6" fill="#fff" stroke="#1f5a99" stroke-width="1.35"/>
+<text x="134.0" y="136" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.0" font-weight="700" fill="#1a1a1a">Synthetic Degradations</text>
+<text x="134.0" y="154" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.2" fill="#2d343e">Disk PSF · Motion Blur</text>
+<text x="134.0" y="170" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.9" fill="#4f5866">Poisson-Gauss · 4:2:0 · Log</text>
+<line x1="134" y1="184" x2="134" y2="200" stroke="#1a1a1a" stroke-width="1.55" marker-end="url(#arr1)"/>
+<rect x="24" y="202" width="220" height="60" rx="6" fill="#fff5e6" stroke="#d98218" stroke-width="1.35"/>
+<text x="134.0" y="222" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.0" font-weight="700" fill="#8a4c06">Hard Negs &amp; Curriculum</text>
+<text x="134.0" y="240" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.2" fill="#2d343e">Bg negs · Linear anneal</text>
+<text x="134.0" y="256" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.9" fill="#4f5866">1.0 → 0.25 (final 15 ep)</text>
+<line x1="244" y1="150" x2="282" y2="150" stroke="#1a1a1a" stroke-width="1.55" marker-end="url(#arr1)"/>
+<rect x="286" y="44" width="138" height="44" rx="6" fill="#f3eef9" stroke="#6d4c9f" stroke-width="1.35"/>
+<text x="355.0" y="62.0" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#6d4c9f">Stem + S1 (↓4)</text>
+<text x="355.0" y="79.0" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.2" fill="#3a424d">16→24/32ch (Deploy)</text>
+<line x1="355" y1="88" x2="355" y2="100" stroke="#1a1a1a" stroke-width="1.55" marker-end="url(#arr1)"/>
+<rect x="286" y="102" width="138" height="44" rx="6" fill="#f3eef9" stroke="#6d4c9f" stroke-width="1.35"/>
+<text x="355.0" y="120.0" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#6d4c9f">Stage 2 (P3, ↓8)</text>
+<text x="355.0" y="137.0" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.2" fill="#3a424d">RepDS 48/56ch</text>
+<line x1="355" y1="146" x2="355" y2="158" stroke="#1a1a1a" stroke-width="1.55" marker-end="url(#arr1)"/>
+<rect x="286" y="160" width="138" height="44" rx="6" fill="#f3eef9" stroke="#6d4c9f" stroke-width="1.35"/>
+<text x="355.0" y="178.0" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#6d4c9f">Stage 3 (P4, ↓16)</text>
+<text x="355.0" y="195.0" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.2" fill="#3a424d">RepDS 80/96ch</text>
+<line x1="355" y1="204" x2="355" y2="216" stroke="#1a1a1a" stroke-width="1.55" marker-end="url(#arr1)"/>
+<rect x="286" y="218" width="138" height="44" rx="6" fill="#f3eef9" stroke="#6d4c9f" stroke-width="1.35"/>
+<text x="355.0" y="236.0" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#6d4c9f">Stage 4 (P5, ↓32)</text>
+<text x="355.0" y="253.0" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.2" fill="#3a424d">RepDS 112/128ch</text>
+<rect x="456" y="44" width="138" height="44" rx="6" fill="#fff3e0" stroke="#d98218" stroke-width="1.35"/>
+<text x="525.0" y="62.0" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.4" font-weight="700" fill="#8a4c06">Clean Teacher</text>
+<text x="525.0" y="79.0" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.2" fill="#3a424d">224M CWD (Train-Only)</text>
+<rect x="456" y="102" width="138" height="44" rx="6" fill="#ede7f6" stroke="#6d4c9f" stroke-width="1.35"/>
+<text x="525.0" y="120.0" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.4" font-weight="700" fill="#1a1a1a">FPN F3 (32/48ch)</text>
+<text x="525.0" y="137.0" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.2" fill="#3a424d">1×1 lat + 2×↑ + Add</text>
+<rect x="456" y="160" width="138" height="44" rx="6" fill="#ede7f6" stroke="#6d4c9f" stroke-width="1.35"/>
+<text x="525.0" y="178.0" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.4" font-weight="700" fill="#1a1a1a">FPN F4 (32/48ch)</text>
+<text x="525.0" y="195.0" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.2" fill="#3a424d">1×1 lat + 2×↑ + Add</text>
+<rect x="456" y="218" width="138" height="44" rx="6" fill="#ede7f6" stroke="#6d4c9f" stroke-width="1.35"/>
+<text x="525.0" y="236.0" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.4" font-weight="700" fill="#1a1a1a">FPN F5 (32/48ch)</text>
+<text x="525.0" y="253.0" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.2" fill="#3a424d">1×1 lateral conv</text>
+<line x1="424" y1="124" x2="454" y2="124" stroke="#1a1a1a" stroke-width="1.55" marker-end="url(#arr1)"/>
+<line x1="424" y1="182" x2="454" y2="182" stroke="#1a1a1a" stroke-width="1.55" marker-end="url(#arr1)"/>
+<line x1="424" y1="240" x2="454" y2="240" stroke="#1a1a1a" stroke-width="1.55" marker-end="url(#arr1)"/>
+<line x1="525" y1="218" x2="525" y2="206" stroke="#1a1a1a" stroke-width="1.55" marker-end="url(#arr1)"/>
+<line x1="525" y1="160" x2="525" y2="148" stroke="#1a1a1a" stroke-width="1.55" marker-end="url(#arr1)"/>
+<line x1="525" y1="88" x2="525" y2="100" stroke="#d98218" stroke-width="1.55" stroke-dasharray="3,2" marker-end="url(#arrA)"/>
+<line x1="594" y1="150" x2="632" y2="150" stroke="#1a1a1a" stroke-width="1.55" marker-end="url(#arr1)"/>
+<rect x="634" y="44" width="262" height="58" rx="6" fill="#e8f6ee" stroke="#218358" stroke-width="1.35"/>
+<text x="765.0" y="64" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#218358">Classification Head (INT8)</text>
+<text x="765.0" y="82" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.2" fill="#2d343e">RepDS 3×3 + 1×1 Conv</text>
+<text x="765.0" y="98" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.9" fill="#4f5866">Focal + QFL (Cls &amp; Obj)</text>
+<rect x="634" y="114" width="262" height="62" rx="6" fill="#e3f2fd" stroke="#1f5a99" stroke-width="1.35"/>
+<text x="765.0" y="134" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#1f5a99">Regression &amp; Eye Head</text>
+<text x="765.0" y="152" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.2" fill="#2d343e">CIoU + Wing + Eye Vis</text>
+<text x="765.0" y="168" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.9" fill="#4f5866">LSQ + INT16 reg weights</text>
+<rect x="634" y="188" width="262" height="74" rx="6" fill="#fffaf0" stroke="#d98218" stroke-width="1.35"/>
+<text x="765.0" y="208" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#8a4c06">Rep-Fusion (Train → Deploy)</text>
+<text x="765.0" y="226" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.2" fill="#2d343e">4-path train → 1× INT8 Conv</text>
+<text x="765.0" y="242" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.9" fill="#4f5866">Err &lt; 10⁻⁴ · +0.00M MACs</text>
+</svg>

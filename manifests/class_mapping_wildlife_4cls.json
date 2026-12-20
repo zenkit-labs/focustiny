@@ -1,0 +1,60 @@
+{
+  "classes": {
+    "0": "bird",
+    "1": "mammal",
+    "2": "vehicle",
+    "3": "person"
+  },
+  "coco_val2017_category_id_to_focustiny_4cls": {
+    "16": 0,
+    "17": 1,
+    "18": 1,
+    "19": 1,
+    "20": 1,
+    "21": 1,
+    "22": 1,
+    "23": 1,
+    "24": 1,
+    "25": 1,
+    "2": 2,
+    "3": 2,
+    "4": 2,
+    "5": 2,
+    "6": 2,
+    "7": 2,
+    "8": 2,
+    "9": 2,
+    "1": 3
+  },
+  "cub200_2011_mapping": {
+    "all_200_species": 0,
+    "split_train": 5994,
+    "split_test_total": 5794,
+    "split_test_visible_eye": 5623
+  },
+  "ap10k_pose_mapping": {
+    "all_54_mammal_species": 1,
+    "split_train": 7023,
+    "split_val_total": 995,
+    "split_val_visible_eye": 977,
+    "eye_keypoint_indices": {
+      "left_eye": 0,
+      "right_eye": 1
+    }
+  },
+  "disjoint_coco_val2017_partition": {
+    "sort_order": "sorted ascending by official COCO image_id across all 5,000 val2017 images",
+    "train_index_positions": [
+      0,
+      3399
+    ],
+    "train_valid_target_images": 2566,
+    "eval_index_positions": [
+      3400,
+      4999
+    ],
+    "eval_valid_target_images_ge4px": 1205,
+    "unseen_pure_negative_fppi_images": 500,
+    "overlap_images": 0
+  }
+}

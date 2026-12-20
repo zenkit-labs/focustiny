@@ -1,0 +1,122 @@
+# FocusTiny: Synthetic-Degradation-Aware, Pure-Integer Subject and Eye Detection Under Bounded SRAM
+
+**Authors:** Zhichen Zheng* (`zhichen@zenkit.ai`) and Weiyang Wang (`weiyang@zenkit.ai`) — **Zenkit Labs** (*Corresponding author)
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![C Core: Zero FP](https://img.shields.io/badge/ANSI--C11-0%20FP%20Instructions-success.svg)](c_core/pure_int_core.h)
+
+Official open-source implementation, portable zero-floating-point ANSI-C reference inference core, fixed-point C-vs-Python test vectors, split manifests, and figure/table reproduction suite for **FocusTiny** ([paper/FocusTiny_IEEE_Paper.pdf](paper/FocusTiny_IEEE_Paper.pdf)).
+
+---
+
+## 1. Scope & Memory-Bounded Architecture Tiers
+
+FocusTiny is a resource-bounded, degradation-aware, reproducible pure-integer deployment pipeline engineered for **memory and deployment efficiency under synthetic optical/sensor degradations** rather than clean-image or facial-landmark superiority over heavier unconstrained detectors. Under ISP line-buffer streaming (excluding `<4 KiB` call stack and external frame/OS/code buffers), FocusTiny targets two explicit binary-KiB **accounted model working arena** tiers:
+
+| Model Family | Input (Full / ROI) | MACs (Full / ROI) | Peak Activation SRAM | Accounted Working Arena* | Read-Only Flash/ROM (INT8) | Host Apple M4 Latency (SIMD / Scalar) |
+|---|---|---:|---:|---:|---:|---:|
+| **FocusFace-S** | `128×96` / `96×64` | `4.25M` / `2.13M` | `72.0 KiB` | **`77.5 KiB`** (`<100 KiB`) | `71.3 KiB` | `0.99 ms` / `1.56 ms` |
+| **FocusFace-M** | `128×96` / `96×64` | `5.42M` / `2.71M` | `84.0 KiB` | **`89.5 KiB`** (`<100 KiB`) | `95.5 KiB` | `0.96 ms` / `1.73 ms` |
+| **FocusFace-L** | `128×96` / `96×64` | `7.80M` / `3.90M` | `84.0 KiB` | **`89.5 KiB`** (`<100 KiB`) | `137.9 KiB` | `1.19 ms` / `2.52 ms` |
+| **FocusAnimal-M** | `160×128` / `96×96` | `8.03M` / `3.61M` | `120.0 KiB` | **`125.5 KiB`** (`<128 KiB`) | `103.0 KiB` | `1.36 ms` / `2.60 ms` |
+| **FocusAnimal-L** | `160×128` / `96×96` | `9.56M` / `4.30M` | `120.0 KiB` | **`125.5 KiB`** (`<128 KiB`) | `139.2 KiB` | `1.47 ms` / `3.09 ms` |
+
+*\*Accounted Working Arena = Peak Ping-Pong Live Activation SRAM + `5.5 KiB` (`1,542 B` Q15/Q16 LUTs + `4,096 B` detection/NMS scratch). LSQ+INT16-head QAT adds `+0.75–1.97 KiB` Flash/ROM and `0 B` SRAM.*
+
+---
+
+## 2. Complete Reproducibility Map (15-Item Artifact Checklist)
+
+| # | Reproducibility Component | Exact Location / Command |
+|---|---|---|
+| 1 | Training & evaluation pipelines | `scripts/train_face.py`, `scripts/train_wildlife.py`, `scripts/run_v6_closure_sweep.py` |
+| 2 | Model definitions & inference decoders | `focustiny/models.py`, `focustiny/degradations.py` (`decode_focustiny_outputs`, `decode_focustiny_pure_int_lut`) |
+| 3 | Hyperparameters, QAT schedule & seeds `{42, 1024, 2025}` | `configs/hyperparameters_v1.json` (machine-readable Table I) |
+| 4 | Model weights & fused pure-integer `.ftbin` bundles | `scripts/export_release_checkpoints_and_preds.py` & GitHub Release `v1.0.0` |
+| 5 | RepDS, RepConvBlock fusion, CWD KD, LSQ + INT16-head QAT | `focustiny/models.py` (`RepConvBlock`, `LSQFakeQuantAct`, `FakeQuantWeightInt16`), `focustiny/degradations.py` (`CleanToDegradedCWDLoss`) |
+| 6 | Portable zero-FP ANSI-C11 reference core | `c_core/pure_int_core.h`, `c_core/pure_int_core.c`, `c_core/pure_int_bench.c` (`#pragma GCC poison float double`) |
+| 7 | Q8 box-area resize, Q16 ROI resize & fixed-point kernels | `ft_area_resize_q8_kernel`, `ft_bilinear_roi_q16`, `ft_conv2d_int8`, `ft_sigmoid_q15`, `ft_exp_q16`, `ft_isqrt32`, `ft_nms_int` |
+| 8 | Compiler flags, scalar/SIMD build & `objdump` 0-FP audit | `Makefile` (`make all`, `make audit-zero-fp`) & `scripts/verify_pure_int_runtime.py` |
+| 9 | Split manifests, 128-img PTQ calibration spec & SHA256 | `manifests/` (8 benchmark manifests + `calibration_protocol_128.json` + `class_mapping_wildlife_4cls.json` + `DATASET_SOURCES_AND_SHA256.md`) |
+| 10 | Exact `INTER_AREA -> degradation` order & inference thresholds | `configs/hyperparameters_v1.json` & `focustiny/degradations.py` (`apply_deterministic_stress_v2`) |
+| 11 | Automated vector figure & table reproduction | `scripts/reproduce_figures.py` (`make figures`), `scripts/aggregate_master_results.py` |
+| 12 | Evaluation logs & per-image prediction `.jsonl.gz` exporter | `results/*.json`, `results/fig5_cases_v5/`, `scripts/export_release_checkpoints_and_preds.py` |
+| 13 | **Target-class-filtered (Table VI) vs. class-agnostic (Sec. IV-E) ER@0.10** | `focustiny/evaluation.py` (`target_cls=0/1` vs `target_cls=None`) & `scripts/audit_wildlife_er_modes.py` (`make audit-er`) |
+| 14 | Locked dependencies & host/GPU compiler metadata | `requirements.lock.txt`, `environment.yml`, `configs/runtime_env_manifest.json` |
+| 15 | Fixed-point test vectors & Python-vs-ANSI-C verifier | `c_core/pure_int_vector_dump.c`, `scripts/verify_c_vs_python_vectors.py`, `test_vectors/fixed_point_test_vectors.json` (`make test-vectors`) |
+
+---
+
+## 3. Quick Verification (No Dataset Download Required, <10 Seconds)
+
+You can immediately verify the **0-FP ANSI-C reference core**, **C-vs-Python fixed-point test vectors**, **class-filtered vs. class-agnostic Wildlife `ER@0.10` reconciliation**, and **vector figure generation** on any macOS/Linux host with `clang`/`gcc` and `python3` (`numpy`, `opencv-python`):
+
+```bash
+# Run full C compilation, 0-FP symbol/disassembly audit, C-vs-Python test vectors, ER audit, and repo audit:
+make audit
+
+# Regenerate all 6 vector figures (figures/fig1_arch.{svg,pdf} .. fig6_runtime.{svg,pdf}) from results/results_v6_master.json:
+make figures
+```
+
+### Auditing Target-Class-Filtered vs. Class-Agnostic Wildlife `ER@0.10`
+
+Table VI evaluates overall CUB-200 (`N=5,623`) and AP-10K (`N=977`) eye localization under **target-class-filtered matching** (`cls == 0` bird on CUB-200; `cls == 1` mammal on AP-10K), whereas Section IV-E's bilateral/unilateral visibility split evaluates **class-agnostic box matching** (`target_cls=None`) over the identical denominators (`5,623 = 244 + 5,379`; `977 = 705 + 272`) to isolate geometric eye-slot localization from species-label confusions:
+
+```bash
+# 1. Run algebraic unit test + 3-seed JSON audit:
+python3 scripts/audit_wildlife_er_modes.py
+
+# 2. Audit raw per-image prediction dumps (.jsonl.gz from GitHub Release v1.0.0) under BOTH rules side-by-side:
+python3 scripts/audit_wildlife_er_modes.py   --preds-jsonl release_artifacts/preds_focusanimal_l_lsq16_s42_cub200_5623.jsonl.gz   --target-cls 0
+```
+
+---
+
+## 4. Dataset Preparation & Full Training Reproduction
+
+No licensed dataset images are stored in this repository. Download all official archives, verify SHA256 checksums, and export the deterministic 128-image PTQ calibration lists via:
+
+```bash
+pip install -r requirements.lock.txt
+python3 scripts/download_datasets.py   --data-dir ./data   --write-sha256 manifests/SHA256SUMS.local.txt   --export-calib-lists
+```
+
+Then run training, 3-seed sweeps, and release checkpoint + per-image prediction export:
+
+```bash
+export FOCUSTINY_DATA_DIR=./data
+
+# Face & 300W suite (FocusFace-S/M/L, Clean Teacher, Matched-YuNet, ablations):
+python3 scripts/train_face.py
+python3 scripts/train_focusface_l.py
+
+# Wildlife & CUB-200 / AP-10K suite (FocusAnimal-M/L, Matched-FastestDet):
+python3 scripts/train_wildlife.py
+
+# Multi-seed closure, size-unfiltered score-floor sensitivity, and 3-seed visibility split:
+python3 scripts/run_multiseed_tier2.py
+python3 scripts/run_unfiltered_and_teacher_audit.py
+python3 scripts/run_visibility_and_blur2_sweep.py
+python3 scripts/run_v6_closure_sweep.py
+
+# Export .pt + .ftbin integer C bundles + per-image .jsonl.gz predictions for Release v1.0.0:
+python3 scripts/export_release_checkpoints_and_preds.py --data-dir ./data --out-dir ./release_artifacts
+```
+
+---
+
+## 5. Citation
+
+```bibtex
+@article{zheng2026focustiny,
+  title   = {FocusTiny: Synthetic-Degradation-Aware, Pure-Integer Subject and Eye Detection Under Bounded SRAM},
+  author  = {Zheng, Zhichen and Wang, Weiyang},
+  year    = {2026},
+  note    = {Zenkit Labs. Code and manifests: https://github.com/zenkit-labs/focustiny}
+}
+```
+
+## 6. License
+
+Code, C runtime, test vectors, and split manifests are released under the [MIT License](LICENSE). Benchmark datasets remain subject to their respective upstream academic licenses; see [manifests/DATASET_SOURCES_AND_SHA256.md](manifests/DATASET_SOURCES_AND_SHA256.md).

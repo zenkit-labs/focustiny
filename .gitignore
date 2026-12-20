@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+build/
+data/
+release_artifacts/
+*.o
+*.so
+*.dylib
+.DS_Store
