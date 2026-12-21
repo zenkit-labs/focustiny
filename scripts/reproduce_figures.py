@@ -1,4 +1,4 @@
-#!/opt/homebrew/bin/python3.11
+#!/usr/bin/env python3
 """
 FocusTiny V5 — Single-Source-of-Truth TRUE-VECTOR Publication Figure Generator.
 Fixes ALL 8 figure critiques:
@@ -719,7 +719,7 @@ def build_fig6_runtime() -> None:
         '  </marker>',
         '</defs>',
         f'<rect x="10" y="10" width="496" height="218" rx="8" fill="#f5fbf7" stroke="{C_GREEN}" stroke-width="1.3"/>',
-        f'<text x="258" y="29" text-anchor="middle" font-family="{SANS}" font-size="11.2" font-weight="700" fill="{C_GREEN}">(a) Pure-Integer ANSI-C Reference Core (Host Verified: 0 FP Symbols / 0 FP Insns)</text>',
+        f'<text x="258" y="29" text-anchor="middle" font-family="{SANS}" font-size="10.8" font-weight="700" fill="{C_GREEN}">(a) Pure-Integer 0-FP Runtime (ESP32-S3 MCU &amp; Apple M4 Verified: 0 FP Insns)</text>',
 
         f'<rect x="518" y="10" width="392" height="218" rx="8" fill="#f6f9fd" stroke="{C_BLUE}" stroke-width="1.3"/>',
         f'<text x="714" y="29" text-anchor="middle" font-family="{SANS}" font-size="11.2" font-weight="700" fill="{C_BLUE}">(b) Accounted Working Arena vs. Read-Only Flash/ROM</text>',
@@ -746,7 +746,7 @@ def build_fig6_runtime() -> None:
     L.append(f'<line x1="331" y1="146" x2="344" y2="146" stroke="{C_GREEN}" stroke-width="1.5" marker-end="url(#arr6)"/>')
     L.append(f'<path d="M419,100 L419,109 L97,109 L97,116" fill="none" stroke="{C_GREEN}" stroke-width="1.3" marker-end="url(#arr6)"/>')
     L.append(f'<rect x="24" y="186" width="468" height="30" rx="5" fill="#e8f6ee" stroke="{C_GREEN}" stroke-width="1.0"/>')
-    L.append(f'<text x="258" y="205" text-anchor="middle" font-family="{SANS}" font-size="9.3" font-weight="700" fill="#14532d">#pragma GCC poison float double · Apple M4 host clang 21.0: 0 FP insns · 3-seed ΔAP50 = {fl_d:+.2f}</text>')
+    L.append(f'<text x="258" y="205" text-anchor="middle" font-family="{SANS}" font-size="8.7" font-weight="700" fill="#14532d">ESP32-S3 (240 MHz LX7+PIE): 0 FP insns · Face-L 51.2 ms (19.5 FPS 2C) / ROI 37.0 ms (27.0 FPS) · ΔAP50={fl_d:+.2f}</text>')
 
     # Right: Horizontal stacked bar chart of Working SRAM (Act + Scratch/LUT) vs Flash/ROM Weights
     models_mem = [
@@ -776,6 +776,7 @@ def build_fig6_runtime() -> None:
         L.append(f'<text x="{bx0-6}" y="{yy+bh/2+3.2:.1f}" text-anchor="end" font-family="{SANS}" font-size="8.2" font-weight="700" fill="{C_DARK}">{mlbl}</text>')
         L.append(f'<rect x="{bx0}" y="{yy:.1f}" width="{w_act:.1f}" height="{bh:.1f}" rx="2" fill="{col}"/>')
         L.append(f'<rect x="{bx0+w_act:.1f}" y="{yy:.1f}" width="{w_scr:.1f}" height="{bh:.1f}" rx="1" fill="#94a3b8"/>')
+        L.append(f'<rect x="{bx0+w_act+w_scr+2.5:.1f}" y="{yy+1.2:.1f}" width="103" height="{bh-2.4:.1f}" rx="2" fill="#f6f9fd" fill-opacity="0.92"/>')
         L.append(f'<text x="{bx0+w_act+w_scr+4:.1f}" y="{yy+bh/2+3.2:.1f}" font-family="{SANS}" font-size="7.7" font-weight="700" fill="{C_DARK}">{act+scr:.1f} KiB (ROM {rom:.0f} KiB)</text>')
 
     L.append(f'<rect x="530" y="{by0+bph+24}" width="368" height="20" rx="4" fill="#eef4fb" stroke="{C_BLUE}" stroke-width="0.8"/>')

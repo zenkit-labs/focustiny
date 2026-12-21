@@ -63,6 +63,9 @@ def main():
         "manifests/class_mapping_wildlife_4cls.json", "manifests/calibration_protocol_128.json",
         "test_vectors/fixed_point_test_vectors.json",
         "results/results_v6_master.json", "results/pure_int_results.json",
+        "results/esp32s3_silicon_results.json",
+        "mcu_esp32s3/platformio.ini", "mcu_esp32s3/README.md",
+        "mcu_esp32s3/src/focustiny_esp32s3_runner.c", "mcu_esp32s3/src/main.cpp",
         "paper/main.tex", "paper/references.bib", "paper/FocusTiny_IEEE_Paper.pdf",
     ):
         assert (REPO / fn).exists(), f"Missing required file: {fn}"

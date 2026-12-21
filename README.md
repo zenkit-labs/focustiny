@@ -4,8 +4,9 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![C Core: Zero FP](https://img.shields.io/badge/ANSI--C11-0%20FP%20Instructions-success.svg)](c_core/pure_int_core.h)
+[![Target MCU: ESP32-S3](https://img.shields.io/badge/ESP32--S3%20240MHz-19.5--35.0%20FPS%202C%20PIE-orange.svg)](mcu_esp32s3/README.md)
 
-Official open-source implementation, portable zero-floating-point ANSI-C reference inference core, fixed-point C-vs-Python test vectors, split manifests, and figure/table reproduction suite for **FocusTiny** ([paper/FocusTiny_IEEE_Paper.pdf](paper/FocusTiny_IEEE_Paper.pdf)).
+Official open-source implementation, portable zero-floating-point ANSI-C reference inference core, target-MCU **ESP32-S3R8** (`240 MHz` dual-core Xtensa LX7 + 128-bit PIE SIMD) 1-core/2-core benchmark firmware, fixed-point C-vs-Python test vectors, split manifests, and figure/table reproduction suite for **FocusTiny** ([paper/FocusTiny_IEEE_Paper.pdf](paper/FocusTiny_IEEE_Paper.pdf)).
 
 ---
 
@@ -13,15 +14,15 @@ Official open-source implementation, portable zero-floating-point ANSI-C referen
 
 FocusTiny is a resource-bounded, degradation-aware, reproducible pure-integer deployment pipeline engineered for **memory and deployment efficiency under synthetic optical/sensor degradations** rather than clean-image or facial-landmark superiority over heavier unconstrained detectors. Under ISP line-buffer streaming (excluding `<4 KiB` call stack and external frame/OS/code buffers), FocusTiny targets two explicit binary-KiB **accounted model working arena** tiers:
 
-| Model Family | Input (Full / ROI) | MACs (Full / ROI) | Peak Activation SRAM | Accounted Working Arena* | Read-Only Flash/ROM (INT8) | Host Apple M4 Latency (SIMD / Scalar) |
-|---|---|---:|---:|---:|---:|---:|
-| **FocusFace-S** | `128×96` / `96×64` | `4.25M` / `2.13M` | `72.0 KiB` | **`77.5 KiB`** (`<100 KiB`) | `71.3 KiB` | `0.99 ms` / `1.56 ms` |
-| **FocusFace-M** | `128×96` / `96×64` | `5.42M` / `2.71M` | `84.0 KiB` | **`89.5 KiB`** (`<100 KiB`) | `95.5 KiB` | `0.96 ms` / `1.73 ms` |
-| **FocusFace-L** | `128×96` / `96×64` | `7.80M` / `3.90M` | `84.0 KiB` | **`89.5 KiB`** (`<100 KiB`) | `137.9 KiB` | `1.19 ms` / `2.52 ms` |
-| **FocusAnimal-M** | `160×128` / `96×96` | `8.03M` / `3.61M` | `120.0 KiB` | **`125.5 KiB`** (`<128 KiB`) | `103.0 KiB` | `1.36 ms` / `2.60 ms` |
-| **FocusAnimal-L** | `160×128` / `96×96` | `9.56M` / `4.30M` | `120.0 KiB` | **`125.5 KiB`** (`<128 KiB`) | `139.2 KiB` | `1.47 ms` / `3.09 ms` |
+| Model Family | Input (Full / ROI) | MACs (Full / ROI) | Peak Act. SRAM | Working Arena (1C / 2C)* | Flash/ROM (INT8) | ESP32-S3 PIE 1C / 2C (Full; ROI)† | Host Apple M4 SIMD |
+|---|---|---:|---:|---:|---:|---:|---:|
+| **FocusFace-S** | `128×96` / `96×64` | `4.25M` / `2.13M` | `72.0 KiB` | **`77.5` / `85.5 KiB`** (`<100 KiB`) | `71.3 KiB` | `82.6` / `72.5 ms` (`12.1` / `13.8 FPS`) | `0.99 ms` |
+| **FocusFace-M** | `128×96` / `96×64` | `5.42M` / `2.71M` | `84.0 KiB` | **`89.5` / `97.9 KiB`** (`<100 KiB`) | `95.5 KiB` | **`53.5` / `40.5 ms`** (`18.7` / `24.7 FPS`; ROI `33.6` / `28.6 ms`, `35.0 FPS`) | `0.96 ms` |
+| **FocusFace-L** | `128×96` / `96×64` | `7.80M` / `3.90M` | `84.0 KiB` | **`89.5` / `98.6 KiB`** (`<100 KiB`) | `137.9 KiB` | **`70.0` / `51.2 ms`** (`14.3` / `19.5 FPS`; ROI `44.2` / `37.0 ms`, `27.0 FPS`) | `1.19 ms` |
+| **FocusAnimal-M** | `160×128` / `96×96` | `8.03M` / `3.61M` | `120.0 KiB` | **`125.5` / `134.3 KiB`** (`1C <128 KiB`) | `103.0 KiB` | `135.8` / `117.9 ms` (`7.4` / `8.5 FPS`) | `1.36 ms` |
+| **FocusAnimal-L** | `160×128` / `96×96` | `9.56M` / `4.30M` | `120.0 KiB` | **`125.5` / `152.4 KiB`** (`1C <128 KiB`) | `139.2 KiB` | `142.8` / `121.5 ms` (`7.0` / `8.2 FPS`; ROI `74.1` / `64.5 ms`, `15.5 FPS`) | `1.47 ms` |
 
-*\*Accounted Working Arena = Peak Ping-Pong Live Activation SRAM + `5.5 KiB` (`1,542 B` Q15/Q16 LUTs + `4,096 B` detection/NMS scratch). LSQ+INT16-head QAT adds `+0.75–1.97 KiB` Flash/ROM and `0 B` SRAM.*
+*\*1-Core (`1C`) Accounted Working Arena = Peak Ping-Pong Live Activation SRAM + `5.5 KiB` (`1,542 B` Q15/Q16 LUTs + `4,096 B` detection/NMS scratch, `0 B` extra heap); 2-Core (`2C`, `esp_nn_dual_core_enable`) adds worker core stack, TCB, and private slice scratch (`+7.8–9.1 KiB` on FocusFace, remaining `<100 KiB`; `+8.8–26.9 KiB` on FocusAnimal, exceeding `128 KiB` in `2C` while staying `125.5 KiB < 128 KiB` in `1C`). LSQ+INT16-head QAT adds `+0.75–1.97 KiB` Flash/ROM and `0 B` SRAM. †Measured strictly inside ESP32-S3R8 on-chip internal SRAM (`240 MHz` Xtensa LX7 + 128-bit PIE SIMD, `0` FP instructions, ISP-streamed); spilling the working arena to external `80 MHz` Octal PSRAM adds a `1.13–1.20×` latency penalty (see `results/esp32s3_silicon_results.json` and `mcu_esp32s3/`).*
 
 ---
 
@@ -34,7 +35,7 @@ FocusTiny is a resource-bounded, degradation-aware, reproducible pure-integer de
 | 3 | Hyperparameters, QAT schedule & seeds `{42, 1024, 2025}` | `configs/hyperparameters_v1.json` (machine-readable Table I) |
 | 4 | Model weights & fused pure-integer `.ftbin` bundles | `scripts/export_release_checkpoints_and_preds.py` & GitHub Release `v1.0.0` |
 | 5 | RepDS, RepConvBlock fusion, CWD KD, LSQ + INT16-head QAT | `focustiny/models.py` (`RepConvBlock`, `LSQFakeQuantAct`, `FakeQuantWeightInt16`), `focustiny/degradations.py` (`CleanToDegradedCWDLoss`) |
-| 6 | Portable zero-FP ANSI-C11 reference core | `c_core/pure_int_core.h`, `c_core/pure_int_core.c`, `c_core/pure_int_bench.c` (`#pragma GCC poison float double`) |
+| 6 | Portable zero-FP ANSI-C11 core & **ESP32-S3 target-MCU firmware** | `c_core/pure_int_core.{h,c}`, `mcu_esp32s3/` (`focustiny_esp32s3_runner.c`, `results/esp32s3_silicon_results.json`) |
 | 7 | Q8 box-area resize, Q16 ROI resize & fixed-point kernels | `ft_area_resize_q8_kernel`, `ft_bilinear_roi_q16`, `ft_conv2d_int8`, `ft_sigmoid_q15`, `ft_exp_q16`, `ft_isqrt32`, `ft_nms_int` |
 | 8 | Compiler flags, scalar/SIMD build & `objdump` 0-FP audit | `Makefile` (`make all`, `make audit-zero-fp`) & `scripts/verify_pure_int_runtime.py` |
 | 9 | Split manifests, 128-img PTQ calibration spec & SHA256 | `manifests/` (8 benchmark manifests + `calibration_protocol_128.json` + `class_mapping_wildlife_4cls.json` + `DATASET_SOURCES_AND_SHA256.md`) |
