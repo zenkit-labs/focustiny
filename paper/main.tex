@@ -1,19 +1,23 @@
-\documentclass[journal,twoside,web]{IEEEtran}
+\documentclass[journal,twoside]{IEEEtran}
 \usepackage{cite}
 \usepackage{amsmath,amssymb,amsfonts}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{multirow}
 \usepackage{array}
 \usepackage{xcolor}
+\usepackage{balance}
 \usepackage{url}
 \usepackage[hidelinks]{hyperref}
+\emergencystretch=1.4em
 
 \begin{document}
 
 \title{FocusTiny: Synthetic-Degradation-Aware, Pure-Integer Subject and Eye Detection Under Bounded SRAM}
 
-\author{Zhichen~Zheng\textsuperscript{*}, and Weiyang~Wang%
+\author{Zhichen~Zheng\textsuperscript{*} and Weiyang~Wang%
 \thanks{Z.~Zheng and W.~Wang are with Zenkit Labs (e-mail: zhichen@zenkit.ai; weiyang@zenkit.ai). \textsuperscript{*}Corresponding author: Zhichen~Zheng (e-mail: zhichen@zenkit.ai). Reproducible training/evaluation scripts, portable ANSI-C and target-MCU ESP32-S3 benchmark firmware, fixed-point test vectors, and all benchmark split manifests are available at \url{https://github.com/zenkit-labs/focustiny}.}}
 
 \markboth{FocusTiny: Synthetic-Degradation-Aware Pure-Integer Subject and Eye Detection}{Zheng and Wang}
@@ -75,11 +79,13 @@ Under static ping-pong SRAM scheduling---assuming streaming line-buffer resizing
 
 \subsection{Multi-Task Loss, Optional CWD KD \& Teacher Specification}
 At anchor-free strides $s \in \{8, 16, 32\}$, decoupled $3{\times}3$ RepDS branches predict classification $z_{\text{cls}}$, objectness $z_{\text{obj}}$ (plus eye visibility for wildlife), box offsets $(d_x, d_y, d_w, d_h)$, and landmark offsets $(k_{x,j}, k_{y,j})$:
-\begin{align}
+\begin{equation}
+\begin{aligned}
   c_x &= (g_x + d_x)s,\quad b_w = s\,e^{d_w},\quad p = \sqrt{\sigma(z_{\text{cls}})\,\sigma(z_{\text{obj}})}, \\
   k_x^{(j)} &= (g_x + k_{x,j})s,\quad k_y^{(j)} = (g_y + k_{y,j})s.
-\end{align}
-\textbf{Clean Teacher Specification (for Optional CWD):} Our clean teacher (\texttt{FocusFaceTeacher} in \texttt{focustiny/models.py}) is a ResNet-style FP32 detector comprising a $3{\times}3$ stem ($3{\to}32$, stride $2$), four $3{\times}3$ residual stages ($64, 96, 160, 224$ channels; two residual blocks per stage at strides $8/16/32$), a $64$-channel top-down FPN with residual smoothing, and decoupled $64$-channel residual heads. Using our analytical \texttt{nn.Conv2d} forward-hook counter at $128{\times}96$ input, the teacher totals $224.33$\,M MACs and $3.56$\,M parameters. It is trained from scratch for $38$ epochs on clean WIDER\_train (official human boxes + offline SCRFD-10GF 5-point training landmarks, zero optical degradations), reaching $87.65$ Clean AP50 ($49.31$ AP50:95) and $4.22\%$ 300W $\text{NME}_{\text{diag}}$ ($82.17\%$ ER@0.10), yet collapsing to $58.77$ under Bokeh-$r{=}3$ and $14.97$ under $-2$\,EV Low-Light.
+\end{aligned}
+\end{equation}
+\textbf{Clean Teacher Specification (for Optional CWD):} Our clean teacher (\texttt{FocusFaceTeacher} in \path{focustiny/models.py}) is a ResNet-style FP32 detector comprising a $3{\times}3$ stem ($3{\to}32$, stride $2$), four $3{\times}3$ residual stages ($64, 96, 160, 224$ channels; two residual blocks per stage at strides $8/16/32$), a $64$-channel top-down FPN with residual smoothing, and decoupled $64$-channel residual heads. Using our analytical \texttt{nn.Conv2d} forward-hook counter at $128{\times}96$ input, the teacher totals $224.33$\,M MACs and $3.56$\,M parameters. It is trained from scratch for $38$ epochs on clean WIDER\_train (official human boxes + offline SCRFD-10GF 5-point training landmarks, zero optical degradations), reaching $87.65$ Clean AP50 ($49.31$ AP50:95) and $4.22\%$ 300W $\text{NME}_{\text{diag}}$ ($82.17\%$ ER@0.10), yet collapsing to $58.77$ under Bokeh-$r{=}3$ and $14.97$ under $-2$\,EV Low-Light.
 
 Because the teacher itself degrades severely on blurry/noisy inputs, our \emph{optional} Clean-to-Degraded CWD module feeds the spatially aligned clean crop $x_{\text{clean}}$ to the frozen teacher while feeding $x_{\text{deg}}$ to the student. Training-only $1{\times}1$ adapters $\phi_\ell: C_n \to C_t^\ell$ project student FPN maps $F_s^\ell$ to the teacher FPN channel count $C_t^\ell$ at pyramid level $\ell \in \{3,4,5\}$ ($C_t^\ell {=} 64$ uniformly across all three levels) via spatial Channel-Wise KL divergence~\cite{shu2021cwd} normalized over all $H_\ell {\times} W_\ell$ spatial locations per channel $c$ (implemented with linear temperature scaling $\tau{=}2.0$, matching our released code; cf.\ $\tau^2$ in~\cite{shu2021cwd}):
 \begin{equation}
@@ -87,17 +93,20 @@ Because the teacher itself degrades severely on blurry/noisy inputs, our \emph{o
 \end{equation}
 where $q_{t,c}^\ell = \operatorname{softmax}_i(F_{t,c}^\ell / \tau)$ and $q_{s,c}^\ell = \operatorname{softmax}_i(\phi_\ell(F_s^\ell)_c / \tau)$. Combining Focal classification, Quality Focal objectness~\cite{li2020gfl}, CIoU box regression~\cite{zheng2020ciou}, Wing landmark loss~\cite{feng2018wing}, visibility BCE, and optional CWD yields:
 \begin{equation}
-  \mathcal{L} = \lambda_{\text{cls}}\mathcal{L}_{\text{FL}} + \lambda_{\text{obj}}\mathcal{L}_{\text{QFL}} + \lambda_{\text{box}}\mathcal{L}_{\text{CIoU}} + \lambda_{\text{kp}}\mathcal{L}_{\text{Wing}} + \lambda_{\text{vis}}\mathcal{L}_{\text{BCE}} + \lambda_{\text{cwd}}\mathcal{L}_{\text{CWD}},
+\begin{aligned}
+  \mathcal{L} &= \lambda_{\text{cls}}\mathcal{L}_{\text{FL}} + \lambda_{\text{obj}}\mathcal{L}_{\text{QFL}} + \lambda_{\text{box}}\mathcal{L}_{\text{CIoU}} \\
+  &\quad + \lambda_{\text{kp}}\mathcal{L}_{\text{Wing}} + \lambda_{\text{vis}}\mathcal{L}_{\text{BCE}} + \lambda_{\text{cwd}}\mathcal{L}_{\text{CWD}},
+\end{aligned}
 \end{equation}
 where $\lambda_{\text{cwd}} \in \{0, 0.18\}$ defines two distinct configurations (\texttt{-noCWD} vs.\ \texttt{-CWD}), with all $\phi_\ell$ adapters discarded at deployment ($0.00$\,M overhead). For wildlife models (FocusAnimal and Matched-FastestDet), eye-visibility BCE uses $\lambda_{\text{vis}} {=} 1.5$ (Table~\ref{tab:hyper}).
 
 \subsection{Training Supervision, Disjoint Splits \& Matched Baselines}
 \textbf{Face Splits:} WIDER\_train~\cite{yang2016wider} ($12{,}845$ images) pairs official human boxes with offline SCRFD-10GF~\cite{guo2022scrfd} 5-point pseudo-labels ($80{,}711$ faces) \emph{strictly for training}. All WIDER Val detection metrics use 100\% official human boxes, and all face eye errors use \emph{100\% independent human-annotated 68-point 300W}~\cite{sagonas2013300w} ($600$ indoor/outdoor images).
 
-\textbf{Custom Wildlife Splits \& Matched-FastestDet MAC Accounting:} FocusAnimal trains on 100\% human-annotated CUB-200 official train~\cite{wah2011cub} ($5{,}994$ birds), AP-10K official train~\cite{yu2021ap10k} ($7{,}023$ mammals, \texttt{kp[0]=left\_eye}, \texttt{kp[1]=right\_eye}), and $2{,}566$ COCO val2017 images~\cite{lin2014coco} containing valid targets within sorted COCO image-index positions $0$--$3399$. Wildlife eye localization evaluates strictly on disjoint human-annotated CUB-200 official test ($5{,}623$ visible-eye birds) and AP-10K official val ($977$ mammals across 54 species). Our $2{,}005$-image 4-class evaluation split is a \emph{custom disjoint multi-source benchmark} (not standard COCO val2017): $1{,}205$ completely non-overlapping held-out COCO val2017 images from sorted image-index positions $3400$--$4999$ ($\ge 4$\,px targets; COCO IDs \texttt{16}$\to$Bird, \texttt{17--25}$\to$Mammal, \texttt{2--9}$\to$Vehicle, \texttt{1}$\to$Person), $400$ strided CUB-200 test images, and $400$ strided AP-10K val images ($3{,}988$ valid $\ge 10$\,px boxes; manifests in \texttt{manifests/}). To construct a fair matched-protocol baseline, \textbf{Matched-FastestDet} (\texttt{MatchedFastestDetBaseline} in \texttt{focustiny/models.py}) adapts FastestDet's~\cite{fastestdet2022} single-branch coupled philosophy ($24/48/72/96/128$ DW+PW backbone, $48$\,ch FPN, coupled $3{\times}3$ head at $160{\times}128$) by appending a $1{\times}1$ 4-channel eye-offset head and a 1-channel eye-visibility output onto its shared head. Crucially, the reported \textbf{$13.23$\,M MACs and $86.2$\,K parameters already include these added eye heads} ($+0.10$\,M MACs and $+0.74$\,K params; $13.13$\,M MACs / $85.5$\,K params without eye heads), confirming an exact $27.7\%$ MAC reduction for FocusAnimal-L ($9.56$\,M vs.\ $13.23$\,M). Both models share the identical 12-tensor output format, \texttt{FocusTinyLoss} (including $\lambda_{\text{vis}}{=}1.5$), AdamW optimizer ($\text{LR}{=}3.2{\times}10^{-3}$), EMA ($0.992$), exact \textbf{$50$ base-training epochs} ($10$-epoch annealing), training split, and 128-image INT8 PTQ calibration; FocusAnimal LSQ16 models undergo an additional $+8$ post-fusion QAT fine-tuning epochs ($58$ total epochs; $+10$ QAT epochs on top of $75/80$ base epochs for FocusFace).
+\textbf{Custom Wildlife Splits \& Matched-FastestDet MAC Accounting:} FocusAnimal trains on 100\% human-annotated CUB-200 official train~\cite{wah2011cub} ($5{,}994$ birds), AP-10K official train~\cite{yu2021ap10k} ($7{,}023$ mammals, \texttt{kp[0]=left\_eye}, \texttt{kp[1]=right\_eye}), and $2{,}566$ COCO val2017 images~\cite{lin2014coco} containing valid targets within sorted COCO image-index positions $0$--$3399$. Wildlife eye localization evaluates strictly on disjoint human-annotated CUB-200 official test ($5{,}623$ visible-eye birds) and AP-10K official val ($977$ mammals across 54 species). Our $2{,}005$-image 4-class evaluation split is a \emph{custom disjoint multi-source benchmark} (not standard COCO val2017): $1{,}205$ completely non-overlapping held-out COCO val2017 images from sorted image-index positions $3400$--$4999$ ($\ge 4$\,px targets; COCO IDs \texttt{16}$\to$Bird, \texttt{17--25}$\to$Mammal, \texttt{2--9}$\to$Vehicle, \texttt{1}$\to$Person), $400$ strided CUB-200 test images, and $400$ strided AP-10K val images ($3{,}988$ valid $\ge 10$\,px boxes; manifests in \texttt{manifests/}). To construct a fair matched-protocol baseline, \textbf{Matched-FastestDet} (\texttt{MatchedFastestDetBaseline} in \path{focustiny/models.py}) adapts FastestDet's~\cite{fastestdet2022} single-branch coupled philosophy ($24/48/72/96/128$ DW+PW backbone, $48$\,ch FPN, coupled $3{\times}3$ head at $160{\times}128$) by appending a $1{\times}1$ 4-channel eye-offset head and a 1-channel eye-visibility output onto its shared head. Crucially, the reported \textbf{$13.23$\,M MACs and $86.2$\,K parameters already include these added eye heads} ($+0.10$\,M MACs and $+0.74$\,K params; $13.13$\,M MACs / $85.5$\,K params without eye heads), confirming an exact $27.7\%$ MAC reduction for FocusAnimal-L ($9.56$\,M vs.\ $13.23$\,M). Both models share the identical 12-tensor output format, \texttt{FocusTinyLoss} (including $\lambda_{\text{vis}}{=}1.5$), AdamW optimizer ($\text{LR}{=}3.2{\times}10^{-3}$), EMA ($0.992$), exact \textbf{$50$ base-training epochs} ($10$-epoch annealing), training split, and 128-image INT8 PTQ calibration; FocusAnimal LSQ16 models undergo an additional $+8$ post-fusion QAT fine-tuning epochs ($58$ total epochs; $+10$ QAT epochs on top of $75/80$ base epochs for FocusFace).
 
 \subsection{Pure-Integer ANSI-C Core, Arena-Gated MCU SIMD \& QAT}
-After RepConvBlock fusion, backbone/neck weights use per-channel symmetric INT8 and activations use per-tensor affine INT8. \textbf{LSQ+INT16-Head QAT} pairs LSQ~\cite{esser2020lsq} on activations with INT16 weights strictly on the final $1{\times}1$ box/eye regression heads ($0.11$--$0.17$\,M MACs across strides $8/16/32$, or $1.1$--$2.7\%$ of total MACs; $+0.75$--$1.97$\,KiB Flash/ROM, $0$\,B extra SRAM). Our portable ANSI-C core (\texttt{c\_core/pure\_int\_core.\{h,c\}}, Fig.~\ref{fig:runtime}) compiles with \texttt{-DFOCUSTINY\_STRICT\_NO\_FLOAT} (\texttt{\#pragma GCC poison float double}) and implements exact integer Q8 box-area downsampling (\texttt{ft\_area\_resize\_q8\_kernel}, matching OpenCV \texttt{INTER\_AREA} preprocessing for full-frame and downsampled ROI inputs), Q16 bilinear resize (for upsampled ROI crops), INT8$\times$INT8$\to$INT32 convolutions with Q31 shift requantization, a $513$-entry Q15 \texttt{sigmoid} LUT ($[-8,8]$), a $513$-entry Q16 \texttt{exp} LUT ($[-4,5]$), exact 16-step \texttt{isqrt32}, and division-free 64-bit integer IoU/NMS in Q4 coordinates. On the ESP32-S3 target MCU, our \textbf{arena-gated 128-bit PIE SIMD runner} (\texttt{mcu\_esp32s3/src/focustiny\_esp32s3\_runner.c}) queries \texttt{ESP-NN}'s~\cite{espressif_espnn} per-layer scratch requirement (\texttt{esp\_nn\_get\_*\_scratch\_size\_esp32s3}) and dispatches 128-bit PIE vector kernels (\texttt{ee.vmulas.s8.accx.ld.ip}, $16$ INT8 MACs/cycle) \emph{if and only if} the scratch fits inside the live unused tensor gap of the static ping-pong arena (or the idle $4{,}096$\,B accounted NMS array during Phase-1 $3{\times}3$ RGB stem \texttt{im2col}, allocating $0$\,B extra heap in 1-core mode), automatically falling back to zero-scratch \texttt{-O3} \texttt{pure\_int\_core.c} when non-16-aligned $C_0{=}12$ Stage-1 depthwise layers request $108.5$--$180.5$\,KiB of temporary channel-padding scratch.
+After RepConvBlock fusion, backbone/neck weights use per-channel symmetric INT8 and activations use per-tensor affine INT8. \textbf{LSQ+INT16-Head QAT} pairs LSQ~\cite{esser2020lsq} on activations with INT16 weights strictly on the final $1{\times}1$ box/eye regression heads ($0.11$--$0.17$\,M MACs across strides $8/16/32$, or $1.1$--$2.7\%$ of total MACs; $+0.75$--$1.97$\,KiB Flash/ROM, $0$\,B extra SRAM). Our portable ANSI-C core (\path{c_core/pure_int_core.h}, \path{c_core/pure_int_core.c}, Fig.~\ref{fig:runtime}) compiles with \texttt{-DFOCUSTINY\_\allowbreak STRICT\_\allowbreak NO\_\allowbreak FLOAT} (\texttt{\#pragma GCC poison float double}) and implements exact integer Q8 box-area downsampling (\texttt{ft\_\allowbreak area\_\allowbreak resize\_\allowbreak q8\_\allowbreak kernel}, matching OpenCV \texttt{INTER\_\allowbreak AREA} preprocessing for full-frame and downsampled ROI inputs), Q16 bilinear resize (for upsampled ROI crops), INT8$\times$INT8$\to$INT32 convolutions with Q31 shift requantization, a $513$-entry Q15 \texttt{sigmoid} LUT ($[-8,8]$), a $513$-entry Q16 \texttt{exp} LUT ($[-4,5]$), exact 16-step \texttt{isqrt32}, and division-free 64-bit integer IoU/NMS in Q4 coordinates. On the ESP32-S3 target MCU, our \textbf{arena-gated 128-bit PIE SIMD runner} (\path{mcu_esp32s3/src/focustiny_esp32s3_runner.c}) queries \texttt{ESP-NN}'s~\cite{espressif_espnn} per-layer scratch requirement (\texttt{esp\_\allowbreak nn\_\allowbreak get\_\allowbreak *\_\allowbreak scratch\_\allowbreak size\_\allowbreak esp32s3}) and dispatches 128-bit PIE vector kernels (\texttt{ee.vmulas.\allowbreak s8.\allowbreak accx.\allowbreak ld.ip}, $16$ INT8 MACs/cycle) \emph{if and only if} the scratch fits inside the live unused tensor gap of the static ping-pong arena (or the idle $4{,}096$\,B accounted NMS array during Phase-1 $3{\times}3$ RGB stem \texttt{im2col}, allocating $0$\,B extra heap in 1-core mode), automatically falling back to zero-scratch \texttt{-O3} \path{pure_int_core.c} when non-16-aligned $C_0{=}12$ Stage-1 depthwise layers request $108.5$--$180.5$\,KiB of temporary channel-padding scratch.
 
 \section{Experiments}
 
@@ -106,7 +115,7 @@ After RepConvBlock fusion, backbone/neck weights use per-channel symmetric INT8 
 
 \textbf{Eye Matching, Miss Accounting \& Bilateral/Unilateral Rules:} For 300W, CUB-200, and AP-10K, the highest-scoring prediction with score $\ge 0.25$ and $\text{IoU} \ge 0.35$ against the GT box is matched (with target-class filtering \texttt{cls=bird} on CUB-200 and \texttt{cls=mammal} on AP-10K in Table~\ref{tab:animal}, whereas Section~\ref{sec:animal}'s visibility-split audit evaluates class-agnostic box matching over the identical denominators to isolate geometric eye-slot localization from species-label errors). Because conditional $\text{NME}_{\text{diag}}$ and $\text{NME}_{\text{IOD}}$ are computed over matched detections ($N_{\text{eval}}$ out of $N$), we always promote joint \textbf{Eye Recall@0.10} (fraction of \emph{all} $N$ GT images matched at $\text{IoU}\ge 0.35$ with $\text{NME}_{\text{diag}}\le 0.10$, penalizing every missed detection in the denominator) directly alongside conditional NME and detection recall ($N_{\text{eval}}/N$):
 \begin{equation}
-  \text{NME}_{\text{diag}} = \frac{\bar{e}}{\sqrt{(x_2{-}x_1)^2 + (y_2{-}y_1)^2}},\quad
+  \text{NME}_{\text{diag}} = \frac{\bar{e}}{\sqrt{(x_2{-}x_1)^2 + (y_2{-}y_1)^2}},\;\;
   \text{NME}_{\text{IOD}} = \frac{\bar{e}}{\|e_2 - e_1\|_2}.
 \end{equation}
 When both eyes are visible (bilateral), $\bar{e} = \frac{1}{2}(\|\hat{e}_1{-}e_1\|_2 + \|\hat{e}_2{-}e_2\|_2)$ enforces exact left/right correspondence ($\text{NME}_{\text{IOD}}$ requires $\|e_2{-}e_1\|_2 \ge \max(2\,\text{px}, 0.08\,d_{\text{box}})$). Because matching a single visible profile eye to the closer predicted eye ($\min_k \|\hat{e}_k{-}e_{\text{vis}}\|_2$) permits left/right slot swaps, Section~\ref{sec:animal} additionally reports \textbf{separate bilateral vs.\ unilateral} wildlife metrics with \emph{both} closest-predicted-eye and strict-slot (no swap leniency) evaluations. Images with both eyes occluded are excluded from eye sets ($5{,}623/5{,}794$ CUB-200; $977/995$ AP-10K). Background \textbf{FPPI} is measured at score $\ge 0.45$ on $N{=}500$ unseen zero-target COCO val2017 images. Table~\ref{tab:hyper} lists all hyperparameters.
@@ -115,7 +124,8 @@ When both eyes are visible (bilateral), $\bar{e} = \frac{1}{2}(\|\hat{e}_1{-}e_1
 \centering
 \caption{Training Hyperparameters and Multi-Seed Protocol Summary}
 \label{tab:hyper}
-\setlength{\tabcolsep}{2.6pt}
+\setlength{\tabcolsep}{2.8pt}
+\resizebox{\columnwidth}{!}{%
 \begin{tabular}{lcc}
 \toprule
 \textbf{Hyperparameter} & \textbf{FocusFace-S/M/L} & \textbf{FocusAnimal-M/L} \\
@@ -130,8 +140,9 @@ Optional CWD $(\tau, \lambda_{\text{cwd}})$ & $(2.0, 0.18)$ \texttt{-CWD}; $0$ \
 PTQ Calib / +QAT Ep$^*$ & $128$ imgs / $+10$\,ep ($0$ M-YN) & $128$ imgs / $+8$\,ep ($0$ M-FD) \\
 3-Seed Rigor ($\{42,1024,2025\}$) & S, M, L-noCWD, L-CWD, M-YN & Animal-L, Matched-FD \\
 \bottomrule
-\multicolumn{3}{l}{\scriptsize $^*$QAT fine-tuning epochs are \emph{additional} to base FP32/PTQ epochs ($85/90$ or $58$ total).}
-\end{tabular}
+\end{tabular}%
+}
+\vspace{2pt}\par{\scriptsize\raggedright $^*$QAT fine-tuning epochs are \emph{additional} to base FP32/PTQ epochs ($85/90$ or $58$ total).\par}
 \end{table}
 
 \subsection{Main Face Benchmark (3-Seed Frontier, Unfiltered Audit \& 300W)}
@@ -141,7 +152,8 @@ Table~\ref{tab:face_main} evaluates FocusFace-S/M/L-noCWD/L-CWD against pretrain
 \centering
 \caption{Face Detection on All $3{,}226$ WIDER FACE Val Images (Custom $128{\times}96$ Protocol, $\ge 10$\,px, $2{,}224$ Faces), 300W Human Eyes ($N{=}600$: Joint ER@0.10 / Conditional $\text{NME}_{\text{diag}}$ / Det.\ Recall), and Background FPPI ($N{=}500$). All 3-Seed Rows Report Mean$\pm$Std Over $\{42,1024,2025\}$.}
 \label{tab:face_main}
-\setlength{\tabcolsep}{2.4pt}
+\setlength{\tabcolsep}{2.6pt}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lccccccccccc}
 \toprule
 \textbf{Model (Precision)} & \textbf{MACs} & \textbf{Act.} & \multicolumn{2}{c}{\textbf{WIDER Clean}} & \textbf{Bokeh} & \textbf{Log-} & \textbf{Motion} & \textbf{Low-Light} & \textbf{WIDER} & \textbf{300W Human GT ($N{=}600$)} & \textbf{FPPI} \\
@@ -164,9 +176,9 @@ FocusFace-L-noCWD (LSQ16, 3s) & $7.80$ & $84.0$\,KiB & $71.65{\pm}0.28$ & $32.08
 FocusFace-L-CWD (PTQ, 3s) & $7.80$ & $84.0$\,KiB & $71.08{\pm}1.55$ & $31.30{\pm}1.65$ & $61.57{\pm}1.26$ & $66.53{\pm}1.31$ & $62.67{\pm}1.91$ & $50.98{\pm}1.22$ & $4.7/22$ & $66.8\%$ / $7.00\%$ / $81.9\%$ & $0.037$ \\
 FocusFace-L-CWD (LSQ16, 3s) & $7.80$ & $84.0$\,KiB & $72.19{\pm}0.67$ & $32.68{\pm}0.80$ & $62.37{\pm}0.38$ & $66.90{\pm}0.44$ & $62.67{\pm}1.39$ & $51.69{\pm}0.57$ & $4.3/22$ & $67.3\%$ / $7.07\%$ / $83.6\%$ & $0.065$ \\
 \bottomrule
-\multicolumn{12}{l}{\scriptsize $^\dagger$Unified \texttt{WIDER\_train}-calibrated static QInt8/QInt8 QDQ (128 train images; identical checkpoint across Tables~\ref{tab:face_main}--\ref{tab:unfilt} and Figs.~\ref{fig:defocus}--\ref{fig:pareto}).}\\
-\multicolumn{12}{l}{\scriptsize $^\ddagger$Supplementary small-sample natural-image \texttt{blur=2} check ($N{=}22$, pre-fixed $\text{thr}{=}0.28$). Raw 3-seed hits: L-noCWD [6,5,7], L-CWD [4,5,4], Matched-YN [5,5,5].}
-\end{tabular}
+\end{tabular}%
+}
+\vspace{2pt}\par{\scriptsize\raggedright $^\dagger$Unified \texttt{WIDER\_train}-calibrated static QInt8/QInt8 QDQ (128 train images; identical checkpoint across Tables~\ref{tab:face_main}--\ref{tab:unfilt} and Figs.~\ref{fig:defocus}--\ref{fig:pareto}). $^\ddagger$Supplementary small-sample natural-image \texttt{blur=2} check ($N{=}22$, pre-fixed $\text{thr}{=}0.28$). Raw 3-seed hits: L-noCWD [6,5,7], L-CWD [4,5,4], Matched-YN [5,5,5].\par}
 \end{table*}
 
 Four core findings emerge from Table~\ref{tab:face_main}, Table~\ref{tab:unfilt}, and Figs.~\ref{fig:defocus}--\ref{fig:pareto}:
@@ -181,7 +193,8 @@ Four core findings emerge from Table~\ref{tab:face_main}, Table~\ref{tab:unfilt}
 \centering
 \caption{Supplementary Size-Unfiltered, Score-Truncated WIDER Val Diagnostic Across All $38{,}726$ Valid GT Faces ($\text{score}\ge 0.10$) \& Seed-42 Low-Light Score-Floor Sensitivity ($\{0.01,0.05,0.10,0.20\}$) at $128{\times}96$}
 \label{tab:unfilt}
-\setlength{\tabcolsep}{2.0pt}
+\setlength{\tabcolsep}{2.4pt}
+\resizebox{\columnwidth}{!}{%
 \begin{tabular}{lcccc}
 \toprule
 \textbf{Model (Precision / Scope)} & \textbf{Clean} & \textbf{Bokeh} & \textbf{Low-Light} & \textbf{Low-Light @ Floor} \\
@@ -194,9 +207,9 @@ YuNet-2023 (FP32, 1s) & $7.08$ & $4.49$ & $1.87$ & $2.03/1.98/1.87/1.61$ \\
 Matched-YuNet (INT8, 2s)$^\dagger$ & $6.87{\pm}0.26$ & $\mathbf{5.52{\pm}0.22}$ & $\mathbf{4.30{\pm}0.08}$ & --- \\
 FocusFace-L-CWD (LSQ16, 3s)$^*$ & $6.51{\pm}0.17$ & $5.35{\pm}0.11$ & $4.18{\pm}0.07$ & $\mathbf{4.31/4.31/4.27/4.02}^\S$ \\
 \bottomrule
-\multicolumn{5}{l}{\scriptsize $^*$Full 3-seed $\{42,1024,2025\}$. $^\dagger$2-seed $\{1024,2025\}$. $^\ddagger$Same \texttt{WIDER\_train}-calibrated QDQ as Table~\ref{tab:face_main}.}\\
-\multicolumn{5}{l}{\scriptsize $^\S$Seed-42 score-floor sweep (Clean: $6.53/6.53/6.50/6.28$; Bokeh: $5.43/5.42/5.41/5.24$).}
-\end{tabular}
+\end{tabular}%
+}
+\vspace{2pt}\par{\scriptsize\raggedright $^*$Full 3-seed $\{42,1024,2025\}$. $^\dagger$2-seed $\{1024,2025\}$. $^\ddagger$Same \texttt{WIDER\_train}-calibrated QDQ as Table~\ref{tab:face_main}. $^\S$Seed-42 score-floor sweep (Clean: $6.53/6.53/6.50/6.28$; Bokeh: $5.43/5.42/5.41/5.24$).\par}
 \end{table}
 
 \begin{figure*}[t]
@@ -220,7 +233,8 @@ Table~\ref{tab:roi} evaluates $96{\times}64$ ROI inference on 300W faces under n
 \centering
 \caption{Realistic $96{\times}64$ ROI Stress Test on 300W ($300$ Nom $\pm 14\%$, $300$ Drift $\pm 32\%$) \& $200$ Empty Negative ROIs (All Trained Rows 3-Seed Mean; PTQ vs.\ LSQ16 Listed Explicitly)}
 \label{tab:roi}
-\setlength{\tabcolsep}{2.0pt}
+\setlength{\tabcolsep}{2.4pt}
+\resizebox{\columnwidth}{!}{%
 \begin{tabular}{lccccc}
 \toprule
 \textbf{Model (Precision, ROI MACs)} & \textbf{Nominal} & \textbf{Nominal Bokeh} & \textbf{Drift} & \textbf{Drift} & \textbf{Empty} \\
@@ -236,7 +250,8 @@ FocusFace-L-noCWD (LSQ16, 3s) & $98.2\%$ & $98.0\%$ ($6.96\%$) & $95.7\%$ & $93.
 FocusFace-L-CWD (PTQ, 3s) & $98.7\%$ & $98.5\%$ ($7.14\%$) & $97.4\%$ & $95.4\%$ & $0.048$ \\
 FocusFace-L-CWD (LSQ16, 3s) & $98.4\%$ & $98.6\%$ ($7.13\%$) & $96.7\%$ & $95.3\%$ & $0.068$ \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 \subsection{Epoch-Matched Ablations, 3-Seed CWD Toggle \& Quantization}
@@ -246,7 +261,8 @@ Table~\ref{tab:ablation} isolates every component at an identical $50$-base-epoc
 \centering
 \caption{Single-Factor Ablations on FocusFace-M ($50$ Base Ep, PTQ, Seed 42) and 3-Seed CWD Comparison on FocusFace-L ($80$ Base Ep; LSQ16 $+10$ QAT Ep)}
 \label{tab:ablation}
-\setlength{\tabcolsep}{2.2pt}
+\setlength{\tabcolsep}{2.6pt}
+\resizebox{\columnwidth}{!}{%
 \begin{tabular}{lcccccc}
 \toprule
 \textbf{Configuration} & \textbf{Clean} & \textbf{Bokeh} & \textbf{Low-Light} & \textbf{Drift} & \textbf{300W} & \textbf{FPPI} \\
@@ -265,7 +281,8 @@ L-CWD (PTQ, 3s) & $71.08$ & $61.57$ & $50.98$ & $94.3\%$ & $\mathbf{7.00\%}$ & $
 L-noCWD (LSQ16, 3s) & $71.65$ & $61.51$ & $50.65$ & $93.8\%$ & $7.15\%$ & $0.062$ \\
 L-CWD (LSQ16, 3s) & $\mathbf{72.19}$ & $\mathbf{62.37}$ & $\mathbf{51.69}$ & $94.4\%$ & $7.07\%$ & $0.065$ \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 \begin{figure*}[t]
@@ -273,6 +290,13 @@ L-CWD (LSQ16, 3s) & $\mathbf{72.19}$ & $\mathbf{62.37}$ & $\mathbf{51.69}$ & $94
 \includegraphics[width=\textwidth]{figures/fig4_ablation.pdf}
 \caption{(a) Single-factor $50$-epoch ablation on FocusFace-M (INT8 PTQ, seed 42). (b) 3-seed ($\pm$std) quantization recovery across Face (WIDER Clean AP50) and Wildlife (4-Class Clean mAP50), separated by a vertical dashed boundary.}
 \label{fig:ablation}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5_qualitative.pdf}
+\caption{Illustrative qualitative examples on 300W ($384{\times}288$ crops are shown for visualization only; all models run inference at $128{\times}96$, with vector overlays and Human GT vs.\ predicted eye markers; quantitative performance rests on Table~\ref{tab:face_main}): (a) clean reference ($2.41\%$ vs.\ $5.91\%$ NME); (b) synthetic disk defocus $r{=}5$ ($2.12\%$ vs.\ $3.51\%$); (c) $-2$\,EV low-light Poisson-Gaussian + BT.601 4:2:0 where FocusFace-L-CWD locks GT eyes ($4.65\%$) while YuNet-2023 FP32 misses; (d) strong yaw under $r{=}3$ bokeh ($5.01\%$ vs.\ $12.12\%$); and (e) a failure case on a dark tilted pose where FocusFace-L-CWD misses while YuNet-2023 detects ($9.21\%$).}
+\label{fig:qual}
 \end{figure*}
 
 \subsection{Wildlife Detection, Per-Source Breakdown \& Eye Visibility Split}
@@ -287,7 +311,8 @@ Table~\ref{tab:animal} compares our $160{\times}128$ wildlife-centric detectors 
 \centering
 \caption{Custom Disjoint 4-Class Wildlife Benchmark ($2{,}005$ Images: $1{,}205$ COCO + $400$ CUB + $400$ AP-10K; Not Standard COCO Val) and 100\% Independent Human-GT Eyes on CUB-200 Official Test ($N{=}5{,}623$) and AP-10K Val ($N{=}977$, 54 Species; Target-Class-Filtered Matching$^\ddagger$) at $160{\times}128$.}
 \label{tab:animal}
-\setlength{\tabcolsep}{2.4pt}
+\setlength{\tabcolsep}{2.6pt}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lccccccccccc}
 \toprule
 \textbf{Model (Precision)} & \textbf{MACs} & \multicolumn{2}{c}{\textbf{4-Cls Clean}} & \textbf{Bokeh} & \textbf{Log-} & \textbf{Motion} & \textbf{Low-Light} & \multicolumn{2}{c}{\textbf{CUB-200 Human GT}} & \textbf{AP-10K Human GT} & \textbf{FPPI} \\
@@ -303,20 +328,13 @@ FocusAnimal-L (FP32, 3s) & $9.56$ & $28.90{\pm}0.47$ & $12.05{\pm}0.06$ & $26.81
 FocusAnimal-L (INT8 PTQ, 3s) & $9.56$ & $28.19{\pm}0.24$ & $11.76{\pm}0.02$ & $26.33{\pm}0.08$ & $26.72{\pm}0.23$ & $25.78{\pm}0.18$ & $22.52{\pm}0.64$ & $73.36{\pm}0.35$\% & $7.53{\pm}0.08$\% & $45.72\%$ $|$ $13.52\%$ / $17.19\%$ & $0.439$ \\
 FocusAnimal-L (LSQ16, 3s)$^\dagger$ & $9.56$ & $\mathbf{30.38{\pm}0.61}$ & $\mathbf{12.93{\pm}0.05}$ & $\mathbf{28.56{\pm}0.46}$ & $\mathbf{28.80{\pm}0.40}$ & $\mathbf{28.82{\pm}0.33}$ & $\mathbf{24.19{\pm}0.46}$ & $75.26{\pm}0.44$\% & $7.42{\pm}0.16$\% & $46.23\%$ $|$ $13.43\%$ / $17.25\%$ & $0.318$ \\
 \bottomrule
-\multicolumn{12}{l}{\scriptsize $^*$Exact $50$-base-epoch 3-seed Matched-FastestDet ($13.23$\,M MACs includes $+0.10$\,M eye heads). $^\dagger$$50$ base $+8$ QAT fine-tune epochs ($58$ total; AP-10K ER std $\pm 1.13\%$).}\\
-\multicolumn{12}{l}{\scriptsize $^\ddagger$Target-class-filtered matching (\texttt{cls=bird/mammal}); Section~\ref{sec:animal}'s class-agnostic visibility-split pooled ER@0.10 is $75.41\%$/$45.92\%$ (Animal-L reruns) and $75.37\%$/$46.13\%$ (Matched-FD).}
-\end{tabular}
+\end{tabular}%
+}
+\vspace{2pt}\par{\scriptsize\raggedright $^*$Exact $50$-base-epoch 3-seed Matched-FastestDet ($13.23$\,M MACs includes $+0.10$\,M eye heads). $^\dagger$$50$ base $+8$ QAT fine-tune epochs ($58$ total; AP-10K ER std $\pm 1.13\%$). $^\ddagger$Target-class-filtered matching (\texttt{cls=bird/mammal}); Section~\ref{sec:animal}'s class-agnostic visibility-split pooled ER@0.10 is $75.41\%$/$45.92\%$ (Animal-L reruns) and $75.37\%$/$46.13\%$ (Matched-FD).\par}
 \end{table*}
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/fig5_qualitative.pdf}
-\caption{Illustrative qualitative examples on 300W ($384{\times}288$ crops are shown for visualization only; all models run inference at $128{\times}96$, with vector overlays and Human GT vs.\ predicted eye markers; quantitative performance rests on Table~\ref{tab:face_main}): (a) clean reference ($2.41\%$ vs.\ $5.91\%$ NME); (b) synthetic disk defocus $r{=}5$ ($2.12\%$ vs.\ $3.51\%$); (c) $-2$\,EV low-light Poisson-Gaussian + BT.601 4:2:0 where FocusFace-L-CWD locks GT eyes ($4.65\%$) while YuNet-2023 FP32 misses; (d) strong yaw under $r{=}3$ bokeh ($5.01\%$ vs.\ $12.12\%$); and (e) a failure case on a dark tilted pose where FocusFace-L-CWD misses while YuNet-2023 detects ($9.21\%$).}
-\label{fig:qual}
-\end{figure*}
-
 \subsection{Pure-Integer Runtime: Target-MCU (ESP32-S3) \& Host Verification}
-Fig.~\ref{fig:runtime} and Table~\ref{tab:pure_int} verify our pure-integer runtime on both an \textbf{Apple M4} ARM64 host (\textbf{Apple clang 21.0.0}, 1-thread, 5 warmup + 60 timed frames) and a physical \textbf{ESP32-S3R8} target MCU (rev.\ v0.2, dual-core $240$\,MHz Xtensa LX7 + 128-bit PIE SIMD, $16$\,MB SPI Flash @ $80$\,MHz XIP, $8$\,MB Octal PSRAM; \textbf{\texttt{xtensa-esp32s3-elf-gcc 15.2.0}} \texttt{-O3 -DFOCUSTINY\_STRICT\_NO\_FLOAT}, hardware \texttt{CCOUNT} + \texttt{esp\_timer} over 6--10 timed frames). Cross-compiled Xtensa disassembly (\texttt{objdump -d}) and symbol audit (\texttt{nm}) confirm \textbf{0 hardware FP instructions and 0 soft-FP symbols} across both \texttt{pure\_int\_core.c.o} ($8{,}990$\,B \texttt{.text+.rodata}, $0$\,B \texttt{.data/.bss}, $2{,}832$ insns) and \texttt{focustiny\_esp32s3\_runner.c.o} ($6{,}066$ insns), matching our Apple M4 0-FP audit. On-silicon fixed-point test vectors reproduce Python and Apple M4 outputs \emph{bit-for-bit} (identical FNV-1a32 hashes: \texttt{824386159}, \texttt{3536636377}, \texttt{1816522344} on Q8 \texttt{INTER\_AREA} $384{\times}288$, $500{\times}375$, $640{\times}427{\to}128{\times}96$; \texttt{1716012149} on Q16 $96{\times}64$ ROI; exact matches on Conv3$\times$3 Q31, Q15 \texttt{sigmoid} [max err $6.71{\times}10^{-5}$], Q16 \texttt{exp} [$0.0695\%$], \texttt{isqrt32} [$2.20{\times}10^{-4}$], and Q4 64-bit NMS [$0/10{,}000$ IoU mismatches]); Q8 downsampling stays within $0.0019/255$ MAE ($100\%\le 1$\,LSB) of OpenCV \texttt{INTER\_AREA}, and 3-seed fixed-point decoding matches FP32 within $\Delta\text{AP50}{=}-0.02{\pm}0.04$ (noCWD) / $+0.07{\pm}0.21$ (CWD).
+Fig.~\ref{fig:runtime} and Table~\ref{tab:pure_int} verify our pure-integer runtime on both an \textbf{Apple M4} ARM64 host (\textbf{Apple clang 21.0.0}, 1-thread, 5 warmup + 60 timed frames) and a physical \textbf{ESP32-S3R8} target MCU (rev.\ v0.2, dual-core $240$\,MHz Xtensa LX7 + 128-bit PIE SIMD, $16$\,MB SPI Flash @ $80$\,MHz XIP, $8$\,MB Octal PSRAM; \textbf{\texttt{xtensa-esp32s3-\allowbreak elf-gcc 15.2.0}} \texttt{-O3 -DFOCUSTINY\_\allowbreak STRICT\_\allowbreak NO\_\allowbreak FLOAT}, hardware \texttt{CCOUNT} + \texttt{esp\_timer} over 6--10 timed frames). Cross-compiled Xtensa disassembly (\texttt{objdump -d}) and symbol audit (\texttt{nm}) confirm \textbf{0 hardware FP instructions and 0 soft-FP symbols} across both \path{pure_int_core.c.o} ($8{,}990$\,B \texttt{.text+.rodata}, $0$\,B \texttt{.data/.bss}, $2{,}832$ insns) and \path{focustiny_esp32s3_runner.c.o} ($6{,}066$ insns), matching our Apple M4 0-FP audit. On-silicon fixed-point test vectors reproduce Python and Apple M4 outputs \emph{bit-for-bit} (identical FNV-1a32 hashes: \texttt{824386159}, \texttt{3536636377}, \texttt{1816522344} on Q8 \texttt{INTER\_AREA} $384{\times}288$, $500{\times}375$, $640{\times}427{\to}128{\times}96$; \texttt{1716012149} on Q16 $96{\times}64$ ROI; exact matches on Conv3$\times$3 Q31, Q15 \texttt{sigmoid} [max err $6.71{\times}10^{-5}$], Q16 \texttt{exp} [$0.0695\%$], \texttt{isqrt32} [$2.20{\times}10^{-4}$], and Q4 64-bit NMS [$0/10{,}000$ IoU mismatches]); Q8 downsampling stays within $0.0019/255$ MAE ($100\%\le 1$\,LSB) of OpenCV \texttt{INTER\_AREA}, and 3-seed fixed-point decoding matches FP32 within $\Delta\text{AP50}{=}-0.02{\pm}0.04$ (noCWD) / $+0.07{\pm}0.21$ (CWD).
 
 At boot, ESP32-S3 free internal 8-bit SRAM totals $311.0$\,KiB with a $247.99$\,KiB largest contiguous block, and every model's static ping-pong arena ($42.0$--$120.0$\,KiB) is verified in on-chip internal SRAM (\texttt{esp\_ptr\_internal==true}; stage live peaks on FocusFace-L: Stem $84.0$\,KiB, S1-DW $60.0$, S1-PW $36.0$, S2 $31.5$, S3 $19.5$, S4 $18.0$, FPN-P3 $31.3$, Head-P3 $29.8$\,KiB). Three hardware findings stand out in Table~\ref{tab:pure_int}: (i) \textbf{Arena-Gated 128-bit PIE Alignment}: \textbf{FocusFace-M} ($5.42$\,M MACs, $C_0{=}16$) executes in $53.48$\,ms 1-core / $40.49$\,ms 2-core ($18.7/24.7$\,FPS; $33.63/28.58$\,ms, $29.7/35.0$\,FPS in $96{\times}64$ ROI), outperforming smaller \textbf{FocusFace-S} ($4.25$\,M, $C_0{=}12$, $82.61/72.48$\,ms) because 16-byte channel alignment unlocks zero-padding \texttt{ACCX} ($16$ MACs/cycle) and 3-row rolling depthwise kernels ($5.5$--$6.5$\,KiB reused inside arena), whereas unconstrained \texttt{ESP-NN}~\cite{espressif_espnn} on $C_0{=}12$ would demand $108.5$\,KiB (Face-S) to $180.5$\,KiB (Animal-M/L) of padding scratch, rejected by our arena gate ($0$\,B extra heap in 1-core mode); (ii) \textbf{1-Core vs.\ 2-Core Scaling \& Explicit Worker SRAM}: enabling dual-core splitting (\texttt{esp\_nn\_dual\_core\_enable}, Core 0 + Core 1) accelerates \textbf{FocusFace-L} from $69.96$ to $\mathbf{51.17}$\,\textbf{ms} ($\mathbf{19.5}$\,\textbf{FPS}, $1.37\times$ over 1C, $17.42\times$ over scalar $891.53$\,ms; ROI $\mathbf{37.01}$\,\textbf{ms} / $\mathbf{27.0}$\,\textbf{FPS}; $65.65$\,ms / $15.2$\,FPS end-to-end with software Q16 resize from external DRAM) while adding $+7.8$--$9.1$\,KiB for the worker core's $4$\,KiB FreeRTOS stack, TCB, and private slice scratch---keeping even 2-core FocusFace-S/M/L at $85.5$--$98.63$\,KiB ($<100$\,KiB), whereas 2-core \textbf{FocusAnimal-M/L} ($117.87/121.50$\,ms; ROI $64.46$\,ms / $15.5$\,FPS) add $+8.8$--$26.9$\,KiB worker SRAM ($134.3$--$152.4$\,KiB total, exceeding $128$\,KiB in 2C while remaining $125.5$\,KiB $<128$\,KiB in 1C); and (iii) \textbf{On-Chip SRAM vs.\ External Octal PSRAM Spill}: relocating the working arena from on-chip internal SRAM to $80$\,MHz Octal PSRAM slows FocusFace-L PIE SIMD from $69.96{\to}83.67$\,ms ($1.20\times$, 1C) and $51.17{\to}61.06$\,ms ($1.19\times$, 2C), and FocusAnimal-L from $142.77{\to}162.67$\,ms ($1.14\times$, 1C) and $121.50{\to}137.13$\,ms ($1.13\times$, 2C), while enabling deployment on PSRAM-less MCUs.
 
@@ -331,7 +349,8 @@ At boot, ESP32-S3 free internal 8-bit SRAM totals $311.0$\,KiB with a $247.99$\,
 \centering
 \caption{Zero-FP Pure-Integer Runtime \& On-Chip SRAM Audit on Target MCU (ESP32-S3R8, $240$\,MHz Dual-Core LX7 + 128-Bit PIE) \& Apple M4 Host}
 \label{tab:pure_int}
-\setlength{\tabcolsep}{1.5pt}
+\setlength{\tabcolsep}{2.2pt}
+\resizebox{\columnwidth}{!}{%
 \begin{tabular}{lcccccc}
 \toprule
 \textbf{Model (Input)} & \textbf{Work 1C/2C}$^*$ & \textbf{Flash}$^\dagger$ & \textbf{M4} & \textbf{S3 Scal} & \textbf{S3 PIE 1C/2C}$^\ddagger$ & \textbf{E2E 2C}$^\S$ \\
@@ -347,10 +366,9 @@ Animal-M ($160{\times}128$) & $125.5/134.3$ & $103.0$ & $1.36$ & $985.1$ & $135.
 Animal-L ($160{\times}128$) & $125.5/152.4$ & $139.2$ & $1.47$ & $1116.3$ & $142.8/121.5$ & $145.5$ \\
 Animal-L ROI ($96{\times}96$) & $59.5/86.4$ & $139.2$ & $0.67$ & $504.2$ & $74.1/64.5$ & $75.5$ \\
 \bottomrule
-\multicolumn{7}{l}{\scriptsize $^*$1C Work = Act.\ Peak ($72/84/42/120/54$\,KiB) + $5.5$\,KiB LUT/NMS ($0$\,B extra heap); 2C adds worker}\\
-\multicolumn{7}{l}{\scriptsize stack+scratch ($+7.8$--$9.1$\,KiB Face, all $<100$\,KiB; $+8.8$--$26.9$\,KiB Wildlife, $>128$\,KiB in 2C).}\\
-\multicolumn{7}{l}{\scriptsize $^\dagger$INT8 weights+Q31 meta (LSQ16 $+0.8$--$2.0$\,KiB Flash). $^\ddagger$ISP-streamed SRAM. $^\S$Incl.\ Q16 resize.}
-\end{tabular}
+\end{tabular}%
+}
+\vspace{2pt}\par{\scriptsize\raggedright $^*$1C Work = Act.\ Peak ($72/84/42/120/54$\,KiB) + $5.5$\,KiB LUT/NMS ($0$\,B extra heap); 2C adds worker stack+scratch ($+7.8$--$9.1$\,KiB Face, all $<100$\,KiB; $+8.8$--$26.9$\,KiB Wildlife, $>128$\,KiB in 2C). $^\dagger$INT8 weights+Q31 meta (LSQ16 $+0.8$--$2.0$\,KiB Flash). $^\ddagger$ISP-streamed SRAM. $^\S$Incl.\ Q16 resize.\par}
 \end{table}
 
 \section{Limitations and Scope}
@@ -359,6 +377,7 @@ We explicitly highlight four boundaries: (1) Our verified robustness gains rest 
 \section{Conclusion}
 We presented \textbf{FocusTiny}, a resource-bounded, degradation-aware, reproducible pure-integer deployment pipeline and detector family spanning two explicit conditional \emph{accounted model working arena} tiers (binary KiB; under ISP line-buffer streaming and excluding call stack and external system buffers): below $100$\,KiB for \textbf{FocusFace-S/M/L} ($72.0$--$84.0$\,KiB activation, $77.5$--$89.5$\,KiB arena) and below $128$\,KiB for \textbf{FocusAnimal-M/L} ($120.0$\,KiB activation, $125.5$\,KiB arena). Core full-frame detection, 300W/CUB/AP-10K eye benchmarks, and wildlife bilateral/unilateral visibility splits use three seeds across FocusFace-S/M/L ($75$--$80$ base ${+}\,10$ QAT ep), FocusAnimal-L ($50$ base ${+}\,8$ QAT ep), Matched-YuNet ($75$ base ep), and exact $50$-base-epoch Matched-FastestDet; supplementary 2-seed size-unfiltered Matched-YuNet, seed-42 score-floor sensitivity, and multi-threshold \texttt{blur=2} diagnostics state their exact scopes in their respective tables. Compared against frozen pretrained checkpoints under synthetic defocus and $-2$\,EV low-light stress, our complete FocusFace-L-CWD (LSQ+INT16) training and deployment pipeline achieves strong degradation robustness ($2.86\times$ pretrained YuNet-2023 FP32 and $4.77\times$ unified pretrained SCRFD-500M INT8 at $\ge 10$\,px; $2.24\times$, $3.83\times$, and $4.02\times$ in our supplementary size-unfiltered, score-truncated diagnostic at $\text{score}\ge 0.10$, while trailing pretrained checkpoints on size-unfiltered Clean AP50), and our full FocusAnimal-L LSQ16 pipeline outperforms the 50-epoch Matched-FastestDet INT8 PTQ baseline at $-27.7\%$ MACs. Paired with a 0-FP pure-integer runtime verified on both an Apple M4 host and a $240$\,MHz ESP32-S3R8 target MCU ($69.96/51.17$\,ms 1C/2C on FocusFace-L and $44.22/37.01$\,ms ROI strictly in on-chip internal SRAM, with Q8 box-area downsampling matching \texttt{INTER\_AREA} within $0.0019/255$ MAE), FocusTiny offers a transparent memory- and deployment-efficient engineering trade-off for resource-constrained embedded vision systems. Real-camera lens focus-pull video validation and hardware power-rail profiling remain future work.
 
+\balance
 \bibliographystyle{IEEEtran}
 \bibliography{references}
 \end{document}
