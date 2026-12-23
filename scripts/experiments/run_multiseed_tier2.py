@@ -32,22 +32,22 @@ import cv2
 import numpy as np
 import torch
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
+REPO_ROOT = Path(__file__).resolve().parents[2]
 for _p in (str(REPO_ROOT), str(REPO_ROOT / 'focustiny'), str(REPO_ROOT / 'scripts')):
     if _p not in sys.path:
         sys.path.insert(0, _p)
-from focustiny_models_v2 import (
+from focustiny.models import (
     FocusFace, FocusFaceTeacher, FocusAnimal,
     count_macs_and_params, simulate_int8_ptq_model,
 )
-from focustiny_eval_v2 import compute_face_metrics_v2, compute_independent_eye_nme
-from stage2_face_v2 import (
+from focustiny.evaluation import compute_face_metrics_v2, compute_independent_eye_nme
+from train_face import (
     WORK, OUT, DEVICE,
     prepare_wider_train_with_offline_kps, build_full_wider_val_3226,
     load_300w_human_gt, load_500_coco_neg_bg, build_realistic_roi_stress,
     train_face_model, run_qat_finetune, eval_full_suite_torch, predict_batch_torch,
 )
-from stage3_animal_v2 import (
+from train_wildlife import (
     COCO_TO_4CLS, CLASS_NAMES,
     load_cub200_official, load_ap10k_official, load_coco_val_disjoint,
     cache_resized_jpegs, build_eval_caches, train_animal_model,

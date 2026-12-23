@@ -1,25 +1,20 @@
 #!/usr/bin/env python3
 """
-FocusTiny V2 — Stage 2: Complete Face & Eye Detection Experimental Suite.
+FocusTiny — Face & Eye Detection Training, Quantization, and Evaluation Suite.
 
-Directly addresses every methodological peer-review requirement:
-  1. Official FULL WIDER FACE Val (3,226 images) — AP50 & AP50:95 across
-     Clean, Bokeh-r3, Log-Gamma, Motion-k7, LowLight Poisson-Gaussian + BT.601 4:2:0,
-     Defocus Sweep (r=0,2,3,5,7), AND genuine Real-Camera Heavy Blur (blur==2, 0 synthetic filter!).
-  2. Independent Human-Annotated Face Eye Ground Truth — 300W (600 real photos,
-     68-point human landmarks, ZERO SCRFD pseudo-labels!) measuring NME_IOD,
-     NME_diag, Eye Recall @ 0.10 under Clean & Bokeh-r3.
-  3. Online Clean-to-Degraded Channel-Wise Feature KD (L_CWD) from a trained
-     44M-MACs Clean Teacher across P3/P4/P5 (0.00M extra deploy MACs).
-  4. Fair Matched-Protocol Baseline: Matched-YuNet (10.3M MACs) retrained under
-     IDENTICAL V2 optical degradations & INT8 PTQ + Official YuNet-2023 & SCRFD-500M
-     evaluated in BOTH FP32 and INT8 PTQ at matched 128x96 resolution.
-  5. Explicit Background FPPI on 500 unseen zero-person COCO val2017 images +
-     Hard Bokeh Negative Mining strictly from WIDER_train (zero leakage).
-  6. Realistic Drifted (+-32%) and Empty Negative ROI (200 crops) stress tests.
-  7. 3-Seed Statistical Rigor (42, 1024, 2025), 45-ep epoch-matched Single-Factor
-     Ablations, Quantization Ablation (FP32 / INT8-PTQ / STE-QAT / LSQ+INT16-Head),
-     and Pure-Integer Q15/Q16 LUT Post-Processing Equivalence Proof!
+Implements:
+  1. Custom 128x96 WIDER FACE Val evaluation (3,226 images, >=10 px primary protocol)
+     across Clean, Bokeh-r3, Log-Gamma, Motion-k7, -2 EV Low-Light + BT.601 4:2:0,
+     defocus radius sweep (r=0,2,3,5,7), and natural-image WIDER blur=2 diagnostic.
+  2. Independent human-annotated 300W eye evaluation (600 images, 68-point human GT):
+     joint Eye Recall@0.10, conditional NME_diag, NME_IOD, and detection recall.
+  3. Optional Clean-to-Degraded Channel-Wise Distillation (CWD) from the 224.33M-MAC
+     FP32 Clean Teacher across FPN levels P3/P4/P5 (0.00M deploy overhead).
+  4. Matched-YuNet (8.79M MACs, INT8 PTQ) retrained under the identical synthetic
+     degradation schedule alongside pretrained YuNet-2023 and SCRFD-500M baselines.
+  5. Background FPPI on 500 zero-target COCO val2017 images, drifted/empty 96x64 ROI
+     stress testing, 50-base-epoch single-factor ablations, post-fusion LSQ + INT16-head
+     QAT (+10 epochs), and pure-integer Q15/Q16 LUT decoding verification.
 """
 import copy
 import json
@@ -41,16 +36,16 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 for _p in (str(REPO_ROOT), str(REPO_ROOT / 'focustiny'), str(REPO_ROOT / 'scripts')):
     if _p not in sys.path:
         sys.path.insert(0, _p)
-from focustiny_aug_v2 import (
+from focustiny.degradations import (
     FocusTinyLoss, CleanToDegradedCWDLoss, crop_and_resize_paired,
     apply_deterministic_stress_v2, apply_optical_photometric_v2,
     decode_focustiny_outputs, decode_focustiny_pure_int_lut, nms_xyxy,
 )
-from focustiny_models_v2 import (
+from focustiny.models import (
     FocusFace, FocusFaceTeacher, MatchedYuNetBaseline,
     count_macs_and_params, deploy_and_enable_qat, simulate_int8_ptq_model,
 )
-from focustiny_eval_v2 import (
+from focustiny.evaluation import (
     iou_xyxy, compute_face_metrics_v2, compute_fppi,
     compute_independent_eye_nme, aggregate_seed_dicts,
 )

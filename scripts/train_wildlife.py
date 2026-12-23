@@ -1,27 +1,17 @@
 #!/usr/bin/env python3
 """
-FocusTiny V2 — Stage 3: Wildlife & Multi-Subject Detection + 100% Independent
-Human-Annotated Eye Localization Suite (CUB-200 Official Test + AP-10K Official Val).
+FocusTiny — Wildlife Detection & Human-Annotated Eye Localization Suite.
 
-Directly addresses every peer-review critique on wildlife & baselines:
-  1. ZERO teacher pseudo-labels in evaluation!
-     - Bird Eye NME_diag & Eye Recall@0.10 evaluated on FULL CUB-200-2011 Official Test
-       (5,794 birds, 100% human-annotated GT eyes, zero overlap with 5,994 train split).
-     - Mammal Eye NME_diag, NME_IOD & Eye Recall@0.10 evaluated on FULL AP-10K Official Val
-       (995 images across 54 mammal species, 100% human-annotated GT left/right eyes).
-     - 4-Class Detection (Bird, Mammal, Vehicle, Person) evaluated with BOTH mAP50 AND
-       mAP50:95 across Clean, Bokeh-r3, Log-Gamma, Motion-k7, and LowLight PG+4:2:0!
-  2. Fair Matched-Protocol Baseline:
-     - Matched-FastestDet (coupled single-branch 160x128, INT8 PTQ) retrained on the
-       IDENTICAL 4-class dataset + V2 optical degradations!
-  3. Controlled Ablations & Quantization Comparison:
-     - FocusAnimal-L w/o Optical Aug (INT8 PTQ)
-     - FocusAnimal-M V2 (8.03M MACs: FP32 / INT8-PTQ / LSQ+INT16-Head QAT)
-     - FocusAnimal-L V2 (9.56M MACs: FP32 / INT8-PTQ / LSQ+INT16-Head QAT)
-     - Full 160x128 AND ROI 96x96 (Nominal +-14%, Heavy Drift +-32%, Empty Negative ROI FPPI)
-       explicitly tabulated for BOTH Bird and Mammal eyes!
-  4. Saves qualitative comparison strips (`qualitative_v2_face.png`, `qualitative_v2_animal.png`)
-     for publication figures.
+Implements:
+  1. Custom disjoint 2,005-image 4-class wildlife benchmark (1,205 held-out COCO
+     val2017 + 400 CUB-200 test + 400 AP-10K val) evaluated with mAP50 & mAP50:95
+     across Clean, Bokeh-r3, Log-Gamma, Motion-k7, and -2 EV Low-Light + BT.601 4:2:0.
+  2. Disjoint 100% human-annotated eye evaluation on CUB-200 official test (5,623
+     visible-eye birds) and AP-10K official val (977 mammals across 54 species).
+  3. Exact 50-base-epoch Matched-FastestDet baseline (13.23M MACs including +0.10M
+     added eye/visibility heads, INT8 PTQ) trained under the identical loss and split.
+  4. FocusAnimal-M (8.03M MACs) and FocusAnimal-L (9.56M MACs) across FP32, INT8 PTQ,
+     and 50+8-epoch LSQ + INT16-head QAT, including 160x128 full-frame and 96x96 ROI.
 """
 import copy
 import json
@@ -44,15 +34,15 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 for _p in (str(REPO_ROOT), str(REPO_ROOT / 'focustiny'), str(REPO_ROOT / 'scripts')):
     if _p not in sys.path:
         sys.path.insert(0, _p)
-from focustiny_aug_v2 import (
+from focustiny.degradations import (
     FocusTinyLoss, crop_and_resize_paired, apply_deterministic_stress_v2,
     decode_focustiny_outputs,
 )
-from focustiny_models_v2 import (
+from focustiny.models import (
     FocusAnimal, FocusFace, MatchedFastestDetBaseline,
     count_macs_and_params, deploy_and_enable_qat, simulate_int8_ptq_model,
 )
-from focustiny_eval_v2 import (
+from focustiny.evaluation import (
     compute_multiclass_metrics_v2, compute_independent_eye_nme, compute_fppi,
 )
 

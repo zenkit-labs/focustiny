@@ -17,6 +17,7 @@ import json
 import math
 import os
 import platform
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -679,14 +680,25 @@ def verify_zero_fp_object(obj_path):
         l.strip() for l in nm_out.splitlines()
         if any(k in l.lower() for k in ("__addsf", "__mulsf", "__divsf", "__adddf", "__muldf", "exp", "sqrt", "pow", "sin", "cos", "floor", "ceil"))
     ]
-    # Also disassemble and check for scalar/vector FP instructions (fadd/fmul/fdiv/fcvt/fsqrt/scvtf/fmov)
+    # Disassemble and check for ARM64 & x86-64 scalar/vector FP instructions
     dis = subprocess.check_output(["objdump", "-d", str(obj_path)], text=True)
+    fp_prefixes = (
+        # ARM64 / ARMv7 VFP
+        "fadd", "fsub", "fmul", "fdiv", "fsqrt", "fcvt", "fmov", "scvtf", "ucvtf", "fcmp",
+        # x86-64 SSE / AVX / x87 scalar & packed FP
+        "addss", "subss", "mulss", "divss", "sqrtss", "addsd", "subsd", "mulsd", "divsd", "sqrtsd",
+        "addps", "subps", "mulps", "divps", "sqrtps", "addpd", "subpd", "mulpd", "divpd", "sqrtpd",
+        "vaddss", "vsubss", "vmulss", "vdivss", "vaddsd", "vsubsd", "vmulsd", "vdivsd",
+        "vaddps", "vmulps", "vaddpd", "vmulpd", "vfmadd", "vfmsub",
+        "cvtsi2ss", "cvtsi2sd", "cvttss2si", "cvttsd2si", "cvtss2sd", "cvtsd2ss",
+        "ucomiss", "ucomisd", "comiss", "comisd", "fld", "fstp", "fild", "fistp",
+    )
     fp_insns = []
     for line in dis.splitlines():
         parts = line.split("\t")
         if len(parts) >= 3:
             mnem = parts[2].strip().split()[0].lower() if parts[2].strip() else ""
-            if mnem.startswith(("fadd", "fsub", "fmul", "fdiv", "fsqrt", "fcvt", "fmov", "scvtf", "ucvtf", "fcmp")):
+            if mnem.startswith(fp_prefixes):
                 fp_insns.append(line.strip())
     return {
         "undefined_fp_symbols": fp_syms,
@@ -699,7 +711,9 @@ def main():
     generate_pure_int_core_c()
     generate_pure_int_bench_c()
 
-    clang_ver = subprocess.check_output(["clang", "--version"], text=True).splitlines()[0].strip()
+    cc = os.environ.get("CC") or ("clang" if shutil.which("clang") else "gcc")
+    cc_ver = subprocess.check_output([cc, "--version"], text=True).splitlines()[0].strip()
+    is_clang = "clang" in cc_ver.lower()
     try:
         cpu_brand = subprocess.check_output(["sysctl", "-n", "machdep.cpu.brand_string"], text=True).strip()
     except Exception:
@@ -709,7 +723,7 @@ def main():
         "host_machine": platform.machine(),
         "host_system": platform.system(),
         "host_cpu_model": cpu_brand,
-        "compiler_version": clang_ver,
+        "compiler_version": cc_ver,
         "benchmark_protocol": {
             "threads": 1,
             "warmup_iters": 5,
@@ -722,8 +736,9 @@ def main():
         "modes": {},
     }
 
+    scalar_flags = ["-O3", "-fno-vectorize", "-fno-slp-vectorize"] if is_clang else ["-O3", "-fno-tree-vectorize", "-fno-tree-slp-vectorize"]
     build_modes = [
-        ("scalar_pure_int", ["-O3", "-fno-vectorize", "-fno-slp-vectorize"]),
+        ("scalar_pure_int", scalar_flags),
         ("simd_pure_int",   ["-O3"]),
     ]
 
@@ -731,14 +746,14 @@ def main():
         core_o = CODE_DIR / f"pure_int_core_{mode_name}.o"
         bench_bin = CODE_DIR / f"pure_int_bench_{mode_name}"
         subprocess.check_call(
-            ["clang", "-std=c11", "-Wall", "-Wextra", "-Werror"] + flags
+            [cc, "-std=c11", "-Wall", "-Wextra", "-Werror"] + flags
             + ["-c", str(CODE_DIR / "pure_int_core.c"), "-o", str(core_o)]
         )
         fp_audit = verify_zero_fp_object(core_o)
         assert fp_audit["strict_zero_fp_verified"], f"FP detected in {core_o}: {fp_audit}"
 
         subprocess.check_call(
-            ["clang", "-std=c11", "-O3", str(CODE_DIR / "pure_int_bench.c"), str(core_o), "-lm", "-o", str(bench_bin)]
+            [cc, "-std=c11", "-O3", str(CODE_DIR / "pure_int_bench.c"), str(core_o), "-lm", "-o", str(bench_bin)]
         )
         out_json = json.loads(subprocess.check_output([str(bench_bin)], text=True))
         results["modes"][mode_name] = {

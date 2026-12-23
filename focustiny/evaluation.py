@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
 """
-FocusTiny V2 — Rigorous Evaluation Library (AP50, AP50:95, NME_IOD, NME_diag,
+FocusTiny — Evaluation Library (AP50, AP50:95, NME_IOD, NME_diag,
 Eye Recall @ 0.10, Background FPPI, Drifted/Empty ROI Stress, Multi-Seed Stats).
 
-Directly addresses every methodological evaluation standard:
+Supports:
   - Both AP@0.50 and COCO-style AP@0.50:0.95 (10 IoU thresholds 0.50..0.95)
   - Explicit NME_IOD (normalized by inter-ocular distance) AND NME_diag
     (normalized by ground-truth bounding-box diagonal)
-  - Explicit Eye Recall defined at matching threshold NME_diag <= 0.10 (IoU >= 0.50)
+  - Explicit Eye Recall defined at matching threshold NME_diag <= 0.10 (IoU >= 0.50),
+    supporting both target-class-filtered (Table VI) and class-agnostic (Sec. IV-E) matching
   - Explicit Background FPPI on N=500 verified zero-target COCO 2017 Val images
   - Realistic Drifted (+-32%) and Empty Negative ROI stress benchmarks
-  - Full WIDER FACE Val (3,226 images) Easy / Medium / Hard evaluation
+  - Custom 128x96 WIDER FACE Val (3,226 images, >=10 px and size-unfiltered protocols)
   - Pure-integer LUT decode equivalence verification (FP32 decode vs Q15/Q16 LUT)
 """
 import math

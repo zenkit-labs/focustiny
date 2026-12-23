@@ -25,25 +25,25 @@ import cv2
 import numpy as np
 import torch
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
+REPO_ROOT = Path(__file__).resolve().parents[2]
 for _p in (str(REPO_ROOT), str(REPO_ROOT / 'focustiny'), str(REPO_ROOT / 'scripts')):
     if _p not in sys.path:
         sys.path.insert(0, _p)
-from focustiny_aug_v2 import apply_deterministic_stress_v2
-from focustiny_models_v2 import (
+from focustiny.degradations import apply_deterministic_stress_v2
+from focustiny.models import (
     FocusFace, FocusFaceTeacher, FocusAnimal,
     MatchedYuNetBaseline, MatchedFastestDetBaseline,
     count_macs_and_params, simulate_int8_ptq_model,
 )
-from focustiny_eval_v2 import iou_xyxy, compute_face_metrics_v2
-from stage2_face_v2 import (
+from focustiny.evaluation import iou_xyxy, compute_face_metrics_v2
+from train_face import (
     WORK, OUT, DEVICE,
     parse_wider_txt, prepare_wider_train_with_offline_kps, build_full_wider_val_3226,
     load_300w_human_gt, load_500_coco_neg_bg, build_realistic_roi_stress,
     train_face_model, run_qat_finetune, eval_full_suite_torch, predict_batch_torch,
     compute_real_blur_recall,
 )
-from stage3_animal_v2 import (
+from train_wildlife import (
     load_cub200_official, load_ap10k_official, load_coco_val_disjoint,
     cache_resized_jpegs, build_eval_caches, train_animal_model,
     run_animal_lsq_qat, eval_animal_suite, predict_animal_batch,
@@ -120,7 +120,7 @@ def eval_baselines_unfiltered_and_blur2(wf_val, gts_unfilt, train_recs, img_byte
         for t in (0.15, 0.20, 0.28, 0.35)
     }
 
-    # 2) SCRFD-500M Static INT8 PTQ (exact same QInt8/QInt8 QDQ format as stage2_face_v2.py, calibrated on WIDER_train)
+    # 2) SCRFD-500M Static INT8 PTQ (exact same QInt8/QInt8 QDQ format as train_face.py, calibrated on WIDER_train)
     det_onnx = os.environ.get("SCRFD_500M_ONNX", str(Path.home() / ".insightface/models/buffalo_s/det_500m.onnx"))
     int8_onnx = WORK / "baselines/scrfd500m_int8_v5.onnx"
 
@@ -508,7 +508,7 @@ def main():
             v5["baselines_unfiltered_and_blur2"] = eval_baselines_unfiltered_and_blur2(wf_val, gts_unfilt, train_recs, img_bytes)
             save_v5(v5)
 
-        # 2) Matched-YuNet seeds 1024 & 2025 (matching stage2_face_v2.py seed 42 verbatim!)
+        # 2) Matched-YuNet seeds 1024 & 2025 (matching train_face.py seed 42 verbatim!)
         for seed in (1024, 2025):
             key = f"matched_yunet_seed{seed}"
             if key in v5:
@@ -659,7 +659,7 @@ def main():
             for i in range(0, len(calib_imgs), 32)
         ]
 
-        # 6) Matched-FastestDet seeds 1024 & 2025 (matching stage3_animal_v2.py seed 42 verbatim!)
+        # 6) Matched-FastestDet seeds 1024 & 2025 (matching train_wildlife.py seed 42 verbatim!)
         for seed in (1024, 2025):
             key = f"matched_fastestdet_seed{seed}"
             if key in v5:

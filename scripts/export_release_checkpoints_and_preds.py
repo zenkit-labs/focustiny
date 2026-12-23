@@ -1,20 +1,14 @@
 #!/usr/bin/env python3
 """
-GitHub Release v1.0.0 Artifact Exporter for FocusTiny (`zenkit-labs/focustiny`).
+Checkpoint, Pure-Integer `.ftbin` & Per-Image Prediction Exporter for FocusTiny (`zenkit-labs/focustiny`).
 
-Exports all checkpoints and per-image raw prediction JSONL files supporting every table in the paper:
-  1. Model weights (.pt PyTorch checkpoints + .ftbin pure-integer fused C binary bundles):
-     - FocusFace-S-CWD, FocusFace-M-CWD, FocusFace-L-noCWD, FocusFace-L-CWD (FP32, INT8 PTQ, LSQ+INT16 QAT)
-     - FocusFaceTeacher (224.33M FP32), Matched-YuNet (75ep INT8 PTQ)
-     - FocusAnimal-M, FocusAnimal-L (FP32, INT8 PTQ, LSQ+INT16 QAT), Matched-FastestDet (50ep INT8 PTQ)
-     - Unified `WIDER_train`-calibrated `scrfd500m_int8_traincal_v6.onnx`
-  2. Per-image raw prediction logs (.jsonl.gz) with image_id, GT, and predicted boxes/scores/classes/eyes:
-     - `preds_wider_val_3226.jsonl.gz` (Clean, Bokeh-r3, Low-Light -2 EV, Defocus r=0..7, blur=2)
-     - `preds_300w_600.jsonl.gz`
-     - `preds_wildlife_4cls_2005.jsonl.gz`
-     - `preds_cub200_5623.jsonl.gz` & `preds_ap10k_977.jsonl.gz` (directly verifiable via
-       `python3 scripts/audit_wildlife_er_modes.py --preds-jsonl ...` for both class-filtered & class-agnostic ER!)
-  3. `RELEASE_SHA256SUMS.txt` ready for `gh release create v1.0.0 release_artifacts/* -R zenkit-labs/focustiny`.
+Exports reproducible checkpoints, pure-integer weight bundles, and per-image prediction JSONL files:
+  1. Model weights (.pt PyTorch checkpoints + .ftbin pure-integer fused C binary bundles)
+     — supports `--smoke-export-init` on CPU to inspect fused INT8/INT16 `.ftbin` layout with zero datasets.
+  2. Per-image raw prediction logs (.jsonl.gz) with image_id, GT, and predicted boxes/scores/classes/eyes,
+     directly verifiable via `python3 scripts/audit_wildlife_er_modes.py --preds-jsonl ...` under both
+     target-class-filtered (Table VI) and class-agnostic (Sec. IV-E) ER@0.10 rules.
+  3. `RELEASE_SHA256SUMS.txt` manifest over all exported artifacts.
 """
 from __future__ import annotations
 

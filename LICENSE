@@ -1,30 +1,66 @@
-MIT License
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+(CC BY-NC-SA 4.0)
 
-Copyright (c) 2026 Zenkit Labs (Zhichen Zheng and Weiyang Wang)
+Copyright (c) 2026 Zenkit Labs (Zhichen Zheng and Weiyang Wang). All rights reserved.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+================================================================================
+COMMERCIAL LICENSING NOTICE
+================================================================================
+FocusTiny (including its PyTorch training/evaluation suite, pure-integer ANSI-C
+inference core, ESP32-S3 PIE SIMD runner, fixed-point test vectors, and split
+manifests) is licensed strictly for academic and non-commercial research use
+under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0
+International License (CC BY-NC-SA 4.0).
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+Any commercial use, production deployment, or integration into closed-source
+firmware, silicon SDKs, or commercial products requires a separate commercial
+license from Zenkit Labs. For commercial licensing inquiries, please contact:
+  Zhichen Zheng — zhichen@zenkit.ai
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+================================================================================
+CC BY-NC-SA 4.0 LICENSE SUMMARY & FULL LEGAL CODE
+================================================================================
+This is a human-readable summary of (and not a substitute for) the license.
+The full authoritative legal code is incorporated herein and available at:
+  https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.en
 
--------------------------------------------------------------------------------
-Dataset & Third-Party Baseline License Notice
--------------------------------------------------------------------------------
-This repository does NOT redistribute raw images from WIDER FACE, 300W,
-CUB-200-2011, AP-10K, or MS-COCO 2017. Only file-list split manifests, SHA256
-verification metadata, and official download scripts are provided. Users must
-comply with the original academic/non-commercial licenses of each dataset and
-third-party baseline (OpenCV Zoo YuNet-2023 and InsightFace SCRFD).
+You are free to:
+  * Share — copy and redistribute the material in any medium or format.
+  * Adapt — remix, transform, and build upon the material.
+
+The licensor cannot revoke these freedoms as long as you follow the license terms.
+
+Under the following terms:
+  * Attribution (BY) — You must give appropriate credit to Zenkit Labs
+    (Zhichen Zheng and Weiyang Wang), provide a link to the license, and
+    indicate if changes were made. You may do so in any reasonable manner,
+    but not in any way that suggests the licensor endorses you or your use.
+
+  * NonCommercial (NC) — You may not use the material for commercial purposes.
+    A commercial purpose is one primarily intended for or directed toward
+    commercial advantage or monetary compensation.
+
+  * ShareAlike (SA) — If you remix, transform, or build upon the material, you
+    must distribute your contributions under the same license (CC BY-NC-SA 4.0)
+    as the original.
+
+  * No additional restrictions — You may not apply legal terms or technological
+    measures that legally restrict others from doing anything the license permits.
+
+Disclaimer of Warranties and Limitation of Liability:
+Unless otherwise separately undertaken by the Licensor, to the extent possible,
+the Licensor offers the Licensed Material as-is and as-available, and makes no
+representations or warranties of any kind concerning the Licensed Material,
+whether express, implied, statutory, or other. This includes, without
+limitation, warranties of title, merchantability, fitness for a particular
+purpose, non-infringement, absence of latent or other defects, accuracy, or the
+presence or absence of errors, whether or not known or discoverable.
+
+To the extent possible, in no event will the Licensor be liable to You on any
+legal theory (including, without limitation, negligence) or otherwise for any
+direct, special, indirect, incidental, consequential, punitive, exemplary, or
+other losses, costs, expenses, or damages arising out of this Public License or
+use of the Licensed Material, even if the Licensor has been advised of the
+possibility of such losses, costs, expenses, or damages.
+
+Full Legal Text: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.en

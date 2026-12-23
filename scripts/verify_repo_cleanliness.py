@@ -54,7 +54,8 @@ def main():
         sys.exit(1)
 
     for fn in (
-        "CITATION.cff", "LICENSE", "README.md", "Makefile", "requirements.lock.txt",
+        "CITATION.cff", "LICENSE", "README.md", "Makefile", "demo.py",
+        "notebooks/FocusTiny_Quickstart_Colab.ipynb", "requirements.lock.txt",
         "configs/hyperparameters_v1.json", "configs/runtime_env_manifest.json",
         "manifests/wider_val_3226.txt", "manifests/wider_val_realblur2_22faces.json",
         "manifests/300w_600.txt", "manifests/coco_face_neg_500.txt",

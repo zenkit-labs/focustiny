@@ -1,23 +1,20 @@
 #!/usr/bin/env python3
 """
-FocusTiny V2 — Hardware-Friendly Pure-Integer Models, Clean High-Capacity
-Teacher for Online CWD Feature Distillation, and Matched-Protocol Baselines.
+FocusTiny — Arena-Bounded RepDS Architectures, Clean Teacher for Optional CWD
+Distillation, Matched-Protocol Baselines, and LSQ + INT16-Head QAT Modules.
 
-Zero vendor/camera-proprietary references; 100% reproducible PyTorch modules:
-  1. FocusFace (S: ~3.9M MACs, M: ~4.9M MACs @ 128x96; ROI 96x64 @ ~2.4M MACs)
-     - Supports `return_fpn=True` for Online Clean-to-Degraded CWD Feature KD
-     - Supports `use_rep`, `decoupled` toggles for controlled Table III ablations
-     - Supports BOTH standard STE-QAT AND LSQ + INT16-Head QAT (`head_bits=16`)
-  2. FocusFaceTeacher (~44M MACs @ 128x96, FP32 Clean Teacher)
-     - Wider 3x3 ResNet-style backbone + 64-ch FPN producing crisp clean P3/P4/P5
-       feature maps for online Clean-to-Degraded CWD distillation!
-  3. FocusAnimal (M: ~8.0M MACs, L: ~9.6M MACs @ 160x128; ROI 96x96 @ ~4.3M MACs)
-  4. MatchedYuNetBaseline (~10.3M MACs @ 128x96, DW-5x5 + Coupled Head matching
-     YuNet-2023 topology) retrained under IDENTICAL FocusTiny V2 optical
-     degradation + HardNegs + INT8 PTQ for a 100% fair controlled baseline!
-  5. MatchedFastestDetBaseline (~3.8M MACs @ 160x128, ShuffleNet-style + SPP
-     4-class detector) retrained on the IDENTICAL 4-class wildlife dataset +
-     optical degradation + INT8 PTQ for a 100% fair controlled baseline!
+Architectures and exact analytical MAC / working-arena specifications:
+  1. FocusFace (128x96 full-frame / 96x64 ROI, <100 KiB 1-core working arena):
+     - S: 4.25M MACs, 72.0 KiB peak activation / 77.5 KiB working arena (C0=12)
+     - M: 5.42M MACs, 84.0 KiB peak activation / 89.5 KiB working arena (C0=16)
+     - L: 7.80M MACs, 84.0 KiB peak activation / 89.5 KiB working arena (C0=16)
+  2. FocusFaceTeacher (128x96, 224.33M MACs, 3.56M params, FP32 clean teacher)
+     for optional Clean-to-Degraded Channel-Wise Knowledge Distillation (CWD).
+  3. FocusAnimal (160x128 full-frame / 96x96 ROI, <128 KiB 1-core working arena):
+     - M: 8.03M MACs, 120.0 KiB peak activation / 125.5 KiB working arena
+     - L: 9.56M MACs, 120.0 KiB peak activation / 125.5 KiB working arena
+  4. MatchedYuNetBaseline (128x96, 8.79M MACs, 96.0 KiB activation / 101.5 KiB arena)
+  5. MatchedFastestDetBaseline (160x128, 13.23M MACs including +0.10M eye heads)
 """
 import copy
 import math
@@ -314,7 +311,7 @@ class FocusFace(nn.Module):
         if variant == "S":
             c0, c1, c2, c3, c4, cn = 12, 24, 40, 64, 88, 32
         elif variant == "L":
-            # MAC-matched (~8.5M MACs @ 128x96) to Matched-YuNet (8.79M), strictly 3x3 DW!
+            # 7.80M MACs @ 128x96 (84.0 KiB peak activation / 89.5 KiB working arena, C0=16)
             c0, c1, c2, c3, c4, cn = 16, 32, 56, 96, 128, 48
         else:
             c0, c1, c2, c3, c4, cn = 16, 24, 48, 80, 112, 32

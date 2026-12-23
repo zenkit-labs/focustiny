@@ -1,21 +1,19 @@
 #!/usr/bin/env python3
 """
-FocusTiny V2 — Physically-Grounded Optical, Sensor, and Chroma-Subsampling
-Degradation Pipeline + Realistic Full/ROI Cropper + Anchor-Free Loss with
-Online Clean-to-Degraded Channel-Wise Feature Distillation (CWD KD).
+FocusTiny — Physics-Motivated Synthetic Optical/Sensor Degradation Pipeline,
+Full-Frame & Drifted-ROI Paired Sampler, Multi-Task Anchor-Free Loss, Optional
+Clean-to-Degraded CWD Loss, and Q15/Q16 Fixed-Point LUT Decoder.
 
-Key V2 upgrades directly addressing rigorous peer-review standards:
-  1. True ITU-R BT.601 YCbCr 4:2:0 chroma subsampling (downsamples Cr/Cb ONLY
-     via 2x2 area averaging, preserves full-res Y luma, reconstructs chroma via
-     bilinear interpolation, converts back to BGR).
-  2. True linear-light Poisson-Gaussian shot + read sensor noise model
-     (sRGB -> linear light -> Poisson shot + Gaussian read -> sRGB).
-  3. Explicitly parameterized synthetic circular disk PSF blur (r in {2..7} px
-     at input resolution), directional linear motion blur (k in {3..9} px),
-     and generic Log-Gamma low-contrast tone curves.
-  4. Paired (clean, degraded) view generation for online Clean-to-Degraded
-     Channel-Wise Knowledge Distillation (CWD KD) across FPN levels P3/P4/P5.
-  5. Hard Bokeh Negative Mining & Realistic Drifted/Empty ROI crops.
+Components:
+  1. ITU-R BT.601 YCbCr 4:2:0 chroma-only subsampling (2x2 box-area Cr/Cb
+     downsampling with intact full-resolution luma Y and bilinear chroma upsampling).
+  2. Linear-light Poisson-Gaussian shot + read noise model (gamma 2.2 -> linear
+     irradiance -> heteroscedastic shot/read noise -> gamma 1/2.2 -> 8-bit uint8).
+  3. Pixel-space synthetic circular disk PSF defocus blur (r in {2..7} px),
+     directional linear motion blur (k in {3..9} px), and generic log-gamma curves.
+  4. Spatially aligned (clean, degraded) view generation for optional Clean-to-Degraded
+     Channel-Wise Knowledge Distillation (CWD) across FPN levels P3/P4/P5.
+  5. Face-free hard-negative background mining and drifted/empty ROI sampling.
 """
 import math
 import random

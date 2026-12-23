@@ -13,7 +13,7 @@ authors:
     email: weiyang@zenkit.ai
     affiliation: Zenkit Labs
 repository-code: "https://github.com/zenkit-labs/focustiny"
-license: MIT
+license: CC-BY-NC-SA-4.0
 keywords:
   - embedded computer vision
   - pure-integer inference

@@ -1,10 +1,10 @@
-#!/opt/homebrew/bin/python3.11
-"""Aggregate V2 + V3 + V4 + V5 + V6 Closure into single-source-of-truth results_v6_master.json."""
+#!/usr/bin/env python3
+"""Aggregate multi-seed evaluation logs into single-source-of-truth results/results_v6_master.json."""
 import json
 from pathlib import Path
 import numpy as np
 
-R  = Path(__file__).resolve().parent.parent / "results"
+R  = Path(__file__).resolve().parents[2] / "results"
 F  = json.loads((R / "results_face_v2.json").read_text())
 A  = json.loads((R / "results_animal_v2.json").read_text())
 S3 = json.loads((R / "results_tier2_supplement.json").read_text())

@@ -23,28 +23,28 @@ import cv2
 import numpy as np
 import torch
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
-for _p in (str(REPO_ROOT), str(REPO_ROOT / 'focustiny'), str(REPO_ROOT / 'scripts')):
+REPO_ROOT = Path(__file__).resolve().parents[2]
+for _p in (str(REPO_ROOT), str(REPO_ROOT / 'focustiny'), str(REPO_ROOT / 'scripts'), str(REPO_ROOT / 'scripts' / 'experiments')):
     if _p not in sys.path:
         sys.path.insert(0, _p)
-from focustiny_aug_v2 import apply_deterministic_stress_v2
-from focustiny_models_v2 import (
+from focustiny.degradations import apply_deterministic_stress_v2
+from focustiny.models import (
     FocusFace, FocusFaceTeacher, FocusAnimal, MatchedFastestDetBaseline,
     simulate_int8_ptq_model,
 )
-from focustiny_eval_v2 import compute_face_metrics_v2, compute_independent_eye_nme, compute_fppi
-from stage2_face_v2 import (
+from focustiny.evaluation import compute_face_metrics_v2, compute_independent_eye_nme, compute_fppi
+from train_face import (
     WORK, OUT, DEVICE,
     prepare_wider_train_with_offline_kps, build_full_wider_val_3226,
     load_300w_human_gt, load_500_coco_neg_bg,
     train_face_model, run_qat_finetune, predict_batch_torch, compute_real_blur_recall,
 )
-from stage3_animal_v2 import (
+from train_wildlife import (
     load_cub200_official, load_ap10k_official, load_coco_val_disjoint,
     cache_resized_jpegs, build_eval_caches, train_animal_model,
     run_animal_lsq_qat, eval_animal_suite, predict_animal_batch,
 )
-from stage6_v5_final_sweep import build_wider_val_unfiltered_gts, eval_eye_visibility_split
+from run_visibility_and_blur2_sweep import build_wider_val_unfiltered_gts, eval_eye_visibility_split
 
 V6_JSON = OUT / "results_v6_closure.json"
 

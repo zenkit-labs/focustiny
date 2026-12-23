@@ -9,12 +9,12 @@ import json, sys, time
 from pathlib import Path
 import cv2, numpy as np, torch
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
+REPO_ROOT = Path(__file__).resolve().parents[2]
 for _p in (str(REPO_ROOT), str(REPO_ROOT / 'focustiny'), str(REPO_ROOT / 'scripts')):
     if _p not in sys.path:
         sys.path.insert(0, _p)
-from focustiny_models_v2 import FocusFace, FocusFaceTeacher, count_macs_and_params, simulate_int8_ptq_model
-from stage2_face_v2 import (
+from focustiny.models import FocusFace, FocusFaceTeacher, count_macs_and_params, simulate_int8_ptq_model
+from train_face import (
     WORK, OUT, RES_JSON, DEVICE,
     prepare_wider_train_with_offline_kps, build_full_wider_val_3226,
     load_300w_human_gt, load_500_coco_neg_bg, build_realistic_roi_stress,
